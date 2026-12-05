@@ -459,7 +459,7 @@ div.tocify {
 
 
 <p>To download the R script for this lecture, click <a
-href="LECTURE8.R">here</a></p>
+href="code/LECTURE8.R">here</a></p>
 <div id="upcoming-midterm-exam" class="section level3">
 <h3>Upcoming midterm exam</h3>
 <p><strong>when and where</strong> The first midterm exam (out of two)
@@ -512,7 +512,7 @@ of fundamental concepts in population ecology</em>.</p>
 meeting on the Monday prior to the exam. Please make note of any
 questions that come up as you study- we can talk these over during the
 review session!</p>
-<p><img src="uncertainty2.jpg" style="width:20.0%" /></p>
+<p><img src="figures/uncertainty2.jpg" style="width:20.0%" /></p>
 </div>
 <div id="uncertainty" class="section level2">
 <h2>Uncertainty!</h2>
@@ -555,9 +555,9 @@ favorable or unfavorable for offspring production or survival!</p>
 uncertainty</strong>. we have two major tools to help us manage and
 account for uncertainty in our study systems: <em>uncertainty
 analysis</em> and <em>stochastic models</em></p>
-<div id="uncertainty-analysis-dealing-with-lack-of-knowdledge"
+<div id="uncertainty-analysis-dealing-with-lack-of-knowledge"
 class="section level3">
-<h3>Uncertainty analysis (dealing with lack of knowdledge)</h3>
+<h3>Uncertainty analysis (dealing with lack of knowledge)</h3>
 <p>What if we simply don’t have enough data to build a perfect model?
 This is an example of <em>lacking sufficient knowledge</em>. In this
 case, the tool we use is called <strong>uncertainty analysis</strong>.
@@ -602,7 +602,7 @@ unpredictable</em>. In population ecology this is called
 [Variables] in InsightMaker) to represent the inherent unpredictability
 of environmental conditions.</p></li>
 </ol>
-<p><img src="dice1.png" style="width:15.0%" /></p>
+<p><img src="figures/dice1.png" style="width:15.0%" /></p>
 </div>
 </div>
 <div id="random-number-generation" class="section level2">
@@ -615,14 +615,14 @@ at least one <strong>random number generator</strong> in our models! A
 random number generator is like a lottery machine! Each time we want a
 new number we reach in and pull another number out, record the number,
 put it back in and shake it up again.</p>
-<p><img src="lottery1.png" style="width:20.0%" /></p>
+<p><img src="figures/lottery1.png" style="width:20.0%" /></p>
 <p>Every random-number generator has a <strong>distribution</strong>.
 This is a way of defining what exactly is ‘in the box’. This can be
 visualized as a boxplot or histogram, with the unique possible values
 represented on the X axis and the probabilities associated with each
 unique value represented on the Y axis.</p>
 <p>If you want to follow along with this lecture in R, you can find the
-R script <a href="LECTURE8.R">here</a>. I recommend right-clicking on
+R script <a href="code/LECTURE8.R">here</a>. I recommend right-clicking on
 the link, saving the script to a designated folder (ideally, your
 project directory), and loading up the script in RStudio.</p>
 <p>For example, the box might have 10 “ones”, 5 “twos”, and 2 “threes”.
@@ -759,7 +759,7 @@ generated!</p>
 </div>
 <div id="in-class-exercise-fit-a-distribution" class="section level3">
 <h3>In-Class Exercise: Fit a distribution!</h3>
-<p><img src="canvasback1.jpg" style="width:30.0%" /></p>
+<p><img src="figures/canvasback1.jpg" style="width:30.0%" /></p>
 <p>Let’s imagine we have studied a large population of canvasback ducks
 over a 20 year period and we have estimated the average number of eggs
 successfully hatched per female (per-capita birth rate) for each of 20
@@ -826,7 +826,7 @@ class="section level3">
 InsightMaker</h3>
 <p>Let’s start with a basic exponentially growing population that looks
 something like this:</p>
-<p><img src="IM10.jpg" style="width:40.0%" /></p>
+<p><img src="figures/IM10.jpg" style="width:40.0%" /></p>
 <p>You can clone this one if you’d like: <a
 href="https://insightmaker.com/insight/2WNEa6ZT3Z23CfLbuQqfJR/base-exp-growth-b-and-d">https://insightmaker.com/insight/2WNEa6ZT3Z23CfLbuQqfJR/base-exp-growth-b-and-d</a></p>
 <div id="parameter-uncertainty" class="section level4">
@@ -915,7 +915,7 @@ rate]), and do the same for <em>Deaths</em> ([Population]x[Death
 rate]).</li>
 <li>We will use a <em>Normal distribution</em> to represent how the
 per-capita birth rate changes each year. This could represent climatic
-variablity – “good years” and “bad years”. The <em>Normal
+variability – “good years” and “bad years”. The <em>Normal
 distribution</em> is commonly used for this type of variability- it is
 characterized by an average value (<strong>mean</strong>) and a
 variability measure (<strong>standard deviation</strong>). To do this in

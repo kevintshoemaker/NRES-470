@@ -523,9 +523,9 @@ individuals of each stage are in the population each year. We have
 <p>In this case, computing survival and fecundity (and variation in
 these parameters, and density-dependence) is relatively
 straightforward!</p>
-<p><img src="census1.png" style="width:40.0%" /></p>
-<p><img src="census2.png" style="width:80.0%" /></p>
-<p><img src="census3.png" style="width:80.0%" /></p>
+<p><img src="figures/census1.png" style="width:40.0%" /></p>
+<p><img src="figures/census2.png" style="width:80.0%" /></p>
+<p><img src="figures/census3.png" style="width:80.0%" /></p>
 <p><strong>PROS</strong> - Can estimate survival and fecundity, env.
 stochasticity, density dependence- pretty much everything we want for a
 population model!</p>
@@ -554,8 +554,7 @@ know:
 </li>
 <li>Now we can solve for the unknown – hatchling survival!<br />
 </li>
-<li>For an example of this, see <a
-href="congdon%20et%20al%201993.pdf">Congdon et al 1993</a><br />
+<li>For an example of this, see Congdon et al 1993 (available on WebCampus)<br />
 </li>
 </ul></li>
 </ul></li>
@@ -604,8 +603,8 @@ href="https://www.astronomyclub.xyz/maternal-effect/does-ecology-have-laws.html"
 often called “Macroecology”</li>
 </ul></li>
 </ul>
-<p><img src="allometry2.jpg" style="width:50.0%" /></p>
-<p><img src="allometry1.jpg" style="width:50.0%" /></p>
+<p><img src="figures/allometry2.jpg" style="width:50.0%" /></p>
+<p><img src="figures/allometry1.jpg" style="width:50.0%" /></p>
 </div>
 </div>
 <div id="aside--is-expert-opinion-okay-to-use" class="section level2">
@@ -638,7 +637,7 @@ The analytical techniques can be difficult to master</p>
 <div id="statistics-and-wildlife-population-ecology"
 class="section level2">
 <h2>Statistics and wildlife population ecology</h2>
-<p><img src="statistics1.png" style="width:60.0%" /></p>
+<p><img src="figures/statistics1.png" style="width:60.0%" /></p>
 <p>Capture-recapture analyses are derived from central principles of
 probability and statistics.</p>
 <div id="pva-parameters-estimable-from-cmr-data" class="section level3">
@@ -669,7 +668,7 @@ year, and subsequently released.</p>
 <p>A “2” indicates that an animal was successfully captured in a given
 year but was not released back into the population (probably died due to
 handling or capture).</p>
-<p><img src="caphist1.png" style="width:60.0%" /></p>
+<p><img src="figures/caphist1.png" style="width:60.0%" /></p>
 </div>
 <div id="two-main-types-of-cmr-analyses" class="section level3">
 <h3>Two main types of CMR analyses</h3>
@@ -684,7 +683,7 @@ is, abundance does not change! We attempt to estimate abundance!</p>
 <li>No emigration</li>
 <li>All individuals are observable (but not necessarily observed…)</li>
 </ul>
-<p><img src="peterson1.png" style="width:75.0%" /></p>
+<p><img src="figures/peterson1.png" style="width:75.0%" /></p>
 <p>Parameters estimated:</p>
 <ul>
 <li>Abundance</li>
@@ -734,10 +733,10 @@ will output results such as survival rate and capture probability!!</p>
 class="section level2">
 <h2>Example of an open-population mark-recapture analysis!</h2>
 <p>Let’s run through a CJS analysis in R! To follow along, please <a
-href="LECTURE15.R">save this script and load it up in Rstudio</a>.</p>
+href="code/LECTURE15.R">save this script and load it up in Rstudio</a>.</p>
 <p>NOTE: this analysis includes both males and females (unlike the
 example in Lab 7), so the results will look somewhat different!</p>
-<p><img src="dipper1.png" style="width:50.0%" /></p>
+<p><img src="figures/dipper1.png" style="width:50.0%" /></p>
 <p>The European dipper data is THE classic example of a CMR dataset.
 Let’s look at it!</p>
 <pre class="r"><code># Cormack-Jolly-Seber (CJS) model in R  --------------------------
@@ -779,7 +778,7 @@ dipper.proc=process.data(dipper,model=&quot;cjs&quot;,begin.time=1)  # Helper fu
 
 capture.output(suppressMessages(   # note: this is just to suppress messages to avoid cluttering the website...
       mod.Phit.pt &lt;-  crm(dipper.proc,dipper.ddl,model.parameters=list(Phi=list(formula=~time),p=list(formula=~time)),method=&quot;Nelder-Mead&quot;,hessian = T)
-),file=&quot;temp.txt&quot;) 
+),file=&quot;data/temp.txt&quot;) 
 
 mod.Phit.pt   # print out model</code></pre>
 <pre><code>## 
@@ -809,7 +808,7 @@ mod.Phit.pt   # print out model</code></pre>
 
 capture.output(suppressMessages(
   mod.Phidot.pdot &lt;- crm(dipper.proc,dipper.ddl,model.parameters = list(Phi=list(formula=~1),p=list(formula=~1)),method=&quot;Nelder-Mead&quot;,hessian = TRUE)
-),file=&quot;temp.txt&quot;)
+),file=&quot;data/temp.txt&quot;)
 
 mod.Phidot.pdot</code></pre>
 <pre><code>## 
@@ -829,7 +828,7 @@ mod.Phidot.pdot</code></pre>
 
 capture.output(suppressMessages(
   mod.Phisex.psex &lt;- crm(dipper.proc,dipper.ddl,model.parameters = list(Phi=list(formula=~sex),p=list(formula=~sex)),method=&quot;Nelder-Mead&quot;,hessian = TRUE)
-),file=&quot;temp.txt&quot;)
+),file=&quot;data/temp.txt&quot;)
 
 mod.Phisex.psex</code></pre>
 <pre><code>## 
@@ -867,7 +866,7 @@ cml=create.model.list(c(&quot;Phi&quot;,&quot;p&quot;))    # create list of all 
 
 capture.output(suppressMessages(suppressWarnings(
   allmodels &lt;- crm.wrapper(cml,data=dipper.proc, ddl=dipper.ddl,external=FALSE,accumulate=FALSE,method=&quot;Nelder-Mead&quot;,hessian=TRUE)
-)),file=&quot;temp.txt&quot;)
+)),file=&quot;data/temp.txt&quot;)
 
 
 # AIC model selection  ----------------------------

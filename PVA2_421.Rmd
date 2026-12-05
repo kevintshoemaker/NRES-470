@@ -16,7 +16,7 @@ knitr::opts_chunk$set(echo = TRUE, cache = TRUE)
 
 In this module we will use a PVA to do investigate the future of the grizzly bear population in Yellowstone National Park.
 
-![](grizzly1.jpg)
+![](figures/grizzly1.jpg)
 
 Our goal is to better understand the conservation outlook for the grizzly bear population in Yellowstone park, and how many bears the park may be able to support!
 
@@ -36,7 +36,7 @@ Like any scientific research, you first need to start with one or more testable 
 Once you have your research questions, the basic process looks something like this:
 
 
-![](PVAschematic1.png) 
+![](figures/PVAschematic1.png) 
 
 
 ### Step 1: Life history
@@ -94,7 +94,7 @@ Based on a literature review, we determined that there are four main stages in t
 
 Therefore, our conceptual life history diagram looks something like this!
 
-![](IM16.jpg)
+![](figures/IM16.jpg)
 
 You can "clone" the base grizzly bear model [here](https://insightmaker.com/insight/162303/Yellowstone-Grizzlies-Unparameterized). This model has not yet been *parameterized*!
 
@@ -106,18 +106,18 @@ This table actually has *two alternative parameterizations*, one summarized from
 
 NOTE: we are not paying any attention to males! Population models are often *female-only*, since females are usually the primary drivers of population dynamics.
 
-![](grizzly_table1.jpg)
+![](figures/grizzly_table1.jpg)
 
-The table is from [this scientific report](YellowstoneScience-BearIssue.pdf) ([alternative link](https://www.nps.gov/yell/learn/upload/YellowstoneScience-BearIssue.pdf))
+The table is from [this scientific report](https://www.nps.gov/yell/learn/upload/YellowstoneScience-BearIssue.pdf)
 
 What about population size? 
 
-From [Schwartz et al 2006](schwarz_grizzly1.pdf) we know that:
+From Schwartz et al 2006 we know that:
 
 1. Adult (reproductive) females represent approximately half (50%) of the total female population. 
 2. Total abundance of adult females in the greater Yellowstone park area (solid squares plus the open triangles) was ca. 10 in 1983 and ca. 40 in 2001/2002 
 
-![](grizzly_table2.jpg)
+![](figures/grizzly_table2.jpg)
 
 Let's use the initial (1983) abundances (all female!) to initialize our model:
 
@@ -148,7 +148,7 @@ Okay, let's run the model!
 3. Now let's change the parameterization to reflect the vital rates observed for the period 2002 to 2011 in the table:
 
 
-![](grizzly_table1.jpg)
+![](figures/grizzly_table1.jpg)
 
 In 2002 the population was more like 40 females- so let's use the following values for the initial population size!
 
@@ -246,9 +246,9 @@ For example, this one is density-independent:
 
 ##### using the sensitivity testing tool to evaluate risk
 
-Use the "sensitivity testing" option in the "Tools" menu to run multiple simulations. You can visually assess the risk of falling below a certain abundance threshold by examining whether a particular quantile (e.g., 90%) of your simulation results (the output from the sensitivity testing tool) falls below a particular threshold (e.g., 1 individuals) over a specified number of years (e.g., 50 year). For example, the following figure illustrates a population with an extinction risk of approximately 5% (90% of the simulations fall within the blue region, so 5% of simulations fell below the threshold and the remaining 5% of of simulations were larger than the upper bound of the blue region) :
+Use the "sensitivity testing" option in the "Tools" menu to run multiple simulations. You can visually assess the risk of falling below a certain abundance threshold by examining whether a particular quantile (e.g., 90%) of your simulation results (the output from the sensitivity testing tool) falls below a particular threshold (e.g., 1 individuals) over a specified number of years (e.g., 50 year). For example, the following figure illustrates a population with an extinction risk of approximately 5% (90% of the simulations fall within the blue region, so 5% of simulations fell below the threshold and the remaining 5% of simulations were larger than the upper bound of the blue region) :
 
-![](MVP1.png)
+![](figures/MVP1.PNG)
 
 You can compute the risk of extinction or decline more quantitatively as the fraction of replicates that failed to meet the specified criterion. That is, you can divide the total number of simulations falling below the threshold by the total number of replicates.
 

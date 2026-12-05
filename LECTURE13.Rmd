@@ -69,7 +69,7 @@ In practice, metapopulation ecology covers a broad range of scenarios: as long a
 
 NOTE: in some definitions, a "metapopulation" is more narrowly defined as a set of similar patches with limited connectivity and with at least some unoccupied patches at each time period (see figure below). I prefer the more inclusive definition!
 
-![](MP1.jpg)
+![](figures/MP1.jpg)
 
 The term "classical metapopulation model" refers to models where we don't keep track of abundance ($N$ is no longer our primary unit of interest). Instead, we only consider **patch occupancy** (the number or fraction of patches in the metapopulation that are occupied) - like the models in Gotelli Chapter 4. 
 
@@ -77,13 +77,13 @@ That is, we only care about whether a patch is occupied ($N > 0$ in a given patc
 
 In 'classical' metapopulation models, we assume that all areas outside a patch are completely unsuitable (i.e., they are NOT habitat, although individuals may be able to move between patches via dispersal). 
 
-![](patch1.jpg){width=40%}
+![](figures/patch1.jpg){width=40%}
 
 However, we CAN keep track of patch abundance in a metapopulation model if we really want to (like the more complex metapopulation model in the final part of lab 6!).     
 
 The simplest classical metapopulation models (like those in Gotelli Ch 4) don't even keep track of the number of occupied patches on the landscape- they only keep track of the fraction of occupied patches in the landscape ($f$)!
 
-![](MP2.jpg){width=50%}
+![](figures/MP2.jpg){width=50%}
 
 Instead of keeping track of the number of individuals dispersing among patches, classical metapopulation models only consider the consequences of dispersal, which include *colonization* of unoccupied (empty) patches and the *rescue effect* (immigration preventing extinction of a patch; see below). 
 
@@ -159,7 +159,7 @@ On the other hand, the extinction rate approaches $e$ as the metapopulation appr
 
 ### 'Dynamic' stability
 
-In the classical metapopulation model, extinction is not necessarily uncommon. Patches go extinct -- small patches can be highly vulnerable to demographic stochasiticity as we know! -- but as long as patches can get re-colonized, we can reach an equilibrium, where extinctions and colonizations cancel each other out. In a classical metapopulation model, this is often a *stable equilibrium*, and a stable metapopulation in which local extinctions are possible ($p_e > 0$) is called **dynamically stable**. That is, any given patch could be extinct at any given time, but on the whole, the size of the metapopulation (total patches occupied) is relatively stable and not at risk of **regional (or global) extinction**!
+In the classical metapopulation model, extinction is not necessarily uncommon. Patches go extinct -- small patches can be highly vulnerable to demographic stochasticity as we know! -- but as long as patches can get re-colonized, we can reach an equilibrium, where extinctions and colonizations cancel each other out. In a classical metapopulation model, this is often a *stable equilibrium*, and a stable metapopulation in which local extinctions are possible ($p_e > 0$) is called **dynamically stable**. That is, any given patch could be extinct at any given time, but on the whole, the size of the metapopulation (total patches occupied) is relatively stable and not at risk of **regional (or global) extinction**!
 
 The concept of dynamic metapopulation stability- in which extinctions and colonizations balance out - has much in common with the dynamic stability of a single population at carrying capacity - in which any given individual could die at any given time, but deaths and births approximately balance out!
 
@@ -219,7 +219,7 @@ bonus question: what is the risk of global extinction assuming the risk of extin
 
 One important and practically useful concept related to metapopulations is that of **source-sink dynamics**
 
-![](sourcesink1.jpg)
+![](figures/sourcesink1.jpg)
 
 In the real world, patches vary in size and quality. That is, the assumption of homogeneity of patches (inherent to the classical metapopulation framework) is unlikely to be met in most real metapopulations! 
 
@@ -233,7 +233,7 @@ A **source population** is defined as a patch with a positive intrinsic growth r
 
 A **sink population** is defined as a patch with a negative intrinsic growth rate (r<0). A sink population *would go extinct* if it were not for the constant input of immigrants from nearby **source populations**. Sink populations can not persist in isolation. 
 
-A **pseudo-sink population** is defined as a patch with intrinsic rate of growth above zero (r>0) whose abundance is *artifically augmented* by immigrants from nearby source populations. In isolation (in the absence of immigration from a nearby source population) a pseudo-sink would not go extinct (a true sink would go extinct!), but would settle at a lower equilibrium abundance (i.e., its own carrying capacity). That is, a pseudo-sink *maintains an equilibrium abundance above its carrying capacity due to the influx of immigrants from one or more nearby source populations*.
+A **pseudo-sink population** is defined as a patch with intrinsic rate of growth above zero (r>0) whose abundance is *artificially augmented* by immigrants from nearby source populations. In isolation (in the absence of immigration from a nearby source population) a pseudo-sink would not go extinct (a true sink would go extinct!), but would settle at a lower equilibrium abundance (i.e., its own carrying capacity). That is, a pseudo-sink *maintains an equilibrium abundance above its carrying capacity due to the influx of immigrants from one or more nearby source populations*.
 
 One final definition:
 
@@ -247,7 +247,7 @@ In this exercise, we will explore source-sink dynamics!
 
 1. First click on this [link](https://insightmaker.com/insight/107587/Source-Sink-2) and clone this *population-based source-sink model* in InsightMaker. This model represents a four-patch metapopulation with one large source population and three smaller sink populations. The sink populations are located at varying distances from the source population. Here is the approximate *spatial configuration* of this metapopulation:
 
-![](sourcesink1.png)
+![](figures/sourcesink1.png)
 
 
 2. Make sure the model parameters are at default values. The default parameters should be:

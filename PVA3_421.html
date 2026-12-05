@@ -465,9 +465,9 @@ of real demographic data in projecting a population into the future. We
 will use this PVA to do some management-relevant <strong>scenario
 testing</strong>.</p>
 <p>If you’d like to follow along in R, you can use <a
-href="PVA3_421.R">this script</a></p>
+href="code/PVA3_421.R">this script</a></p>
 <p>If you’d like to follow along in Excel, you can load the base Excel
-model <a href="Loggerhead2019.xlsx">here</a></p>
+model <a href="data/Loggerhead2019.xlsx">here</a></p>
 <p>And here is the InsightMaker link we will use: <a
 href="https://insightmaker.com/insight/77078/Loggerhead-PVA-base-model">https://insightmaker.com/insight/77078/Loggerhead-PVA-base-model</a>.</p>
 <div
@@ -487,13 +487,13 @@ Loggerhead and the threats it faces: <a
 href="https://www.youtube.com/watch?v=yhFCOWMsBZQ&amp;t=266s">https://www.youtube.com/watch?v=yhFCOWMsBZQ&amp;t=266s</a></p>
 <div id="background" class="section level3">
 <h3>Background</h3>
-<p><img src="loggerhead2.jpg" /></p>
+<p><img src="figures/loggerhead2.jpg" /></p>
 <p>The loggerhead sea turtle, <em>C. caretta</em>, is a large marine
 turtle with a nearly global distribution. Nesting areas in the USA occur
 along the Atlantic coast from New Jersey to Texas, although individuals
 may be observed along the Pacific coast and in Hawaii.</p>
-<p><img src="loggerhead3.jpg" /></p>
-<p><img src="loggerhead4.jpg" /></p>
+<p><img src="figures/loggerhead3.jpg" /></p>
+<p><img src="figures/loggerhead4.jpg" /></p>
 <p>The species has been federally listed since 1978 (some population
 segments listed as “Threatened”, and others as “Endangered”. When a
 species is listed, the Endangered Species Act (ESA) requires that a
@@ -510,7 +510,7 @@ alteration of nesting beaches and bycatch from commercial fisheries.</p>
 <ol style="list-style-type: decimal">
 <li><strong>Threats to nesting beaches</strong></li>
 </ol>
-<p><img src="loggerhead5.jpg" /></p>
+<p><img src="figures/loggerhead5.jpg" /></p>
 <p>Adult females lay their eggs (ca. three nests every 2-3 years, up to
 190 eggs/nest) on sandy beaches between April and September. Eggs
 incubate under the sand for 2-3 months, and juveniles make a mad
@@ -537,7 +537,7 @@ frequented by inshore shrimp trawling vessels. Hence <em>accidental
 capture (“bycatch”)</em> and subsequent drowning in the nets and traps
 used by these vessels is common- especially for juveniles!</li>
 </ul>
-<p><img src="trawl1.png" /></p>
+<p><img src="figures/trawl1.png" /></p>
 <ul>
 <li>In addition to these primary threats, sea-going juveniles and adults
 face mortality due to <em>bycatch</em> in longline, hook-and-line, and
@@ -590,8 +590,7 @@ each year (often called ‘fecundity’).</li>
 <h3>Step 2: parameterize the model</h3>
 <p>Transition rates for turtles and other species are often estimated on
 the basis of <em>capture-mark-recapture</em> (CMR) data.</p>
-<p>Here are some relevant parameters, from <a
-href="Crowder1994.pdf">this paper</a> (originally from Crouse et
+<p>Here are some relevant parameters, from Crowder et al. 1994 (originally from Crouse et
 al. 1987):</p>
 <p><em>Transition from stage 1-2 (hatchling to small juvenile)</em>:
 0.675<br />
@@ -630,7 +629,7 @@ class="section level4">
 <li>In Excel, your projection matrix would look something like
 this:</li>
 </ul>
-<p><img src="loggerhead6.jpg.png" /></p>
+<p><img src="figures/loggerhead6.jpg.png" /></p>
 <p>In R, your projection matrix would look like this!</p>
 <pre class="r"><code>##### specify projection matrix!
 
@@ -733,7 +732,7 @@ in IM) by <em>restricting longline fisheries</em>.
 </ul></li>
 </ol>
 <div class="float">
-<img src="ted1.jpg" alt="turtle excluder device" />
+<img src="figures/TED1.jpg" alt="turtle excluder device" />
 <div class="figcaption">turtle excluder device</div>
 </div>
 <p>For each scenario, consider:</p>
@@ -776,10 +775,10 @@ Sunderland, MA.</p>
 <p>Morris, W. F., D. F. Doak, M. Groom, P. Kareiva, J Fieberg, L.
 Gerber, P. Murphy, D. Thomson. 1999. A practical handbook for population
 viability analysis. The Nature Conservancy, Wash., DC.</p>
-<p><a href="Crowder1994.pdf">Crowder, L. B., Crouse, D. T., Heppell, S.
+<p>Crowder, L. B., Crouse, D. T., Heppell, S.
 S., &amp; Martin, T. H. (1994). Predicting the impact of turtle excluder
 devices on loggerhead sea turtle populations. Ecological applications,
-4(3), 437-445.</a></p>
+4(3), 437-445.</p>
 <p>Crouse, D. T., Crowder, L. B., &amp; Caswell, H. (1987). A
 stage‐based population model for loggerhead sea turtles and implications
 for conservation. Ecology, 68(5), 1412-1423.</p>
@@ -790,12 +789,12 @@ class="section level4">
 <p>Since you probably are most familiar with Excel, let’s do it in Excel
 first! Or if you’d like to do it in R instead, I’ve provided some code
 to get you started! You can download the R code <a
-href="PVA3_421.R">here</a></p>
+href="code/PVA3_421.R">here</a></p>
 </div>
 <div id="population-projection-in-excel" class="section level4">
 <h4>Population projection in Excel</h4>
 <p>You can load the base Excel model <a
-href="Loggerhead2019.xlsx">here</a></p>
+href="data/Loggerhead2019.xlsx">here</a></p>
 <ul>
 <li><p>Note that the transition rates are already provided for you in
 the spreadsheet – in the form of a transition matrix!</p></li>
@@ -821,7 +820,7 @@ class="math inline">\(G_i\)</span>) do not change over time.</p>
 Abundance_year0</code></pre>
 <pre><code>## [1] 2000  500  300  300   20</code></pre>
 <p>So your EXCEL file should look something like the one below:</p>
-<p><img src="loggerhead7.png" /></p>
+<p><img src="figures/loggerhead7.png" /></p>
 <p>Using the ‘size-distribution vector’, we can project the population
 size of each size-class next year using the matrix formula: <span
 class="math inline">\(\mathbf{N}_{t+1} = \mathbf{A} \cdot
@@ -918,7 +917,7 @@ population size year to year.</p>
 <p>where <span class="math inline">\(N\)</span> is abundance (as
 always), <span class="math inline">\(t\)</span> is time, often in years
 but could be any time units, and <span
-class="math inline">\(\lambda\)</span> is the multipicative growth rate
+class="math inline">\(\lambda\)</span> is the multiplicative growth rate
 over the time period <span class="math inline">\(t \rightarrow
 t+1\)</span></p>
 <p>The matrix population growth equation looks pretty much the same!</p>

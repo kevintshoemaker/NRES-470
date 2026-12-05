@@ -22,7 +22,7 @@ knitr::opts_chunk$set(echo = TRUE, cache = TRUE)
 ```
 
 
-[Click here for Excel workbook link](NRES421_2026.xlsx)  
+[Click here for Excel workbook link](data/NRES421_2026.xlsx)  
 
 If you don't have Excel, try loading this file up using Google Drive and opening in Sheets.    
 
@@ -67,9 +67,9 @@ text(25,20000000, "intrinsic rate of growth = 0.15")
 ```
 
 
-![](Human_population_growth_from_1800_to_2000.png){width=40%}
+![](figures/Human_population_growth_from_1800_to_2000.png){width=40%}
 
-![](positivefeedback1.png){width=40%}
+![](figures/positivefeedback1.png){width=40%}
 
 The takeaway? With sufficient resources (e.g., plenty of food, shelter, nest sites, etc.), collections of living things grow in a **positive feedback** loop. More individuals in the population means greater potential for growth (e.g., more babies entering the population!), which means EVEN GREATER potential for population growth.  
 
@@ -113,7 +113,7 @@ We could keep on adding more and more realism and complexity, but hopefully you 
 
 ## Case study: Gopher tortoise conservation status
 
-[PPT slides](GT1.pptx)
+[PPT slides](docs/GT1.pptx)
 
 ### Quick exercise
 
@@ -123,7 +123,7 @@ Based on the results of your tests: (1) was the population growth rate sensitive
 
 ## Case study: Red Knots and Horseshoe Crabs
 
-[PPT slides](REKN2.pptx)
+[PPT slides](docs/REKN2.pptx)
 
 ### Quick exercise
 
@@ -133,7 +133,7 @@ How do the two models (original and reanalysis) differ in terms of the sensitivi
 
 ## Case study: Piping Plover nest protection
 
-[Plover slides](Plover1.pptx)
+[Plover slides](docs/Plover1.pptx)
 
 ### Exercise
 
@@ -156,7 +156,7 @@ See the slides for details!
 
 ### A (too) simple population model
 
-[InsightMaker](insightmaker.com) is a web-based visual programming language for modeling the dynamics of inter-connected systems.
+[InsightMaker](https://insightmaker.com) is a web-based visual programming language for modeling the dynamics of inter-connected systems.
 
 Any **dynamical system** (like a wildlife population) consists of [Stocks] (the quantities of interest) and [Flows] (the inputs and outputs to these quantities).
 
@@ -168,7 +168,7 @@ Imagine our stock represents *Moose*!
 
 *Moose Births* would then be the input [Flow] to the population of *Moose* over time (number entering each year). Similarly, *Moose Deaths* would represent the output [Flow] (number exiting each year).
 
-![](IM13.jpg)
+![](figures/IM13.jpg)
 
 If the [Flow] into the stock is larger than the [Flow] out of the stock, then the [Stock] increases over time.
 
@@ -196,7 +196,7 @@ Click on [this link](https://insightmaker.com/insight/162299/NRES-421-In-Class-D
 
 Your model should look something like this:
 
-![](IM14.jpg)
+![](figures/IM14.jpg)
 
 3. Click on the two [Flows] (Births and Deaths) and note the equation displayed on the right-hand menu. Do these equations make sense? 
 
@@ -227,11 +227,11 @@ We could keep on adding more and more realism and complexity, but hopefully you 
 
 Which one of these figures is most likely to be from a real wildlife population??
 
-![](fluct1.jpg)
+![](figures/fluct1.jpg)
 
 OR
 
-![](nofluct1.jpg)
+![](figures/nofluct1.jpg)
 
 ### Wildlife populations fluctuate over time!
 
@@ -255,7 +255,7 @@ We can't be certain whether next year or the year after that will be a good year
 
 The key is to **embrace uncertainty**. As population ecologists, we have some tricks to help us manage and account for unpredictable variation in our study systems:
 
-![](dice1.png){width=20%}
+![](figures/dice1.png){width=20%}
 
 ### How to model uncertainty
 
@@ -267,7 +267,7 @@ When we use stochastic models, we often want to run lots of **replicates**. Each
 
 We can then interpret the _cloud of possible futures_ rather than just the results from a single model run!
 
-![](IM15.jpg)
+![](figures/IM15.jpg)
  
 Here we see that the population went extinct three times out of a total of 50 replicates. 
 
@@ -276,7 +276,7 @@ To ensure that each model run (replicate) -- or each year of each model run -- i
 
 A random number generator is like a box of (potentially infinite) possible numbers -- a lottery ball machine for example! Each time we want a new number we reach in and pull one out randomly, record the number, put it back in and shake it up again.
 
-![](lottery1.png){width=20%}
+![](figures/lottery1.png){width=20%}
 
 
 
@@ -318,7 +318,7 @@ Now, change the initial abundance to 500 and re-run the "Sensitivity Testing" to
 
 ### Aside: Mathematics and modeling in Ecology
 
-![](1976_Elton.jpg)
+![](figures/1976_Elton.jpg)
   
 "Like most mathematicians, he takes the hopeful biologist to the edge of the pond, points out that a good swim will help his work, and then pushes him in and leaves him to drown"   
   - Charles Elton (referring to a work by Alfred Lotka)   
@@ -334,11 +334,11 @@ $\Delta N$ represents the change in population size, ${N_{t+1}}-{N_t}$
 
 The famous "BIDE" equation is a way to break down $\Delta N$ into components.
 
-![](IM12.jpg)
+![](figures/IM12.jpg)
 
 $\Delta N = B + I - D - E \qquad \text{(Eq. 1)}$
 
-where $B$ represents the total number of births per time period, $I$ reprents the number of immigrants, $D$ represents the number of deaths, and $E$ represents the number of emigrants.    
+where $B$ represents the total number of births per time period, $I$ represents the number of immigrants, $D$ represents the number of deaths, and $E$ represents the number of emigrants.    
 
 If we ignore immigration and emigration, then the BIDE equation simplifies to:
 
@@ -356,7 +356,7 @@ $b = \frac {B_t}{N_t} \qquad \text{(Eq. 3)}$
 
 $B_t = b \cdot N_t$
 
-The letter $t$ of course represents time, which ofen denotes years. 
+The letter $t$ of course represents time, which often denotes years. 
 
 In plain English, the above equation could be described as follows: "the number of births at a given time is equal to the per-capita birth rate times the total population size at that time". (literally, *per capita* means "by heads" in Latin. So we multiply the birth rate "per head" by the total number of heads!).
 
@@ -403,7 +403,7 @@ $N_{t}=\lambda^{t} \cdot N_0  \qquad \text{(Eq. 13)}$
 
 ### Continuous population growth
 
-Most PVA models involve discrete population growth (growth occurrs at discrete points in time, e.g., once each year). 
+Most PVA models involve discrete population growth (growth occurs at discrete points in time, e.g., once each year). 
 
 In a *continuous population growth* model, the population is constantly changing: for a growing population, no matter how small the time interval, the population will be bigger at the next time step. 
 
@@ -445,11 +445,11 @@ $N_t = N_0 e^{rt}  \qquad \text{(Eq. 10)}$
 
 9. Now draw a [Link] from *birth rate* to the "Births" [Flow]. In InsightMaker, flow of information is represented by a [Link]. To create a [Link], click **Link** in the **Connections** part of the toolbar. When you mouse over the *birth rate* click on the right-arrow, drag to the [Flow] and release. You now have a [Link] on top of the [Flow]. Now hold the Shift Key and click in the middle of the [Link] and a little little green node will be created on the [Link]. You can select this node and drag it to make a visually pleasing curved line! 
 
-10. Repeat step 10 for the the *death rate* variable. 
+10. Repeat step 10 for the *death rate* variable. 
 
 Your model should look something like this:
 
-![](IM14.jpg)
+![](figures/IM14.jpg)
 
 11. Open the *Equation editor window* for the [Flow] and set it to [Moose] times [birth rate]. To make sure you don't make any typing errors, it's best to add variables to your equation by clicking on the variable names in the right-hand panel of the equation editor. The equation in the equation editor window should look like this:
 
@@ -586,7 +586,7 @@ And do the same for *Deaths*!
 [Moose]*[Death rate]
 ```
 
-2. We will use a *Normal distribution* to represent how the birth rate changes each year. This could represent climatic variablity -- "good years" and "bad years". The *Normal distribution* is commonly used for this type of variability- it is characterized by an average value (**mean**) and a variability measure (**standard deviation**). To do this in InsightMaker, use the following formula for the *Birth Rate* variable:
+2. We will use a *Normal distribution* to represent how the birth rate changes each year. This could represent climatic variability -- "good years" and "bad years". The *Normal distribution* is commonly used for this type of variability- it is characterized by an average value (**mean**) and a variability measure (**standard deviation**). To do this in InsightMaker, use the following formula for the *Birth Rate* variable:
 
 ```
 RandNormal(0.4, 0.4)
@@ -672,7 +672,7 @@ To illustrate what we can do with your PVA results, here is a very simple PVA mo
 
 For this demo I'm using the *"R" programming language* because of its flexible and powerful visualization tools. You can download R for yourself from [this website](https://cran.r-project.org/):
 
-If you want to follow along, click on the link [here](PVA1_421.R)
+If you want to follow along, click on the link [here](code/PVA1_421.R)
 
 For simplicity, let's ignore age structure.  
 
@@ -864,8 +864,8 @@ Population threats can be classified as either deterministic or stochastic.
 
 ### Deterministic threats
 
-![](Fragmentation1.jpg)
-![](harvest1.jpg)
+![](figures/Fragmentation1.jpg)
+![](figures/harvest1.jpg)
 
 Given what we know (and what we don't know!) about our study system, what is the population-level impact of: 
 
@@ -892,7 +892,7 @@ Given what we know (and what we don't know!) about our study system, what is the
 ## A general PVA workflow
 
 
-![](PVAschematic1.png) 
+![](figures/PVAschematic1.png) 
 
 ### Step 0: Define your questions/hypotheses
 
@@ -947,11 +947,11 @@ Okay, now let's build a PVA model together!
 ```{r eval=FALSE, echo=FALSE}
 
 
-# ![](grizzly1.jpg)
+# ![](figures/grizzly1.jpg)
 # 
-# We will end this short-course by building a PVA for the loggerhead sea turtle, *Caretta caretta*, which is based on a paper by [Crowder et al 1994](Crowder1994.pdf).
+# We will end this short-course by building a PVA for the loggerhead sea turtle, *Caretta caretta*, which is based on a paper by Crowder et al 1994.
 # 
-# ![](caretta1.jpg)
+# ![](figures/caretta1.jpg)
 
 # 
 # **Please pause and take a minute to write down your response to the following question:** 
@@ -971,7 +971,7 @@ Okay, now let's build a PVA model together!
 # 
 # [Horseshoe Crab model](https://insightmaker.com/insight/gim35Z9XDbmFy7gcQy2JD/Horseshoe-crab-model)
 # 
-# [Key PPT slides for exercises](REKN.pptx)
+# [Key PPT slides for exercises](docs/REKN.pptx)
 
 
 # [--go to grizzly PVA!--](PVA2_421.html)

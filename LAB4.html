@@ -465,7 +465,7 @@ complicated, they are at their heart a structured version of the
 discrete exponential growth model: <span
 class="math inline">\(N_{t+1}=\lambda \cdot N_t\)</span>.</p>
 <p>If you want to follow along in R, you can find the R script <a
-href="LAB4.R">here</a>. I recommend right-clicking on the link, saving
+href="code/LAB4.R">here</a>. I recommend right-clicking on the link, saving
 the script to a designated folder, and loading up the script in
 RStudio.</p>
 <div id="mathematics-of-matrix-population-models"
@@ -623,7 +623,7 @@ obvious one is <em>projection</em>:</p>
 <p>This lab demo contains a bunch of R code (R makes it pretty easy -
 and fast- to run matrix population models!).</p>
 <p>If you want to follow along in R, you can find the R script <a
-href="LAB4.R">here</a>.</p>
+href="code/LAB4.R">here</a>.</p>
 <p>We have already seen the matrix projection equation (Eq. 2, above).
 Here is how we can implement this in R:</p>
 <pre class="r"><code># Matrix projection in R ---------------------
@@ -781,9 +781,9 @@ class="section level2">
 age-structured (Leslie) matrix population model. But first, you are
 asked to translate a life table into an age-structured transition
 matrix!</p>
-<p>Here is the life table: <a href="life_table4.xlsx">Excel
+<p>Here is the life table: <a href="data/life_table4.xlsx">Excel
 format</a><br />
-<a href="life_table4.csv">CSV format</a></p>
+<a href="data/life_table4.csv">CSV format</a></p>
 <table>
 <thead>
 <tr class="header">
@@ -873,7 +873,7 @@ pre-breeding census model, so I have chosen to focus on the pre-breeding
 census model in this course.</p>
 <p>1a (image upload). Upload an image file of the full transition matrix
 (16 numbers, arranged in 4 rows and 4 columns) to WebCampus. To maximize
-our abililty to give you partial credit, please include all calculations
+our ability to give you partial credit, please include all calculations
 you needed to arrive at your final solution.</p>
 <p>1b (short answer). Describe (in words) how you computed the number in
 row 1, column 3 of your matrix (fecundity of 3-year-olds).</p>
@@ -947,7 +947,7 @@ matrix!</h2>
 <p>Return to the InsightMaker model you created in Lab 3 (exercise 3 –
 that is, an age structured population model. Your model should look
 something like this:</p>
-<p><img src="IM7.jpg" style="width:50.0%" /></p>
+<p><img src="figures/IM7.jpg" style="width:50.0%" /></p>
 <p>Make sure the parameters are at the original values specified in
 Exercise 3 of Lab 3 (before altering mortality rates as part of lab 3
 question 3c). As a reminder, here they are again:</p>
@@ -1000,11 +1000,11 @@ class="section level4">
 <h4>Use the following stage matrix to answer questions 3a-b</h4>
 <p>Here is a stage-based matrix to use for building your InsightMaker
 model:</p>
-<p>Click <a href="stage_matrix1.csv">here</a> to download the CSV
+<p>Click <a href="data/stage_matrix1.csv">here</a> to download the CSV
 file.<br />
-Click <a href="stage_matrix1.xlsx">here</a> to download the same matrix
+Click <a href="data/stage_matrix1.xlsx">here</a> to download the same matrix
 as an Excel file.</p>
-<pre class="r"><code>stmat &lt;- read.csv(&quot;stage_matrix1.csv&quot;)
+<pre class="r"><code>stmat &lt;- read.csv(&quot;data/stage_matrix1.csv&quot;)
 stmat &lt;- as.matrix(stmat[,-1])
 rownames(stmat) &lt;- colnames(stmat)
 stmat</code></pre>

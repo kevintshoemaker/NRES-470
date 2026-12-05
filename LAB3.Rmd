@@ -75,13 +75,13 @@ Generally, reproductive value is maximized around the age of first reproduction.
 
 **Q:** Why is the reproductive value adjusted by the population growth rate??  
 
-Here is a sample life table for practice!!   [click here to download](life_table.xlsx) 
+Here is a sample life table for practice!!   [click here to download](data/life_table.xlsx) 
 
-And here is a more complex life table- for even more practice! This one is based on Peter and Rosemary Grant's work with the Galapagos finches. This life table is based on their data for cactus finches!  [click here to download](cactus_finch.csv). You probably want to convert it to Excel format before working with it. 
+And here is a more complex life table- for even more practice! This one is based on Peter and Rosemary Grant's work with the Galapagos finches. This life table is based on their data for cactus finches!  [click here to download](data/cactus_finch.csv). You probably want to convert it to Excel format before working with it. 
 
 ## Exercise 1: life table analysis
 
-![](blackrobin.jpg){width=30%}
+![](figures/blackrobin.jpg){width=30%}
 
 Let's imagine that we are following a *cohort* of reintroduced Chatham Island robins on a small island through time. 
 
@@ -91,10 +91,10 @@ Let's imagine that we are following a *cohort* of reintroduced Chatham Island ro
 - Of the original robins released on the island, we record the following numbers over 5 years revisiting the island (starting with 400 at year 0): 175 (year 1), 103 (year 2), 45 (year 3), 19 (year 4), and 0 (year 5).
 - We record the following per-capita reproductive rates for each age: 0, 0.8, 2.4, 2.9, 0.4, and 0        
 
-You can load these data in [this file](life_table2.xlsx). It should look something like this:
+You can load these data in [this file](data/life_table2.xlsx). It should look something like this:
 
 ```{r include=FALSE}
-lifetable <- read.csv("life_table2.csv")
+lifetable <- read.csv("data/life_table2.csv")
 ```
 
 ```{r results='asis', echo=FALSE}
@@ -128,7 +128,7 @@ For the following questions (1g and 1h), set the value of b(1) (cell C3 in Excel
 
 1h (numeric input). After making this change (i.e., delay age-at-maturity by one year), what is your new estimate for the generation time $G$ for this population, in years?  
 
-1i (written response). Imagine you have the following population of black robins this year: 100 individuals of age 0 (newborns) and 10 individuals of age 1. No older indviduals (age 2, 3, 4) exist on the island at this time. How many newborn robins (age 0) would you expect to be born one year from now, assuming no new robins will be born in the population until right before you survey the population next year? Explain how you got your answer! 
+1i (written response). Imagine you have the following population of black robins this year: 100 individuals of age 0 (newborns) and 10 individuals of age 1. No older individuals (age 2, 3, 4) exist on the island at this time. How many newborn robins (age 0) would you expect to be born one year from now, assuming no new robins will be born in the population until right before you survey the population next year? Explain how you got your answer! 
 
 NOTE: you do not need to use InsightMaker or Excel here (although you could!)- just think it through and use a calculator if needed 
 
@@ -138,7 +138,7 @@ HINT: in order to produce offspring one year from now, individuals must first su
 
 ## Exercise 2: another life table analysis
 
-![](uinta.jpg){width=40%}
+![](figures/uinta.jpg){width=40%}
 
 Let's take the Uinta ground squirrel example from the Gotelli book. Take a minute to read the description in Gotelli (end of Ch. 3)... 
 
@@ -148,7 +148,7 @@ The first life table (on the left) represents a cohort of ground squirrels in a 
 
 The second life table (right) represents a cohort of ground squirrels in a population at lower-than-average densities (many individuals were removed from the population prior to the start of the experiment). 
 
-Load up the [Uinta ground squirrel life table data](life_table3.xlsx) given to us by Gotelli (reproduced from Slade and Balph 1974 -- and modified slightly to make it easier to work with). 
+Load up the [Uinta ground squirrel life table data](data/life_table3.xlsx) given to us by Gotelli (reproduced from Slade and Balph 1974 -- and modified slightly to make it easier to work with). 
 
 ### QUESTIONS, Exercise 2: Uinta ground squirrel example
 
@@ -192,7 +192,7 @@ NOTE: this is one of the trickier concepts in population ecology. We will revisi
 
 Your new insight should look something like this: 
 
-![](IM7.jpg){width=50%}
+![](figures/IM7.jpg){width=50%}
 
 6. Parameterize your new age-structured population! 
 

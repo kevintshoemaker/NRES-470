@@ -459,7 +459,7 @@ analysis!</h1>
 </div>
 
 
-<p>First, <a href="LAB7.R">please download this R script and load it in
+<p>First, <a href="code/LAB7.R">please download this R script and load it in
 Rstudio</a> for later.</p>
 <p>Next, let’s go over the basics from the lecture first- <a
 href="LECTURE15.html#capture-mark-recapture_(cmr)_analysis">click
@@ -667,7 +667,7 @@ class="section level2">
 href="http://www.phidot.org/software/mark/docs/book/pdf/chap14.pdf">“gentle
 introduction to program mark”</a>. This example represents a closed
 population that has been surveyed 6 times.</p>
-<p>Load up the Excel file <a href="simple_closed_base.xlsx">here</a>.
+<p>Load up the Excel file <a href="data/simple_closed_base.xlsx">here</a>.
 The first few lines should look something like this:</p>
 <pre class="r"><code>##########
 # CLOSED POPULATION MODELS
@@ -680,7 +680,7 @@ The first few lines should look something like this:</p>
 
 # setwd()     # remember to set your working directory before you read in the data! 
 
-head(read.csv(&quot;simple_closed.csv&quot;))</code></pre>
+head(read.csv(&quot;data/simple_closed.csv&quot;))</code></pre>
 <pre><code>##   sample1 sample2 sample3 sample4 sample5 sample6
 ## 1       0       0       0       1       1       1
 ## 2       0       0       0       1       1       1
@@ -734,8 +734,8 @@ lines)!</p>
 <h5>Program MARK (follow along if you can!)</h5>
 <p>Program MARK wants a particular type of input file (.INP; just a text
 file with special formatting). For the dipper data, it should look
-something like <a href="ed_males.txt">this</a></p>
-<p>Save this <a href="ed_males.txt">text file</a> and re-name it with
+something like <a href="data/ed_males.txt">this</a></p>
+<p>Save this <a href="data/ed_males.txt">text file</a> and re-name it with
 the extension “.inp” rather than the extension “.txt”</p>
 <p>Your INP file should look something like this:</p>
 <pre><code>##         ch group
@@ -769,7 +769,7 @@ kind of analysis you will conduct (Select Data Type). Today we will
 start with a data set that includes live recaptures only so be sure this
 Data Type is selected (Cormack-Jolly-Seber model).</p></li>
 <li><p>Look to the right and you will see a button: Click to Select
-File. Click this button and browse to find the “ed_males.inp” fil you
+File. Click this button and browse to find the “ed_males.inp” file you
 just downloaded. Double click this file to open this file in Program
 Mark. Now click the ‘view this file’ button, which will allow you to see
 the data file. You will see encounter histories (e.g., 1110101,
@@ -782,7 +782,7 @@ number of site visits. The column to the right of the capture histories
 indicate how many individuals in the population exhibit this particular
 capture history. The semicolon at the end indicates the end of the
 record. Note that in this encounter history each individual has its own
-record (the value in the final colummn is always 1). However, it is
+record (the value in the final column is always 1). However, it is
 possible to specify only the unique observed encounter histories and
 indicate the number of individuals with each history.</p></li>
 <li><p>We now have to provide MARK some information about the data. You
@@ -853,7 +853,7 @@ models run so far!</p></li>
 <li><p><strong>Examine Parameter Estimates</strong>: To examine
 parameter estimates click on the model, then move the cursor to the top
 tool bar and click on ‘Retrieve’. Then click on current model. To see
-the parameter estimates for the retrieved model return the curser to the
+the parameter estimates for the retrieved model return the cursor to the
 Results Browser and click the fourth icon from the left (the third
 minipage from the left). A text file will open with a list of parameters
 and their estimates (“view estimates of real parameters in notepad
@@ -1095,7 +1095,7 @@ Monday May 13</em></strong></p>
 <div id="extras-you-can-ignore" class="section level3">
 <h3>Extras (you can ignore!)</h3>
 <p>Now, before running the next model, you need to <a
-href="indcov1.csv">download this dataset</a> to your R working
+href="data/indcov1.csv">download this dataset</a> to your R working
 directory.</p>
 </div>
 </div>

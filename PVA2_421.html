@@ -460,7 +460,7 @@ div.tocify {
 
 <p>In this module we will use a PVA to do investigate the future of the
 grizzly bear population in Yellowstone National Park.</p>
-<p><img src="grizzly1.jpg" /></p>
+<p><img src="figures/grizzly1.jpg" /></p>
 <p>Our goal is to better understand the conservation outlook for the
 grizzly bear population in Yellowstone park, and how many bears the park
 may be able to support!</p>
@@ -482,7 +482,7 @@ species, which is likely to have the greatest bang for the buck?</li>
 </ul>
 <p>Once you have your research questions, the basic process looks
 something like this:</p>
-<p><img src="PVAschematic1.png" /></p>
+<p><img src="figures/PVAschematic1.png" /></p>
 </div>
 <div id="step-1-life-history" class="section level3">
 <h3>Step 1: Life history</h3>
@@ -561,7 +561,7 @@ Furthermore, the subadult stage lasts approximately 3 years, from the
 3rd to the 5th year of life.</p>
 <p>Therefore, our conceptual life history diagram looks something like
 this!</p>
-<p><img src="IM16.jpg" /></p>
+<p><img src="figures/IM16.jpg" /></p>
 <p>You can “clone” the base grizzly bear model <a
 href="https://insightmaker.com/insight/162303/Yellowstone-Grizzlies-Unparameterized">here</a>.
 This model has not yet been <em>parameterized</em>!</p>
@@ -577,13 +577,11 @@ one summarized from data collected during the period from 1983 through
 <p>NOTE: we are not paying any attention to males! Population models are
 often <em>female-only</em>, since females are usually the primary
 drivers of population dynamics.</p>
-<p><img src="grizzly_table1.jpg" /></p>
-<p>The table is from <a href="YellowstoneScience-BearIssue.pdf">this
-scientific report</a> (<a
-href="https://www.nps.gov/yell/learn/upload/YellowstoneScience-BearIssue.pdf">alternative
-link</a>)</p>
+<p><img src="figures/grizzly_table1.jpg" /></p>
+<p>The table is from <a href="https://www.nps.gov/yell/learn/upload/YellowstoneScience-BearIssue.pdf">this
+scientific report</a></p>
 <p>What about population size?</p>
-<p>From <a href="schwarz_grizzly1.pdf">Schwartz et al 2006</a> we know
+<p>From Schwartz et al 2006 we know
 that:</p>
 <ol style="list-style-type: decimal">
 <li>Adult (reproductive) females represent approximately half (50%) of
@@ -592,7 +590,7 @@ the total female population.</li>
 area (solid squares plus the open triangles) was ca. 10 in 1983 and ca.
 40 in 2001/2002</li>
 </ol>
-<p><img src="grizzly_table2.jpg" /></p>
+<p><img src="figures/grizzly_table2.jpg" /></p>
 <p>Let’s use the initial (1983) abundances (all female!) to initialize
 our model:</p>
 <p><em>Cubs:</em> 3<br />
@@ -626,7 +624,7 @@ population is biologically realistic? Why or why not?</p>
 <li>Now let’s change the parameterization to reflect the vital rates
 observed for the period 2002 to 2011 in the table:</li>
 </ol>
-<p><img src="grizzly_table1.jpg" /></p>
+<p><img src="figures/grizzly_table1.jpg" /></p>
 <p>In 2002 the population was more like 40 females- so let’s use the
 following values for the initial population size!</p>
 <p><em>Cubs:</em> 15<br />
@@ -758,7 +756,7 @@ following figure illustrates a population with an extinction risk of
 approximately 5% (90% of the simulations fall within the blue region, so
 5% of simulations fell below the threshold and the remaining 5% of of
 simulations were larger than the upper bound of the blue region) :</p>
-<p><img src="MVP1.png" /></p>
+<p><img src="figures/MVP1.PNG" /></p>
 <p>You can compute the risk of extinction or decline more quantitatively
 as the fraction of replicates that failed to meet the specified
 criterion. That is, you can divide the total number of simulations

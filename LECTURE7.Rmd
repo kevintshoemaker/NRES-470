@@ -27,27 +27,27 @@ knitr::opts_chunk$set(echo = TRUE, cache = TRUE)
 
 # Matrix population models
 
-First of all, this lecture is full of R code (R makes it easy to run matrix population models!). If you want to follow along in R, you can find the R script [here](LECTURE7.R). I recommend right-clicking on the link, saving the script to a designated folder, and loading up the script in RStudio.     
+First of all, this lecture is full of R code (R makes it easy to run matrix population models!). If you want to follow along in R, you can find the R script [here](code/LECTURE7.R). I recommend right-clicking on the link, saving the script to a designated folder, and loading up the script in RStudio.     
 
 ## Why matrices? 
 
 ### Reason 1: simplify!
 
-![](IM7.jpg)
+![](figures/IM7.jpg)
 
 You might recognize this InsightMaker model from Lab 3. This represents an age-structured population with only three age classes. Imagine if there were five age classes, or 10? What if you could jump from (e.g.) stage 3 to stage 5? Or from stage 5 back to stage 3? How many flows would you need, and how many equations would you have to put in all the different flows? The more complex a model gets, the more time it takes to assemble, and the more errors can accumulate. 
 
-![](teasel1.jpg){width=30%}
+![](figures/teasel1.jpg){width=30%}
 
 Consider the teasel example from our textbook. It's absolutely possible to implement this model in InsightMaker, but it would take time, and would be prone to error. And this is far from the most complicated populations out there (although notice that plants can do some things that vertebrate animals can't do- for instance go backwards in developmental stage). 
 
 With matrix models, there is an easier way!
 
-![](gotelli3_6.jpg){width=50%}
+![](figures/gotelli3_6.jpg){width=50%}
 
 The population vital rates for pretty much any age-structured or stage-structured population can be represented as a **matrix** (often called a projection matrix, or transition matrix), which summarizes all the information about survival, birth rates, and transitions between stages! (and the fact that a complex life history like teasel can be easily represented by a standard population matrix illustrates the generality and usefulness of this concept!)
 
-For example, the teasel vital rates can be summarized in [this matrix](teaselmatrix1.csv):
+For example, the teasel vital rates can be summarized in [this matrix](data/teaselmatrix1.csv):
 
 ```{r}
 
@@ -55,7 +55,7 @@ For example, the teasel vital rates can be summarized in [this matrix](teaselmat
 
 # Teasel example from Gotelli: summarizing a complex life history!
 
-teasel <- read.csv("teaselmatrix1.csv", header=T)      # read in the teasel transition matrix from Gotelli
+teasel <- read.csv("data/teaselmatrix1.csv", header=T)      # read in the teasel transition matrix from Gotelli
 teasel <- teasel[,-1]                                  # remove the row names
 teasel_matrix <- as.matrix(teasel)                     # convert to a matrix (from a data frame)
 colnames(teasel_matrix) <- names(teasel)               # assign row and column names
@@ -286,13 +286,13 @@ To answer this question, you may find it helps to load an stage-structured model
 
 As an in-class demo, we will explore what stage-structured population model looks like geometrically. 
 
-It takes a little mental gynmastics, but we need to think of each stage in the population as an axis in a multidimensional space. It's easiest to start with a 2-stage population, which we can visualize in 2 dimensions. 
+It takes a little mental gymnastics, but we need to think of each stage in the population as an axis in a multidimensional space. It's easiest to start with a 2-stage population, which we can visualize in 2 dimensions. 
 
 The abundance vector each year can be viewed as an arrow beginning at the origin (zero vector: {0,0}) and ending at the abundance that year (abundance of stage 1 on the x axis, and abundance of stage 2 on the y axis). 
 
 Over time, you see that the population eventually points in a particular direction (the dominant eigenvector) and grows/declines at a constant rate (the dominant eigenvalue). 
 
-Here's an [R script](playWithMPM.R) in case you want to follow along. 
+Here's an [R script](code/playWithMPM.R) in case you want to follow along. 
 
 ```{r echo=FALSE, message=FALSE, warning=FALSE}
 
@@ -382,7 +382,7 @@ p
 
 Let's take a look at a basic stage-structured population -- specifically [this one](https://insightmaker.com/insight/6vZsNuzGIbisYsFVCSLWZK/Stage-structured-population) - we used this model for running the 'supplementation' example in the 'age structured populations' lecture. In InsightMaker, it looks something like this:
 
-![](IM9.jpg)
+![](figures/IM9.jpg)
 
 Let's convert the vital rates to a three-stage **projection matrix**. Projection matrices are **square matrices** where the number of rows and columns are equal to the number of life stages. In this case, that means three! Let's make a blank matrix for now:
 
@@ -590,9 +590,9 @@ How do you incorporate predator-prey dynamics into a matrix population model?
 
 First, please review the introduction to loggerhead sea turtles [here](PVA3_421.html). 
 
-Next, download the Excel document for this example [here](Loggerhead2024.xlsx). We will work through the Excel example in class.
+Next, download the Excel document for this example [here](data/Loggerhead2024.xlsx). We will work through the Excel example in class.
 
-NOTE: a worked version of the spreadsheet can be found [here](Loggerhead2024_worked.xlsx)
+NOTE: a worked version of the spreadsheet can be found [here](data/Loggerhead2024_worked.xlsx)
 
 Using your Excel spreadsheet, investigate four management scenarios for the loggerhead turtle population:
 
@@ -604,11 +604,11 @@ Using your Excel spreadsheet, investigate four management scenarios for the logg
     - Increase by 10% (add 0.1 to adult survival)          
     
     
-![turtle excluder device](TED1.jpg)    
+![turtle excluder device](figures/TED1.jpg)    
 
 **Top Hat**: Which of the four management recommendations would have the greatest positive effect on this population?
 
-Click this link to download a CSV file of the loggerhead transition matrix (for reading into R): [CSV link](LoggerheadMatrix.csv)
+Click this link to download a CSV file of the loggerhead transition matrix (for reading into R): [CSV link](data/LoggerheadMatrix.csv)
 
 ### translate life history description into matrix population model
 
@@ -616,7 +616,7 @@ If we have time, we may review the final question from Lab 4:
 
 Translate the following paragraph into a matrix population model. Remember a matrix population model has two components- an **initial abundance vector** and a **transition matrix**.  
 
-![](redtail1.jpg)
+![](figures/redtail1.jpg)
 
 > We assumed that the buff-breasted rat-hawk life history could be described in terms of four life stages: juvenile (one-year-olds), subadults (2-year-olds), non-territorial adults, and territorial adults (all individuals 3 years old and beyond are considered adults). We assumed that territorial adult females experienced an average of 12% mortality each year, and non-territorial adults experienced 25% mortality annually. Juvenile female mortality was 20% per year, and subadult mortality was 15%. Fledglings had a 30% chance of surviving their first year of life. We assumed that 90% of surviving subadults would become non-territorial adults, while the remaining 10% would become territorial adults. We assumed that 55% of surviving non-territorial females would successfully transition to the "territorial adult" stage, while 8% of surviving territorial adults would lose their territories, becoming non-territorial adults. Territorial adults are the primary reproductive stage, and produce an average of 3.4 fledged hatchlings each year, half of which are female. Non-territorial adults produce 0.6 new fledged hatchlings each year on average, half of which are female. We ran a female-only matrix population model, and we initialized the population with 800 juveniles, 150 subadults, 75 non-territorial adults and 50 territorial adults.   
 

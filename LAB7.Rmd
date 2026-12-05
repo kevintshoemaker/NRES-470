@@ -22,7 +22,7 @@ knitr::opts_chunk$set(echo = TRUE, cache = TRUE)
 ```
 
 
-First, [please download this R script and load it in Rstudio](LAB7.R) for later.
+First, [please download this R script and load it in Rstudio](code/LAB7.R) for later.
 
 Next, let's go over the basics from the lecture first- [click here](LECTURE15.html#capture-mark-recapture_(cmr)_analysis)
 
@@ -161,12 +161,12 @@ names(temp3) <- c("sample1","sample2","sample3","sample4","sample5","sample6")
 
 setwd("E:\\GIT\\NRES-470")
 
-write.table(temp3,file="simple_closed.csv",row.names=FALSE,col.names=TRUE,sep=",")
+write.table(temp3,file="data/simple_closed.csv",row.names=FALSE,col.names=TRUE,sep=",")
 
 ```
 
 
-Load up the Excel file [here](simple_closed_base.xlsx). The first few lines should look something like this:
+Load up the Excel file [here](data/simple_closed_base.xlsx). The first few lines should look something like this:
 
 ```{r}
 
@@ -181,7 +181,7 @@ Load up the Excel file [here](simple_closed_base.xlsx). The first few lines shou
 
 # setwd()     # remember to set your working directory before you read in the data! 
 
-head(read.csv("simple_closed.csv"))
+head(read.csv("data/simple_closed.csv"))
 
 
 ```
@@ -228,9 +228,9 @@ data(dipper.males)   # load up only the capture histories for male dippers!
 
 ##### Program MARK (follow along if you can!)
 
-Program MARK wants a particular type of input file (.INP; just a text file with special formatting). For the dipper data, it should look something like [this](ed_males.txt)
+Program MARK wants a particular type of input file (.INP; just a text file with special formatting). For the dipper data, it should look something like [this](data/ed_males.txt)
 
-Save this [text file](ed_males.txt) and re-name it with the extension ".inp" rather than the extension ".txt"
+Save this [text file](data/ed_males.txt) and re-name it with the extension ".inp" rather than the extension ".txt"
 
 Your INP file should look something like this:
 
@@ -239,7 +239,7 @@ Your INP file should look something like this:
 library(marked)
 data(dipper)
 
-dpr <- read.table('ed_males.txt',sep="",header=F)
+dpr <- read.table('data/ed_males.txt',sep="",header=F)
 names(dpr) <- c("ch","group")
 head(dpr,15)
 
@@ -252,7 +252,7 @@ NOTE: if this doesn't work, you can load this and other example files from the [
 
 2. Double-click the MARK icon to open Program MARK. Click the spreadsheet icon in the upper left corner to open a menu for Specifications for Mark Analysis.  This menu allows you to specify the kind of analysis you will conduct (Select Data Type).  Today we will start with a data set that includes live recaptures only so be sure this Data Type is selected (Cormack-Jolly-Seber model).   
 
-3. Look to the right and you will see a button: Click to Select File.  Click this button and browse to find the "ed_males.inp" fil you just downloaded.  Double click this file to open this file in Program Mark.  Now click the 'view this file' button, which will allow you to see the data file. You will see encounter histories (e.g., 1110101, representing observations over 7 visits) followed by a space, followed by one or more additional columns, followed by a semicolon at the end. The encounter history indicates the occasions when each individual was encountered (actually observed), indicated by a 1, or not encountered, indicated by a 0. The length of the capture history is equal to the number of site visits. The column to the right of the capture histories indicate how many individuals in the population exhibit this particular capture history. The semicolon at the end indicates the end of the record.  Note that in this encounter history each individual has its own record (the value in the final colummn is always 1).  However, it is possible to specify only the unique observed encounter histories and indicate the number of individuals with each history.
+3. Look to the right and you will see a button: Click to Select File.  Click this button and browse to find the "ed_males.inp" file you just downloaded.  Double click this file to open this file in Program Mark.  Now click the 'view this file' button, which will allow you to see the data file. You will see encounter histories (e.g., 1110101, representing observations over 7 visits) followed by a space, followed by one or more additional columns, followed by a semicolon at the end. The encounter history indicates the occasions when each individual was encountered (actually observed), indicated by a 1, or not encountered, indicated by a 0. The length of the capture history is equal to the number of site visits. The column to the right of the capture histories indicate how many individuals in the population exhibit this particular capture history. The semicolon at the end indicates the end of the record.  Note that in this encounter history each individual has its own record (the value in the final column is always 1).  However, it is possible to specify only the unique observed encounter histories and indicate the number of individuals with each history.
 
 5. We now have to provide MARK some information about the data.  You should provide a title for the data to keep your results organized.  Below the data file selection area you will find some buttons and counters to provide additional information.  Encounter occasions needs information about the number of possible times an individual could be encountered (number of site visits). Count the number of columns in the dipper encounter history (there are 7) and enter this number for encounter occasions. Once you have completed these tasks click OK; MARK has the basic information it needs to perform an analysis.
 
@@ -270,7 +270,7 @@ NOTE: if this doesn't work, you can load this and other example files from the [
 
 11. Re-open the PIMs for survival and capture probability. Use the minus button to reduce the numbers in survival windows to 1 for both males and females and 2 for the both the windows for encounter probabilities (for the latter reduce all matrix entries to 1 then use the plus button to increase them to 2). Use the green arrow to run this model and follow the same procedure as for the earlier model to run this model. Identify the model as {phi(.),p(.)}, which indicates that both parameters are constant across both groups and time. This is the simplest model we can run for these data.  Again, use the identity matrix and append the results to the Results Browser. The "dot" model performs better (lower AIC) and has fewer parameters so it is the best of the two models run so far!
 
-12. **Examine Parameter Estimates**: To examine parameter estimates click on the model, then move the cursor to the top tool bar and click on 'Retrieve'. Then click on current model. To see the parameter estimates for the retrieved model return the curser to the Results Browser and click the fourth icon from the left (the third minipage from the left). A text file will open with a list of parameters and their estimates ("view estimates of real parameters in notepad window"). For the 'dot' model you will only see one survival estimate and one encounter probability because you specified that both parameters would be constant across time.
+12. **Examine Parameter Estimates**: To examine parameter estimates click on the model, then move the cursor to the top tool bar and click on 'Retrieve'. Then click on current model. To see the parameter estimates for the retrieved model return the cursor to the Results Browser and click the fourth icon from the left (the third minipage from the left). A text file will open with a list of parameters and their estimates ("view estimates of real parameters in notepad window"). For the 'dot' model you will only see one survival estimate and one encounter probability because you specified that both parameters would be constant across time.
 
 Now retrieve the {phi(t) p(t)} model and examine parameter estimates for this model.  You will see 6 survival estimates and 6 estimates for detection probability.  These are indexed using the numbers you provided in the PIMs. Notice that the 6th estimates for both phi and p have standard error that are either very large or zero. *These are the estimates for the last survival and encounter probability for each group, which cannot be estimated*.  
 
@@ -439,7 +439,7 @@ Use R or MARK to answer the following questions:
 ### Extras (you can ignore!)
 
 
-Now, before running the next model, you need to [download this dataset](indcov1.csv) to your R working directory.
+Now, before running the next model, you need to [download this dataset](data/indcov1.csv) to your R working directory.
 
 ```{r echo=FALSE,eval=FALSE}
 
@@ -447,7 +447,7 @@ Now, before running the next model, you need to [download this dataset](indcov1.
 # Run a model with individual covariates
 ##########
 
-# indcov <- read.csv(file="indcov1.csv",header=T)
+# indcov <- read.csv(file="data/indcov1.csv",header=T)
 # 
 # # extract the capture history
 # 

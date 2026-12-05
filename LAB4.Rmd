@@ -24,7 +24,7 @@ knitr::opts_chunk$set(echo = TRUE, cache = TRUE)
 
 In this lab we will continue to work with age-structured populations: specifically, we will get familiar with **matrix population models**! Remember that while matrix population models may look complicated, they are at their heart a structured version of the discrete exponential growth model: $N_{t+1}=\lambda \cdot N_t$.
 
-If you want to follow along in R, you can find the R script [here](LAB4.R). I recommend right-clicking on the link, saving the script to a designated folder, and loading up the script in RStudio.
+If you want to follow along in R, you can find the R script [here](code/LAB4.R). I recommend right-clicking on the link, saving the script to a designated folder, and loading up the script in RStudio.
 
 ## Mathematics of matrix population models: 
 
@@ -107,7 +107,7 @@ There is a lot we can do with matrix population models. The most obvious one is 
 
 This lab demo contains a bunch of R code (R makes it pretty easy - and fast- to run matrix population models!). 
 
-If you want to follow along in R, you can find the R script [here](LAB4.R). 
+If you want to follow along in R, you can find the R script [here](code/LAB4.R). 
 
 We have already seen the matrix projection equation (Eq. 2, above). Here is how we can implement this in R:
 
@@ -279,12 +279,12 @@ Let's get started with running some matrix-based population models!
 In this exercise, you will have a chance to play around with an age-structured (Leslie) matrix population model. But first, you are asked to translate a life table into an age-structured transition matrix! 
 
 Here is the life table:
-    [Excel format](life_table4.xlsx)     
-    [CSV format](life_table4.csv)       
+    [Excel format](data/life_table4.xlsx)     
+    [CSV format](data/life_table4.csv)       
 
 ```{r echo=FALSE}
 
-lifetable <- read.csv("life_table4.csv")
+lifetable <- read.csv("data/life_table4.csv")
 knitr::kable(lifetable,caption="",col.names = c("x","S(x)","b(x)"))
 #lifetable
 ```
@@ -304,7 +304,7 @@ NOTE: Gotelli uses the term 'age class 1' to refer to individuals in their first
 
 NOTE: The Gotelli book focuses on the type of matrix population model known as a "post-breeding census model". This model is more difficult to understand (in my opinion) and more prone to mistakes than the pre-breeding census model, so I have chosen to focus on the pre-breeding census model in this course.
 
-1a (image upload). Upload an image file of the full transition matrix (16 numbers, arranged in 4 rows and 4 columns) to WebCampus. To maximize our abililty to give you partial credit, please include all calculations you needed to arrive at your final solution.   
+1a (image upload). Upload an image file of the full transition matrix (16 numbers, arranged in 4 rows and 4 columns) to WebCampus. To maximize our ability to give you partial credit, please include all calculations you needed to arrive at your final solution.   
 
 1b (short answer). Describe (in words) how you computed the number in row 1, column 3 of your matrix (fecundity of 3-year-olds). 
 
@@ -353,7 +353,7 @@ Finally, run your simulation again, this time starting with all 1000 individuals
 
 Return to the InsightMaker model you created in Lab 3 (exercise 3 -- that is, an age structured population model. Your model should look something like this:
 
-![](IM7.jpg){width=50%}
+![](figures/IM7.jpg){width=50%}
 
 Make sure the parameters are at the original values specified in Exercise 3 of Lab 3 (before altering mortality rates as part of lab 3 question 3c). As a reminder, here they are again:
 
@@ -389,11 +389,11 @@ Now let's build an InsightMaker model based on a population matrix!
 
 Here is a stage-based matrix to use for building your InsightMaker model:
 
-Click [here](stage_matrix1.csv) to download the CSV file.      
-Click [here](stage_matrix1.xlsx) to download the same matrix as an Excel file.   
+Click [here](data/stage_matrix1.csv) to download the CSV file.      
+Click [here](data/stage_matrix1.xlsx) to download the same matrix as an Excel file.   
 
 ```{r}
-stmat <- read.csv("stage_matrix1.csv")
+stmat <- read.csv("data/stage_matrix1.csv")
 stmat <- as.matrix(stmat[,-1])
 rownames(stmat) <- colnames(stmat)
 stmat

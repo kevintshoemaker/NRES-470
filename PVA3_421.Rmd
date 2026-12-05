@@ -26,9 +26,9 @@ knitr::opts_chunk$set(echo = TRUE, cache = TRUE)
 
 This PVA example, like the grizzly bear example, demonstrates the use of real demographic data in projecting a population into the future. We will use this PVA to do some management-relevant **scenario testing**. 
 
-If you'd like to follow along in R, you can use [this script](PVA3_421.R)
+If you'd like to follow along in R, you can use [this script](code/PVA3_421.R)
 
-If you'd like to follow along in Excel, you can load the base Excel model [here](Loggerhead2019.xlsx)
+If you'd like to follow along in Excel, you can load the base Excel model [here](data/Loggerhead2019.xlsx)
 
 And here is the InsightMaker link we will use: [https://insightmaker.com/insight/77078/Loggerhead-PVA-base-model](https://insightmaker.com/insight/77078/Loggerhead-PVA-base-model).
 
@@ -43,13 +43,13 @@ And here is a YouTube video that gives a quick introduction to the Loggerhead an
 
 ### Background
 
-![](loggerhead2.jpg)
+![](figures/loggerhead2.jpg)
 
 The loggerhead sea turtle, *C. caretta*, is a large marine turtle with a nearly global distribution. Nesting areas in the USA occur along the Atlantic coast from New Jersey to Texas, although individuals may be observed along the Pacific coast and in Hawaii.
 
-![](loggerhead3.jpg)
+![](figures/loggerhead3.jpg)
 
-![](loggerhead4.jpg)
+![](figures/loggerhead4.jpg)
 
 The species has been federally listed since 1978 (some population segments listed as "Threatened", and others as "Endangered". When a species is listed, the Endangered Species Act (ESA) requires that a recovery plan be drafted whose goal is to eventually remove the species from the list. In this exercise we will imagine we are part of a team drafting the recovery plan for this species. 
 
@@ -61,7 +61,7 @@ Biologists have identified two major threats facing loggerheads: alteration of n
 
 1. **Threats to nesting beaches**
 
-![](loggerhead5.jpg)
+![](figures/loggerhead5.jpg)
 
 Adult females lay their eggs (ca. three nests every 2-3 years, up to 190 eggs/nest) on sandy beaches between April and September. Eggs incubate under the sand for 2-3 months, and juveniles make a mad scramble for the water upon hatching.  
 Because beaches are popular sites for human recreation and development, arriving female turtles and hatchlings face risks including: 
@@ -78,7 +78,7 @@ Once hatchlings reach the ocean, they face different threats as they slowly deve
 
 - After the sargassum-feeding stage, loggerhead turtle juveniles, subadults and adults feed in coastal seagrass mats which are also frequented by inshore shrimp trawling vessels. Hence *accidental capture ("bycatch")* and subsequent drowning in the nets and traps used by these vessels is common- especially for juveniles!  
 
-![](trawl1.png)
+![](figures/trawl1.png)
 
 - In addition to these primary threats, sea-going juveniles and adults face mortality due to *bycatch* in longline, hook-and-line, and trap fisheries targeting tuna and other species. 
 
@@ -110,7 +110,7 @@ Once turtle life-stages with similar vital rates have been identified, three pie
 
 Transition rates for turtles and other species are often estimated on the basis of *capture-mark-recapture* (CMR) data. 
 
-Here are some relevant parameters, from [this paper](Crowder1994.pdf) (originally from Crouse et al. 1987):
+Here are some relevant parameters, from Crowder et al. 1994 (originally from Crouse et al. 1987):
 
 *Transition from stage 1-2 (hatchling to small juvenile)*: 0.675     
 *Transition from stage 2-3 (small to large juvenile)*: 0.047    
@@ -142,7 +142,7 @@ See the end of this lecture for a review of matrix population models and how the
 
 - In Excel, your projection matrix would look something like this:
 
-![](loggerhead6.jpg.png)
+![](figures/loggerhead6.jpg.png)
 
 In R, your projection matrix would look like this!
 
@@ -224,7 +224,7 @@ Working in small groups if possible, investigate the following four management s
     - Add 0.1 to the existing subadult and adult survival          
     
     
-![turtle excluder device](ted1.jpg)    
+![turtle excluder device](figures/TED1.jpg)    
 
 For each scenario, consider:
 
@@ -262,18 +262,18 @@ Morris, W. F. and D. F. Doak.  2002.  Quantitative conservation biology:  Theory
 
 Morris, W. F., D. F. Doak, M. Groom, P. Kareiva, J Fieberg, L. Gerber, P. Murphy, D. Thomson.  1999. A practical handbook for population viability analysis.  The Nature Conservancy, Wash., DC.
 
-[Crowder, L. B., Crouse, D. T., Heppell, S. S., & Martin, T. H. (1994). Predicting the impact of turtle excluder devices on loggerhead sea turtle populations. Ecological applications, 4(3), 437-445.](Crowder1994.pdf)
+Crowder, L. B., Crouse, D. T., Heppell, S. S., & Martin, T. H. (1994). Predicting the impact of turtle excluder devices on loggerhead sea turtle populations. Ecological applications, 4(3), 437-445.
 
 Crouse, D. T., Crowder, L. B., & Caswell, H. (1987). A stage‐based population model for loggerhead sea turtles and implications for conservation. Ecology, 68(5), 1412-1423.
 
 
 #### Optional: Forecast the population into the future in Excel
 
-Since you probably are most familiar with Excel, let's do it in Excel first! Or if you'd like to do it in R instead, I've provided some code to get you started!  You can download the R code [here](PVA3_421.R)
+Since you probably are most familiar with Excel, let's do it in Excel first! Or if you'd like to do it in R instead, I've provided some code to get you started!  You can download the R code [here](code/PVA3_421.R)
 
 #### Population projection in Excel
 
-You can load the base Excel model [here](Loggerhead2019.xlsx)
+You can load the base Excel model [here](data/Loggerhead2019.xlsx)
 
 - Note that the transition rates are already provided for you in the spreadsheet -- in the form of a transition matrix!
 
@@ -300,7 +300,7 @@ Abundance_year0
 
 So your EXCEL file should look something like the one below:
 
-![](loggerhead7.png)
+![](figures/loggerhead7.png)
 
 Using the 'size-distribution vector', we can project the population size of each size-class next year using the matrix formula: $\mathbf{N}_{t+1} = \mathbf{A} \cdot \mathbf{N}_{t}$. (remember to see below for a refresher of matrix multiplication). 
 
@@ -391,7 +391,7 @@ We all remember the finite-population-growth equation:
 
 $N_{t+1}=\lambda \cdot N_t   \qquad \text{(Eq. 1)}$,
 
-where $N$ is abundance (as always), $t$ is time, often in years but could be any time units, and $\lambda$ is the multipicative growth rate over the time period $t \rightarrow t+1$
+where $N$ is abundance (as always), $t$ is time, often in years but could be any time units, and $\lambda$ is the multiplicative growth rate over the time period $t \rightarrow t+1$
 
 The matrix population growth equation looks pretty much the same!
 

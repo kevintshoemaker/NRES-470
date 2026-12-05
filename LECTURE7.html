@@ -470,14 +470,14 @@ div.tocify {
 <h1>Matrix population models</h1>
 <p>First of all, this lecture is full of R code (R makes it easy to run
 matrix population models!). If you want to follow along in R, you can
-find the R script <a href="LECTURE7.R">here</a>. I recommend
+find the R script <a href="code/LECTURE7.R">here</a>. I recommend
 right-clicking on the link, saving the script to a designated folder,
 and loading up the script in RStudio.</p>
 <div id="why-matrices" class="section level2">
 <h2>Why matrices?</h2>
 <div id="reason-1-simplify" class="section level3">
 <h3>Reason 1: simplify!</h3>
-<p><img src="IM7.jpg" /></p>
+<p><img src="figures/IM7.jpg" /></p>
 <p>You might recognize this InsightMaker model from Lab 3. This
 represents an age-structured population with only three age classes.
 Imagine if there were five age classes, or 10? What if you could jump
@@ -485,7 +485,7 @@ from (e.g.) stage 3 to stage 5? Or from stage 5 back to stage 3? How
 many flows would you need, and how many equations would you have to put
 in all the different flows? The more complex a model gets, the more time
 it takes to assemble, and the more errors can accumulate.</p>
-<p><img src="teasel1.jpg" style="width:30.0%" /></p>
+<p><img src="figures/teasel1.jpg" style="width:30.0%" /></p>
 <p>Consider the teasel example from our textbook. It’s absolutely
 possible to implement this model in InsightMaker, but it would take
 time, and would be prone to error. And this is far from the most
@@ -493,7 +493,7 @@ complicated populations out there (although notice that plants can do
 some things that vertebrate animals can’t do- for instance go backwards
 in developmental stage).</p>
 <p>With matrix models, there is an easier way!</p>
-<p><img src="gotelli3_6.jpg" style="width:50.0%" /></p>
+<p><img src="figures/gotelli3_6.jpg" style="width:50.0%" /></p>
 <p>The population vital rates for pretty much any age-structured or
 stage-structured population can be represented as a
 <strong>matrix</strong> (often called a projection matrix, or transition
@@ -502,12 +502,12 @@ rates, and transitions between stages! (and the fact that a complex life
 history like teasel can be easily represented by a standard population
 matrix illustrates the generality and usefulness of this concept!)</p>
 <p>For example, the teasel vital rates can be summarized in <a
-href="teaselmatrix1.csv">this matrix</a>:</p>
+href="data/teaselmatrix1.csv">this matrix</a>:</p>
 <pre class="r"><code># Teasel example -------------------------------
 
 # Teasel example from Gotelli: summarizing a complex life history!
 
-teasel &lt;- read.csv(&quot;teaselmatrix1.csv&quot;, header=T)      # read in the teasel transition matrix from Gotelli
+teasel &lt;- read.csv(&quot;data/teaselmatrix1.csv&quot;, header=T)      # read in the teasel transition matrix from Gotelli
 teasel &lt;- teasel[,-1]                                  # remove the row names
 teasel_matrix &lt;- as.matrix(teasel)                     # convert to a matrix (from a data frame)
 colnames(teasel_matrix) &lt;- names(teasel)               # assign row and column names
@@ -783,7 +783,7 @@ one</a>.</p>
 <h2>Geometry of matrix population models</h2>
 <p>As an in-class demo, we will explore what stage-structured population
 model looks like geometrically.</p>
-<p>It takes a little mental gynmastics, but we need to think of each
+<p>It takes a little mental gymnastics, but we need to think of each
 stage in the population as an axis in a multidimensional space. It’s
 easiest to start with a 2-stage population, which we can visualize in 2
 dimensions.</p>
@@ -794,7 +794,7 @@ axis).</p>
 <p>Over time, you see that the population eventually points in a
 particular direction (the dominant eigenvector) and grows/declines at a
 constant rate (the dominant eigenvalue).</p>
-<p>Here’s an <a href="playWithMPM.R">R script</a> in case you want to
+<p>Here’s an <a href="code/playWithMPM.R">R script</a> in case you want to
 follow along.</p>
 <div class="plotly html-widget html-fill-item" id="htmlwidget-650ad08a21d9ec15d3ba" style="width:672px;height:480px;"></div>
 <script type="application/json" data-for="htmlwidget-650ad08a21d9ec15d3ba">{"x":{"visdat":{"93c875042473":["function () ","plotlyVisDat"]},"cur_data":"93c875042473","attrs":{"93c875042473":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter","mode":"text","x":[100,10,56.000000000000007,55.100000000000009,75.910000000000011,94.216000000000008,120.47210000000003,152.70641000000003,194.05765600000007,246.42390310000008,312.98861111000008],"y":[0,50,45,64,78.75,100.95500000000001,127.87200000000001,162.53365000000002,206.38012500000002,262.13292800000005,332.91829395000008],"text":["year0","year1","year2","year3","year4","year5","year6","year7","year8","year9","year10"],"textposition":"top right","inherit":true}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"annotations":[{"text":"","x":100,"y":0,"ax":0,"ay":0,"xref":"x","axref":"x","yref":"y","ayref":"y","showarrow":true,"arrowhead":2,"arrowsize":1,"arrowwidth":2,"arrowcolor":"rgba(70, 130, 180, 0.40)"},{"text":"","x":10,"y":50,"ax":0,"ay":0,"xref":"x","axref":"x","yref":"y","ayref":"y","showarrow":true,"arrowhead":2,"arrowsize":1,"arrowwidth":2,"arrowcolor":"rgba(70, 130, 180, 0.46)"},{"text":"","x":56.000000000000007,"y":45,"ax":0,"ay":0,"xref":"x","axref":"x","yref":"y","ayref":"y","showarrow":true,"arrowhead":2,"arrowsize":1,"arrowwidth":2,"arrowcolor":"rgba(70, 130, 180, 0.52)"},{"text":"","x":55.100000000000009,"y":64,"ax":0,"ay":0,"xref":"x","axref":"x","yref":"y","ayref":"y","showarrow":true,"arrowhead":2,"arrowsize":1,"arrowwidth":2,"arrowcolor":"rgba(70, 130, 180, 0.58)"},{"text":"","x":75.910000000000011,"y":78.75,"ax":0,"ay":0,"xref":"x","axref":"x","yref":"y","ayref":"y","showarrow":true,"arrowhead":2,"arrowsize":1,"arrowwidth":2,"arrowcolor":"rgba(70, 130, 180, 0.64)"},{"text":"","x":94.216000000000008,"y":100.95500000000001,"ax":0,"ay":0,"xref":"x","axref":"x","yref":"y","ayref":"y","showarrow":true,"arrowhead":2,"arrowsize":1,"arrowwidth":2,"arrowcolor":"rgba(70, 130, 180, 0.70)"},{"text":"","x":120.47210000000003,"y":127.87200000000001,"ax":0,"ay":0,"xref":"x","axref":"x","yref":"y","ayref":"y","showarrow":true,"arrowhead":2,"arrowsize":1,"arrowwidth":2,"arrowcolor":"rgba(70, 130, 180, 0.76)"},{"text":"","x":152.70641000000003,"y":162.53365000000002,"ax":0,"ay":0,"xref":"x","axref":"x","yref":"y","ayref":"y","showarrow":true,"arrowhead":2,"arrowsize":1,"arrowwidth":2,"arrowcolor":"rgba(70, 130, 180, 0.82)"},{"text":"","x":194.05765600000007,"y":206.38012500000002,"ax":0,"ay":0,"xref":"x","axref":"x","yref":"y","ayref":"y","showarrow":true,"arrowhead":2,"arrowsize":1,"arrowwidth":2,"arrowcolor":"rgba(70, 130, 180, 0.88)"},{"text":"","x":246.42390310000008,"y":262.13292800000005,"ax":0,"ay":0,"xref":"x","axref":"x","yref":"y","ayref":"y","showarrow":true,"arrowhead":2,"arrowsize":1,"arrowwidth":2,"arrowcolor":"rgba(70, 130, 180, 0.94)"},{"text":"","x":312.98861111000008,"y":332.91829395000008,"ax":0,"ay":0,"xref":"x","axref":"x","yref":"y","ayref":"y","showarrow":true,"arrowhead":2,"arrowsize":1,"arrowwidth":2,"arrowcolor":"rgba(70, 130, 180, 1.00)"}],"xaxis":{"domain":[0,1],"automargin":true,"range":[0,332.91829395000008],"fixedrange":false,"title":[]},"yaxis":{"domain":[0,1],"automargin":true,"range":[0,332.91829395000008],"fixedrange":false,"title":[]},"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"scrollZoom":true,"displayModeBar":true},"data":[{"type":"scatter","mode":"text","x":[100,10,56.000000000000007,55.100000000000009,75.910000000000011,94.216000000000008,120.47210000000003,152.70641000000003,194.05765600000007,246.42390310000008,312.98861111000008],"y":[0,50,45,64,78.75,100.95500000000001,127.87200000000001,162.53365000000002,206.38012500000002,262.13292800000005,332.91829395000008],"text":["year0","year1","year2","year3","year4","year5","year6","year7","year8","year9","year10"],"textposition":["top right","top right","top right","top right","top right","top right","top right","top right","top right","top right","top right"],"marker":{"color":"rgba(31,119,180,1)","line":{"color":"rgba(31,119,180,1)"}},"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"line":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
@@ -807,7 +807,7 @@ href="https://insightmaker.com/insight/6vZsNuzGIbisYsFVCSLWZK/Stage-structured-p
 one</a> - we used this model for running the ‘supplementation’ example
 in the ‘age structured populations’ lecture. In InsightMaker, it looks
 something like this:</p>
-<p><img src="IM9.jpg" /></p>
+<p><img src="figures/IM9.jpg" /></p>
 <p>Let’s convert the vital rates to a three-stage <strong>projection
 matrix</strong>. Projection matrices are <strong>square
 matrices</strong> where the number of rows and columns are equal to the
@@ -1028,10 +1028,10 @@ class="section level3">
 <p>First, please review the introduction to loggerhead sea turtles <a
 href="PVA3_421.html">here</a>.</p>
 <p>Next, download the Excel document for this example <a
-href="Loggerhead2024.xlsx">here</a>. We will work through the Excel
+href="data/Loggerhead2024.xlsx">here</a>. We will work through the Excel
 example in class.</p>
 <p>NOTE: a worked version of the spreadsheet can be found <a
-href="Loggerhead2024_worked.xlsx">here</a></p>
+href="data/Loggerhead2024_worked.xlsx">here</a></p>
 <p>Using your Excel spreadsheet, investigate four management scenarios
 for the loggerhead turtle population:</p>
 <ol style="list-style-type: decimal">
@@ -1054,14 +1054,14 @@ from LJ to LJ)<br />
 </ul></li>
 </ol>
 <div class="float">
-<img src="TED1.jpg" alt="turtle excluder device" />
+<img src="figures/TED1.jpg" alt="turtle excluder device" />
 <div class="figcaption">turtle excluder device</div>
 </div>
 <p><strong>Top Hat</strong>: Which of the four management
 recommendations would have the greatest positive effect on this
 population?</p>
 <p>Click this link to download a CSV file of the loggerhead transition
-matrix (for reading into R): <a href="LoggerheadMatrix.csv">CSV
+matrix (for reading into R): <a href="data/LoggerheadMatrix.csv">CSV
 link</a></p>
 </div>
 <div
@@ -1073,7 +1073,7 @@ class="section level3">
 Remember a matrix population model has two components- an
 <strong>initial abundance vector</strong> and a <strong>transition
 matrix</strong>.</p>
-<p><img src="redtail1.jpg" /></p>
+<p><img src="figures/redtail1.jpg" /></p>
 <blockquote>
 <p>We assumed that the buff-breasted rat-hawk life history could be
 described in terms of four life stages: juvenile (one-year-olds),

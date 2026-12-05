@@ -79,7 +79,7 @@ As you develop the logistic growth model for the Peruvian anchovy stock in Insig
 
 1.   In InsightMaker, open your basic exponential growth model (with explicit terms for birth and death rates, like you did in lab 1) and choose "Clone Insight" to create a new copy that you can edit for this exercise. It should look something like this (see below; except for anchovies, not rabbits!). Note that it is not strictly necessary to have [Links] going from [Stocks] (e.g., *Population*) to connected [Flows] (e.g., *Total Births* and *Total Deaths*; InsightMaker assumes that flows may depend on the stocks they connect to).
 
-![](basicexp1.png)
+![](figures/basicexp1.png)
 
 2.  Now add the density-dependence components. Remember, the density-dependent birth and death rates in the logistic growth model can be expressed as the following: 
 
@@ -89,7 +89,7 @@ $d = d_{min} + cN$, *aka* density-dependent death rate = most favorable (minimum
 
 You will need to add 4 new variables to your workspace- two to describe the linear relationship of birth rate as a function of population size, and another for the linear relationship of death rate as a function of population size. For example, birth rate will now be defined by two parameters: *Max Birth Rate* or equivalent (maximum birth rate, or $b_{max}$) and the slope of the density dependence relationship $a$ (degree to which birth rate drops as new individuals are added to the population). Similarly, death rate will now be defined by the *Min Death Rate or equivalent (minimum death rate, or $d_{min}$) and the slope of the density dependence relationship $c$ (degree to which death rate increases as new individuals are added to the population). Your final model should look something like this (except for anchovies, not box turtles!):
 
-![](IM5.jpg)
+![](figures/IM5.jpg)
 
 Here we visualize these relationships in R!
 

@@ -209,7 +209,7 @@ Okay let's start the lab! The first software we will use is our old friend, Micr
 
 We will start with an in-class demonstration:
 
-1.	Open the Excel spreadsheet [ExpGrowthExcel.xlsx](ExpGrowthExcel.xlsx). To download this file, right click on the link and select "*Save link as..*". In the first column, we have a time step of 1 year for 30 years. In the second column, we have an initial population size ($N_0$) of 100 individuals. We also have a per-capita rate of increase ($r$) that is currently set at 0.1 (10%) per year. Assume for now that $r$ represents $r_d$, or the *discrete rate of increase*. That is: the population size next year will be exactly 10% larger than the population this year.
+1.	Open the Excel spreadsheet [ExpGrowthExcel.xlsx](data/ExpGrowthExcel.xlsx). To download this file, right click on the link and select "*Save link as..*". In the first column, we have a time step of 1 year for 30 years. In the second column, we have an initial population size ($N_0$) of 100 individuals. We also have a per-capita rate of increase ($r$) that is currently set at 0.1 (10%) per year. Assume for now that $r$ represents $r_d$, or the *discrete rate of increase*. That is: the population size next year will be exactly 10% larger than the population this year.
 
 2.	To generate $N_t$ for the remaining time steps, we need to apply our knowledge of population ecology. Specifically we need to apply equation 16, above for modeling discrete population growth in a single time step. You will first want to convert $r_d$ to $\lambda$ using the formula $\lambda = 1+r_d$. Do this by clicking in a cell (e.g., cell D5), typing '=' in the cell (indicating that you are about to enter a **formula**), clicking on cell D3 (indicating that you will use this cell's value in the formula) and adding 1. As you do this, you should see the equation you are creating appear in the equation editor. The formula should look like `=D3+1`. Next, you can apply equation 16 directly by clicking in the empty $N_{1}$ cell (position B3), typing `=` in the cell (indicating that you are about to enter a **formula**), clicking on the $N_{0}$ cell (position B2-- indicating that you will use this cell's value in the formula), and completing the equation (e.g., `=B2*D5`, where cell D5 stores $\lambda$). Hit enter.   
 
@@ -257,7 +257,7 @@ For the following problem (1d.) we will again assume discrete population growth 
 
 *  ***Short answer (1h.)*** [short text response] Can you think of at least one real-world example where discrete population growth (eq. 16) would be a more biologically realistic model than continuous growth (eq. 10)? Justify your answer.
 
-*  ***Excel submission (1i.)*** [upload your Excel workbook] Please submit your final Excel workbook. If you used Google Sheets, please export as ".xslx" file to upload to WebCampus. 
+*  ***Excel submission (1i.)*** [upload your Excel workbook] Please submit your final Excel workbook. If you used Google Sheets, please export as ".xlsx" file to upload to WebCampus. 
 
 
 ## Exponential growth in R
@@ -402,7 +402,7 @@ You should already have created a free account in [insightmaker](https://insight
 
 2.	Create a new [Stock] named *Population* using the "**Add Primitive**" button at top left ("Primitive" is just a computer-sciencey term referring to basic building blocks of a computer programming language). You can name the [Stock] and configure it in the properties tab at the right. Make sure you set the [Stock] so that negative values are NOT allowed. 
 
-![](IM1.png)
+![](figures/IM1.png)
  
 3.	Change the Initial Value of *Population* to 100.
 
@@ -412,7 +412,7 @@ You should already have created a free account in [insightmaker](https://insight
 
 6.	The model diagram should now look something like this (oriented vertically or horizontally, doesn't matter):
 
-![](IM2.png)
+![](figures/IM2.png)
  
 7.	Change the **Flow Rate** property of *Births* to `0.13 * [Population]`. This represents the total number of individuals entering the [Stock] (population) in each time step.
 
@@ -428,7 +428,7 @@ Please provide short answers to the following questions, and (when prompted) **p
 
 First, modify the above model so that per-capita (discrete) birth rate and death rate are separate elements of the model (create 2 new "Variables" in InsightMaker). Your Insight should now look something like this:
 
-![](IM3.png)
+![](figures/IM3.png)
 
 Make sure your Births and Deaths flows are now specified as functions of the per-capita rate parameters (birth rate and death rate, now specified as variables in the model) For example, change the births flow from `0.13 * [Population]` to `[Birth Rate] * [Population]`.
 

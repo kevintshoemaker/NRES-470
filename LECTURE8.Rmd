@@ -21,7 +21,7 @@ knitr::opts_chunk$set(echo = TRUE, cache = TRUE)
 
 ```
 
-To download the R script for this lecture, click [here](LECTURE8.R)
+To download the R script for this lecture, click [here](code/LECTURE8.R)
 
 ### Upcoming midterm exam
 
@@ -56,7 +56,7 @@ To download the R script for this lecture, click [here](LECTURE8.R)
 
 We will hold a review session for the exam during our regular class meeting on the Monday prior to the exam. Please make note of any questions that come up as you study- we can talk these over during the review session!
 
-![](uncertainty2.jpg){width=20%}
+![](figures/uncertainty2.jpg){width=20%}
 
 ## Uncertainty!
 
@@ -77,7 +77,7 @@ Ecological systems are inherently variable and unpredictable. We can't know with
 ## How to deal with uncertainty
 As applied population ecologists, we must **embrace uncertainty**. we have two major tools to help us manage and account for uncertainty in our study systems: _uncertainty analysis_ and _stochastic models_
 
-### Uncertainty analysis (dealing with lack of knowdledge)
+### Uncertainty analysis (dealing with lack of knowledge)
 
 What if we simply don't have enough data to build a perfect model? This is an example of *lacking sufficient knowledge*. In this case, the tool we use is called **uncertainty analysis**. Basically, we run the model using "worst case" and "best case" values for a parameter (usually a per-capita vital rate- often modeled as [Variables] in InsightMaker) we are uncertain about (e.g., adult survival rate could be 0.6 or 0.7) and see what happens to our study system (e.g., given the uncertainty we have about the true parameter value, is it plausible that the population will go extinct? Is it plausible that it will decline?). In this class, we refer to this as the "best-case/worst-case" method.
 
@@ -89,16 +89,16 @@ Here, we embrace the concept that populations are inherently variable and unpred
 
 2. We usually can't predict whether next year or the year after will be favorable or unfavorable for population growth- that is, whether the per-capita vital rates (e.g., $b$, or $d$ or $r$) will be more or less optimal at a future point in time (whether a _population_ will be "lucky", so to speak). This is another example of a system being *inherently unpredictable*. In population ecology this is called **environmental stochasticity**. In this case, we **randomly sample per-capita vital rates** (represented as [Variables] in InsightMaker) to represent the inherent unpredictability of environmental conditions. 
 
-![](dice1.png){width=15%}
+![](figures/dice1.png){width=15%}
 
 ## Random number generation
 To incorporate inherent unpredictability (randomness) into our models, we often include *stochastic* components so that each model run (replicate) -- or each year of each model run -- is different from one another (the results are variable). That is, we need to include at least one **random number generator** in our models! A random number generator is like a lottery machine! Each time we want a new number we reach in and pull another number out, record the number, put it back in and shake it up again.
 
-![](lottery1.png){width=20%}
+![](figures/lottery1.png){width=20%}
 
 Every random-number generator has a **distribution**. This is a way of defining what exactly is 'in the box'. This can be visualized as a boxplot or histogram, with the unique possible values represented on the X axis and the probabilities associated with each unique value represented on the Y axis. 
 
-If you want to follow along with this lecture in R, you can find the R script [here](LECTURE8.R). I recommend right-clicking on the link, saving the script to a designated folder (ideally, your project directory), and loading up the script in RStudio.
+If you want to follow along with this lecture in R, you can find the R script [here](code/LECTURE8.R). I recommend right-clicking on the link, saving the script to a designated folder (ideally, your project directory), and loading up the script in RStudio.
 
 For example, the box might have 10 "ones", 5 "twos", and 2 "threes". In this case the distribution looks like this (*probability* of each *possibility*):
 
@@ -248,7 +248,7 @@ hist(rgamma(20,4.1,2))
 
 ```
 
-![](canvasback1.jpg){width=30%}
+![](figures/canvasback1.jpg){width=30%}
 
 Let's imagine we have studied a large population of canvasback ducks over a 20 year period and we have estimated the average number of eggs successfully hatched per female (per-capita birth rate) for each of 20 consecutive years. 
 
@@ -317,7 +317,7 @@ fitdistr(hatch_perfem,"normal")
 Let's start with a basic exponentially growing population that looks something like this:
 
 
-![](IM10.jpg){width=40%}
+![](figures/IM10.jpg){width=40%}
 
 You can clone this one if you'd like: [https://insightmaker.com/insight/2WNEa6ZT3Z23CfLbuQqfJR/base-exp-growth-b-and-d](https://insightmaker.com/insight/2WNEa6ZT3Z23CfLbuQqfJR/base-exp-growth-b-and-d)
 
@@ -375,7 +375,7 @@ In plain English: the number of births ([Births] flow in InsightMaker) is a rand
 #### _Environmental Stochasticity_  
 
 1. Set *Births* back to what it was before ([Population]x[Birth rate]), and do the same for *Deaths* ([Population]x[Death rate]).
-2. We will use a *Normal distribution* to represent how the per-capita birth rate changes each year. This could represent climatic variablity -- "good years" and "bad years". The *Normal distribution* is commonly used for this type of variability- it is characterized by an average value (**mean**) and a variability measure (**standard deviation**). To do this in InsightMaker, use the following formula for the *Birth Rate* variable:
+2. We will use a *Normal distribution* to represent how the per-capita birth rate changes each year. This could represent climatic variability -- "good years" and "bad years". The *Normal distribution* is commonly used for this type of variability- it is characterized by an average value (**mean**) and a variability measure (**standard deviation**). To do this in InsightMaker, use the following formula for the *Birth Rate* variable:
 
 ```
 RandNormal(0.4, 0.4)

@@ -24,9 +24,9 @@ knitr::opts_chunk$set(echo = TRUE, cache = TRUE)
 
 ## Predation
 
-![](predation1.jpg){width=40%}
+![](figures/predation1.jpg){width=40%}
 
-![](predation2.jpg){width=40%}
+![](figures/predation2.jpg){width=40%}
 
 In the case of competition, we saw that each species negatively influenced the other. In the case of prey-predator interactions, one of the two actors benefits greatly from the interaction -- and the other actor loses out!
 
@@ -193,7 +193,7 @@ Before we go deeper into predation modeling, let's simulate prey and predator po
 
 **Step 2**: Correctly set up the equations for the variables "functional response"" and "numerical response".  
 
-**Step 3**: Correctly set up the flow equations for "total prey consumed" and "predator growth", which refer to the the prey lost and the predators gained per time step, respectively.
+**Step 3**: Correctly set up the flow equations for "total prey consumed" and "predator growth", which refer to the prey lost and the predators gained per time step, respectively.
 
 **Step 4**: In the settings menu, change the simulation length to 100 and make sure that your analysis algorithm is set to "4th order runge-kutta" (this makes InsightMaker behave more like a continuous growth model).
 
@@ -218,7 +218,7 @@ You can find a fully worked InsightMaker model [here](https://insightmaker.com/i
 
 ## Prey-Predator models on the phase plane!
 
-If you want to follow along in R, click [here](LECTURE17.R) for the R script!
+If you want to follow along in R, click [here](code/LECTURE17.R) for the R script!
 
 
 ```{r}

@@ -31,7 +31,7 @@ Select a *peer-reviewed journal article* on a topic _relevant to applied populat
       - The article could present newly collected data that were then analyzed to parameterize a population model, *OR* could present an analysis of already existing data to develop a different population model than has already been developed for the species/system.
       - For an example of the type of article you should look for (PDF is in WebCampus):      
 
-> [Crowder, Larry B., Crouse, D., Heppell, S., and Martin, T.  1994. Predicting the impact of turtle excluder devices on loggerhead sea turtle populations. Ecological Applications 4(3):437–445.](crowder1994.pdf)
+> Crowder, Larry B., Crouse, D., Heppell, S., and Martin, T.  1994. Predicting the impact of turtle excluder devices on loggerhead sea turtle populations. Ecological Applications 4(3):437–445.
 
 **Write a response to the article you select:**   
 
@@ -75,7 +75,7 @@ Upload your written response to WebCampus.
 #### Grading Rubric, option 1:
 
 ```{r include=FALSE}
-rubric1 <- read.csv("ECrubric1.csv")
+rubric1 <- read.csv("data/ECrubric1.csv")
 rubric1$Points.Possible[which(is.na(rubric1$Points.Possible))] = ""
 ```
 
@@ -86,7 +86,7 @@ knitr::kable(rubric1,caption="")
 #### Grading Rubric, option 2:
 
 ```{r include=FALSE}
-rubric2 <- read.csv("ECrubric2.csv")
+rubric2 <- read.csv("data/ECrubric2.csv")
 rubric2$Points.Possible[which(is.na(rubric2$Points.Possible))] = ""
 ```
 

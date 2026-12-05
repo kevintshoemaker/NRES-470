@@ -508,7 +508,7 @@ their territory.</p>
 <p>Interference competition is sometimes classified as a form of
 amensalism, since the brunt of the negative effect is experienced by
 only one of the two actors.</p>
-<p><img src="allelopathy.jpg" style="width:50.0%" /></p>
+<p><img src="figures/allelopathy.jpg" style="width:50.0%" /></p>
 </div>
 </div>
 <div
@@ -607,7 +607,7 @@ point on the 2-D cartesian surface).</p>
 <p>For example:</p>
 <p>Let’s build the basic Lotka-Volterra competition model in R.</p>
 <p>If you want to follow along, you can download the script <a
-href="LECTURE16.R">here</a></p>
+href="code/LECTURE16.R">here</a></p>
 <pre class="r"><code>## LOTKA VOLTERRA COMPETITION EXAMPLE  -----------------------
 
 ## Params
@@ -693,7 +693,7 @@ plot(1,1,pch=&quot;&quot;,ylim=c(0,K2*1.5),xlim=c(0,K1*1.5),xlab=&quot;species 1
 points(jitter(System[,1],500),jitter(System[,2],500),col=&quot;brown&quot;,pch=20,cex=0.3)
 abline(h=K2,v=K1,col=&quot;gray&quot;,lwd=2,lty=2)</code></pre>
 <p><img src="LECTURE16_files/figure-html/unnamed-chunk-7-1.png" width="672" /></p>
-<p>You can see that this sytem has arrived at an equilibrium at the end,
+<p>You can see that this system has arrived at an equilibrium at the end,
 just below the carrying capacity for species 1.</p>
 <p>Finally, let’s consider multiple starting points and see how the
 system behaves!</p>

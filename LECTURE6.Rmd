@@ -21,7 +21,7 @@ Here we ask: what if population vital rates ($b$ and $d$) change as individuals 
 
 How can we model *age-structured* population vital rates? How might this affect population dynamics? 
 
-![](elephant1.jpg){width=40%}
+![](figures/elephant1.jpg){width=40%}
 
 Take this Indian elephant for example. How does the per-capita birth rate (b) depend on age for this species (i.e., what is the **birth schedule**?
 
@@ -38,7 +38,7 @@ barplot(Birth_rate,xlab="Age (years)",ylab="b, per-capita birth rate",col="blue"
 
 ```
 
-![](tortoise1.jpg){width=40%}
+![](figures/tortoise1.jpg){width=40%}
 
 What about per-capita death rates for a tortoise (the so-called *mortality schedule*)? We might imagine something that looks like this...
 
@@ -55,7 +55,7 @@ barplot(Death_rate,xlab="Age (years)",ylab="d, per-capita death rate",col="blue"
 
 So, for many species per-capita birth rates and death rates are fundamentally dependent on age!
 
-![](spadefoot1.jpg){width=40%}
+![](figures/spadefoot1.jpg){width=40%}
 
 **Q:** Imagine you were trying to re-establish a population of spadefoot toads, which tend to reproduce for the first time in their third year of life. You take 1000 tadpoles from a captive population and place them in a temporary wetland right after a rainstorm (to maximize survival rate). What would population growth look like over the next 4 years, assuming the reintroduction strategy was successful? [Top Hat]
 
@@ -65,7 +65,7 @@ So, for many species per-capita birth rates and death rates are fundamentally de
 
 **Q:** When is sex structure important to consider when modeling populations?
 
-![](tamarin1.jpg){width=40%}
+![](figures/tamarin1.jpg){width=40%}
 
 **Q:** Imagine a population of 100 golden-headed lion tamarins (*Leontopithecus chrysomelas*) that consists of all adult males and post-reproductive females. What is the conservation status of this population?  
 
@@ -76,7 +76,7 @@ Age-structured populations are often represented by a table called a **life tabl
 Here's an example:
 
 ```{r include=FALSE}
-lifetable <- read.csv("life_table.csv")
+lifetable <- read.csv("data/life_table.csv")
 ```
 
 ```{r results='asis', echo=FALSE}
@@ -113,15 +113,15 @@ There are three main types of survivorship curve, and these curves are classifie
 These three types of **life history** pattern can be illustrated with three real-world examples: humans, songbirds, and frogs.
 
 #### Type I
-![](human2.png){width=30%}
+![](figures/human2.png){width=30%}
 
 #### Type II
-![](songbird1.jpg){width=30%}
+![](figures/songbird1.jpg){width=30%}
 
 #### Type III
-![](frog1.jpg){width=30%}
+![](figures/frog1.jpg){width=30%}
 
-![](Survivorship_Curves.jpg){width=60%}
+![](figures/Survivorship_Curves.jpg){width=60%}
 
 (Note the logarithmic scale on the Y axis. This is important!)
 
@@ -131,7 +131,7 @@ These three types of **life history** pattern can be illustrated with three real
 
 In this exercise we will explore **age-structured populations**. 
 
-1. Load up the life table from earlier in this lecture, by clicking [here](life_table.csv). Use this table to compute the **net reproductive rate, $R_0$**. This represents the expected number of female offspring produced per female over her lifetime. This is also known as *lifetime reproductive potential*! This can be computed as:
+1. Load up the life table from earlier in this lecture, by clicking [here](data/life_table.csv). Use this table to compute the **net reproductive rate, $R_0$**. This represents the expected number of female offspring produced per female over her lifetime. This is also known as *lifetime reproductive potential*! This can be computed as:
 
 $$R_0 = \sum_{x=0}^k l(x)\cdot b(x)$$
 

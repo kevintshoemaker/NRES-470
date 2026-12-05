@@ -1,0 +1,477 @@
+# Project context
+
+Course materials and public website for **NRES 470/670: Applied
+Population Ecology** (UNR), taught every spring by Kevin Shoemaker.
+This file was first written Dec. 5, 2026, at the start of a
+semester-long update for **Spring 2027**; the same process will repeat
+each spring.
+
+- **Students:** about 45, mostly undergraduates (wildlife ecology and
+  conservation majors; prerequisites are an ecology course and NRES 310).
+  A few graduate students enroll through the cross-listed NRES 670 and
+  have extra expectations (see the syllabus, `index.Rmd`). Many students
+  are uneasy with math and new to R. Algebra is the working ceiling;
+  calculus appears as an idea (rates of change), not as a skill students
+  must perform.
+- **TA:** the course has one teaching assistant, who helps run labs and
+  does much of the grading. Name and office hours for 2027: to be added.
+- **Scale is a design constraint.** Every activity, assignment and exam
+  has to work for ~45 students with one instructor and one TA. See
+  "Designing for 45 students".
+- **Content:** exponential and logistic growth, Allee effects,
+  age-structured and matrix models, stochasticity and uncertainty, small-
+  and declining-population paradigms, PVA, metapopulations and
+  source-sink dynamics, parameter estimation (mark-recapture), competition
+  and predation.
+- **Textbook:** Gotelli, *A Primer of Ecology*. Other readings are
+  assigned on WebCampus (Canvas).
+- **Software students use:** InsightMaker (web-based systems models),
+  Excel or Google Sheets, R, and Top Hat for in-class questions.
+- **Schedule (Spring 2027, instructor, Dec. 5, 2026):** Monday and
+  Wednesday lectures at 10am (50 min), Friday lab 3 to 5:45pm, all in
+  FA 337. Instructor office hours as in 2026 (Wed. 11am to noon, FA
+  220e; may change). TA not finalized; listed as TBD on the
+  syllabus. The
+  schedule of record is `CourseSchedule.csv`, rendered by `schedule.Rmd`.
+  Spring 2027 instruction runs Jan. 19 to May 4, with spring break Mar.
+  20-28, prep day May 5 and finals May 6-12 (UNR academic calendar; check
+  it again before building the schedule).
+- **Assessment (2026 syllabus; confirm for 2027):** labs 20% (7 labs),
+  lecture participation and Top Hat quizzes 10%, group PVA project 30%
+  (groups of 3-4, written and oral), two midterms 10% each, final exam
+  20%. All exams are cumulative.
+- **About the instructor:** R is home base. Background in ecology and
+  conservation biology.
+
+# Where things live
+
+| What | Where | Public? |
+|:-----------------------------|:-------------------------------------|:--------|
+| Website source and rendered pages | this repo, `gh-pages` branch | yes |
+| Exams, exam keys, gradebooks | `C:\Users\kshoemaker\Box\NRES 470\Exams` | no |
+| Lab answer keys, worked files | `C:\Users\kshoemaker\Box\NRES 470\Lab1` ... `Lab8` | no |
+| Student work | `C:\Users\kshoemaker\Box\NRES 470\Student_work`, `Final Projects` | no |
+| TA documents | `C:\Users\kshoemaker\Box\NRES 470\` | no |
+
+- **The repo is public** (https://github.com/kevintshoemaker/NRES-470,
+  served at https://kevintshoemaker.github.io/NRES-470/). Anything
+  committed here, this file included, can be read by students.
+- **Never put in the repo:** exams or exam drafts, question banks, answer
+  keys, grading rubrics that give answers away, grades, student names,
+  student work, or notes about individual students. These go in Box.
+- The Box folder is attached through `.claude/settings.local.json`
+  (local only, excluded from git). If a thread can't reach it, ask the
+  instructor to attach the folder; don't fall back to the repo.
+- **Copyrighted material stays out of the repo** (instructor, Dec. 5,
+  2026: "I was not careful enough in the past"). Published papers and
+  book chapters live in Box under `Readings` and reach students through
+  WebCampus. Pages cite a reading as plain text, with "(available on
+  WebCampus)" where it helps; they do not link to a PDF of it. All
+  papers and the Gotelli chapters were moved out on Dec. 5. `pdf/` now
+  holds only `im_reference.pdf` and
+  `MSY for kevin's class.pdf` (the last two unlinked; origin and
+  rights not checked).
+- Never `git add -A`; add paths by name.
+- **Related repos, for reference only** (same instructor, same way of
+  working with Claude): `E:\GIT\NRES-746` (graduate Advanced Analysis;
+  its `CLAUDE.md` is the fullest record of conventions that worked) and
+  `E:\GIT\Causal-Inference` (NRES 701A, Spring 2027). Don't edit them
+  from this project.
+
+# How threads are organized
+
+The instructor starts a new thread for each week of lectures and labs,
+and one for each exam (two midterms and the final). Every thread should:
+
+1. Read "Development status" at the bottom of this file first.
+2. Do the week's or exam's work.
+3. Before ending, update "Development status" (what was built, what was
+   taught, what is still open) and any rule in this file that the
+   instructor changed or added during the thread. Date each change.
+
+Record new conventions here when the instructor states them, with the
+date. Don't promote a one-off choice into a rule without asking.
+
+# The website
+
+An R Markdown site at the repo root (`_site.yml`, `output_dir: "."`),
+`spacelab` theme, rendered HTML committed alongside the source. GitHub
+Pages serves the `gh-pages` branch; `master` is not the working branch.
+
+- **Pages:** `index.Rmd` (syllabus), `schedule.Rmd`, `INTRO.Rmd`,
+  `LECTURE1.Rmd` to `LECTURE18.Rmd`, `LAB1.Rmd` to `LAB7.Rmd`,
+  `FINAL_PROJECTS.Rmd`, `EXTRA_CREDIT.Rmd`, `Links.Rmd`, and three
+  `PVA*_421.Rmd` pages written for NRES 421. Lecture numbers are not week
+  numbers; `CourseSchedule.csv` maps them to dates.
+- **Render** one page with `rmarkdown::render_site("<page>.Rmd")` so it
+  gets the navbar. Each page's navbar is baked in at render time, so a
+  menu change in `_site.yml` reaches other pages only when they are
+  re-rendered.
+- **R:** `Rscript` isn't on the bash PATH; use
+  `"/c/Program Files/R/R-4.5.1/bin/Rscript.exe"`. The pandoc on PATH is
+  1.17; render with RStudio's pandoc 3 by setting
+  `Sys.setenv(RSTUDIO_PANDOC = "C:/Program Files/RStudio/resources/app/bin/quarto/bin/tools")`
+  before `render_site()` (this is how `index.html` was rebuilt Dec. 5).
+- **Companion scripts:** `code/<PAGE>.R`, made from the page by
+  `rmd2rscript()` (defined at the bottom of `index.Rmd`; it writes into
+  `code/`). Pages link to them.
+- **Year roll-over:** pages carry "Spring 2026" in their YAML and the
+  syllabus has 2026 dates, TA and Top Hat join code. Updating these for
+  2027 is part of the first threads.
+- Check a page in the browser before committing: launch config `site`
+  in `.claude/launch.json` (local only) serves the repo on port 8470. Commit and push only
+  when the instructor asks.
+
+**Structure (instructor, Dec. 5, 2026):** keep the current structure
+for now, one lecture page per topic (`LECTUREn`), not one page per week
+as in NRES 746. A topic can span more or less than a week.
+
+**Pushing:** git's credential helper here belongs to GitHub Desktop, so
+`git push` from the command line fails ("could not read Username").
+Commit locally and ask the instructor to push from GitHub Desktop.
+
+# Repository layout
+
+Reorganized Dec. 5, 2026 on branch `reorg-2027` (before that, about 290
+supporting files sat loose at the root). `rmarkdown::render_site()`
+only renders `.Rmd` files at the root, so pages stay there; everything
+they use lives in a folder.
+
+| Folder | Holds |
+|:-----------------|:-------------------------------------------------------|
+| root | page sources (`*.Rmd`), rendered pages (`*.html`), `_site.yml`, `CourseSchedule.csv`, knitr output folders (`<PAGE>_files/`), `site_libs/` |
+| `figures/` | every image a page shows (photos, diagrams, screenshots) |
+| `pdf/` | the instructor's own PDFs only (no published papers; see "Where things live") |
+| `data/` | CSV, Excel, MARK input files and zips that pages read or students download (`data/lab1_stuff/`, `data/lab3/` are older lab bundles) |
+| `code/` | companion R scripts for pages |
+| `docs/` | Word and PowerPoint files: rubrics, handouts, slides, old syllabus exports |
+| `archive/` | nothing live: scratch scripts, `test` page, email attachments; `archive/rendered/` has old PDF/Word exports of pages and LaTeX logs |
+
+Rules going forward:
+
+- A new image goes in `figures/`, a new reading in `pdf/`, a new data
+  file in `data/`, and is referenced with that prefix
+  (`![](figures/x.png)`, `read.csv("data/x.csv")`). Nothing new at the
+  root except a page.
+- `<PAGE>_files/` folders are knitr figure output and must stay tracked
+  (the HTML points at them). `<PAGE>_cache/`, `.Rproj.user/`,
+  `.Rhistory`, `*.log`, `*.tex` and Word lock files are ignored.
+- When instructor-only material is added (lecture guides, as in NRES
+  746), give it its own folder, `lecture_notes/`, and remember the repo
+  is public.
+- Ask before deleting anything in `archive/`.
+- After moving or renaming a file, run a link check over the rendered
+  HTML (every local `src`/`href` must resolve, with matching case,
+  since GitHub Pages is case-sensitive and Windows is not).
+
+How the Dec. 5 move was done, in case something turns up broken: files
+were moved with `git mv`; references were rewritten by text replacement
+in the `.Rmd`, `.html`, `_site.yml`, `CourseSchedule.csv` and `code/*.R`
+files. Only `index.html` was re-rendered. The other pages' HTML was
+patched in place, so their HTML has not been rebuilt from source since
+Spring 2026. The companion scripts in `code/` were patched too, not
+regenerated.
+
+# Course map
+
+The order topics are taught (Spring 2026 schedule). Lecture numbers
+are page names, not weeks.
+
+| Weeks | Topic | Lecture pages | Lab | Gotelli |
+|:------|:-------------------------------|:---------------------|:-----------------------------|:------|
+| 1-2 | Course intro; systems thinking; what a population is; exponential growth | `INTRO`, `LECTURE1`, `LECTURE2` | Lab 1: exponential growth in Excel, R and InsightMaker | Ch. 1 |
+| 3-4 | Malthus and limits to growth; density dependence and logistic growth; Allee effects (passenger pigeon) | `LECTURE3`, `LECTURE4`, `LECTURE5` | Lab 2: density dependence, maximum sustainable yield (anchovy) | Ch. 2 |
+| 5-7 | Age structure and life tables; matrix population models (teasel, loggerhead) | `LECTURE6`, `LECTURE7` | Lab 3: life tables and age-structured models; Lab 4: matrix models in R and InsightMaker | Ch. 3 |
+| 8 | Review and Midterm 1 | | Lab 5: stochasticity and uncertainty | |
+| 9 | Stochasticity and uncertainty (demographic, environmental, parameter) | `LECTURE8` | project work | |
+| 11 | Small-population paradigm (extinction vortex, MVP, PVA); declining-population paradigm (Caughley) | `LECTURE9`, `LECTURE11` | Lab 6: metapopulations in InsightMaker | |
+| 12-13 | Metapopulations; sources and sinks; parameter estimation | `LECTURE13`, `LECTURE15` | Lab 7: mark-recapture (optional, ungraded in 2026) | Ch. 4 |
+| 14 | Review and Midterm 2 | | peer review of project drafts | |
+| 15 | Competition; predator-prey (Lotka-Volterra, phase planes) | `LECTURE16`, `LECTURE17` | student presentations | Ch. 5-6 |
+| 16-17 | Presentations; wrap-up (`LECTURE18`); final exam; final papers | | | |
+
+- **Pages listed under the Labs menu that are really lecture material:**
+  `LECTURE12` (overview of PVA, a demonstration PVA in R), `LECTURE14`
+  (worked case study: prairie dogs, plague and black-footed ferrets),
+  `LECTURE10` (individual-based models). They support the project.
+- **Final project** (`FINAL_PROJECTS`): a group PVA with five graded
+  steps in order: proposal, initial PVA model (the Methods section),
+  written paper (draft, then final), peer review, oral presentation.
+  Proposal is due around Week 7, the model around Week 12, drafts in
+  Week 14.
+- **Extra credit** (`EXTRA_CREDIT`): a journal article response or
+  attending a population ecology talk.
+- **Each lecture page** usually ends with an in-class exercise, most
+  often an InsightMaker model built live.
+- **`PVA1_421`, `PVA2_421`, `PVA3_421`** are a PVA short course written
+  for NRES 421 (grizzly and loggerhead examples). They share material
+  with `LECTURE7`, `LECTURE8` and `LECTURE12`.
+- **Tools by lab:** Excel (Labs 1, 3, 7), InsightMaker (Labs 1, 2, 3,
+  4, 5, 6), R (Labs 1, 4, 5, 7), Program MARK via R (Lab 7).
+
+# InsightMaker and AI (noted Dec. 5, 2026)
+
+InsightMaker (https://insightmaker.com/) is the course's main modeling
+tool; most final-project PVAs are built in it. It now documents its own
+AI integration (https://insightmaker.com/docs/ai):
+
+- An **MCP server** (`https://insightmaker.com/mcp`, OAuth sign-in) that
+  lets an assistant such as Claude or ChatGPT list, read, create and
+  edit the models in a user's account.
+- A downloadable **Simulation Modeling skill** with the model format,
+  equation reference, examples and a local simulation engine, so the
+  assistant can build and test a model in a loop.
+- Scripting routes (https://insightmaker.com/docs/scripting): the
+  `simulation` npm package (builds and runs models in Node, loads
+  exported InsightMaker models) and the R package `sdbuildR`
+  (`insightmaker_to_sfm()` pulls a model by URL and simulates it in R).
+
+**Tested Dec. 5, 2026 (local engine only, no connector yet):** the
+skill was downloaded and read, and its engine run with Node. A logistic
+model and a three-stage model written in the skill's ModelJSON format
+both passed the checker on the first attempt and matched the analytic
+logistic curve and a matrix projection to the printed precision. A
+stock-flow model reproduces a discrete matrix model only with the Euler
+solver (`RK1`) and a time step of 1; that choice is easy to get wrong.
+The connector (creating models in an InsightMaker account) is untested;
+it needs the instructor to add it as a custom connector and sign in.
+The skill is not installed; the copy used was in a temporary folder.
+
+The working assumption for course design: a student with a free account and
+a chat assistant can get a complete, running InsightMaker model from a
+one-sentence prompt. The instructor wants the course made "AI aware",
+and is open to changing labs, in-class activities and the final project
+(stated Dec. 5, 2026). Never type the instructor's password anywhere;
+sign-ins are done by the instructor.
+
+# Designing for 45 students
+
+These follow from the class size and the TA; treat them as defaults
+until the instructor says otherwise.
+
+- **Grading load comes first.** Before proposing an activity, say how it
+  is graded, by whom, and roughly how long 45 submissions take. Prefer
+  responses that can be graded fast and consistently: numeric answers,
+  a named figure, one or two sentences, multiple choice, Top Hat or
+  WebCampus auto-graded questions.
+- **Every graded item gets a rubric the TA can apply without the
+  instructor in the room:** point values, the expected answer,
+  acceptable alternatives, and the common wrong answers with the partial
+  credit each earns. Rubrics and keys go in Box.
+- **Limit open-ended writing** to where it earns its grading time (the
+  final project, a few exam questions). Group submissions are a
+  legitimate way to cut grading volume.
+- **In-class activities must run without the instructor at every
+  table:** clear written instructions, work in pairs or small groups,
+  and a whole-class check (Top Hat, show of hands, one group reporting)
+  in place of individual check-ins.
+- **Logistics count:** printing 45 copies, a room of 45 laptops, shared
+  InsightMaker models, group formation and lab time for 45 all need a
+  plan. Flag anything that assumes a small seminar.
+- **Graduate students (NRES 670)** need an added component; note what it
+  is whenever an assignment is designed.
+- **Accommodations:** exams need versions for students with Disability
+  Resource Center accommodations (see `Exams\DRC` in Box).
+
+# Level and tone
+
+- Upper-division undergraduate. Lead with the ecological question and
+  the intuition; bring in notation after students can say the idea in
+  words. Keep every equation tied to a species and a management problem.
+- More scaffolding than in the graduate courses: worked examples before
+  independent problems, and steps spelled out for anything involving R.
+  Students should still have to think; don't hand over the answer in the
+  prompt.
+- R is a tool here, not the subject. Give students working code to run
+  and modify more often than a blank script. InsightMaker and
+  spreadsheets carry much of the modeling.
+- Use real wildlife and conservation examples (the course already uses
+  loggerhead turtles, grizzlies, prairie dogs and ferrets, passenger
+  pigeons, mule deer).
+
+# Writing style
+
+Applies to all student-facing prose. Students know AI helped make the
+materials, but writing that signals it makes them take the work less
+seriously. These rules come from NRES 746 and are assumed to hold here.
+
+- **No em-dashes in text you write**, and no `--` in knitted `.Rmd`
+  files. Use a comma, period, or parentheses. Dashes the instructor
+  wrote stay; don't flag or "fix" them. The existing pages are in the
+  instructor's own voice (first person, informal, exclamation points);
+  keep it when editing.
+- **Avoid AI tics:** "it's not just X, it's Y"; rule-of-three lists;
+  throat-clearing ("It's worth noting that", "Furthermore"); hedging
+  ("arguably", "in many ways"); intensifiers ("exactly", "precisely",
+  "genuinely") unless they do real work.
+- **Plain headers** that say what the section is. Label in-class prompts
+  "Question:" or "Discussion:".
+- **Concise:** if a shorter phrasing says the same thing, use it.
+- **Public pages:** no answers to graded questions, and no day-specific
+  references that go stale next year.
+- **Define jargon on first use.** Many students meet these terms here
+  for the first time.
+
+# R style
+
+- Base R by default; `ggplot2` and `dplyr`/`tidyr` where clearly simpler.
+- Student-facing code is short, commented at each major step, and runs
+  as pasted. `set.seed()` before any randomness.
+- Modern idiom in anything new or cleaned up: `<-`, `TRUE`/`FALSE`,
+  snake_case, no names that shadow base R.
+
+# Exams
+
+Each exam gets its own thread. Everything lives in Box under `Exams`
+(past exams back to 2017, keys, gradebooks, and `Final.Rmd` /
+`Final_2026.Rmd` as R Markdown sources). Nothing about an exam goes in
+the repo, including in this file's status section beyond "Midterm 1
+drafted" level of detail.
+
+- **Format so far:** multiple choice, short answer, and a few essay
+  questions requiring synthesis. Cumulative.
+- **Start from the past exams** and from what was taught this year (the
+  as-taught notes in "Development status"), not from the planned
+  schedule. Don't reuse a recent question unchanged; students pass old
+  exams around.
+- **Build the key and the point-by-point rubric with the exam,** written
+  so the TA can grade short answers consistently. Verify every numeric
+  answer with executed R code.
+- **Check length** against the period (50 minutes for a midterm, two
+  hours for the final) for an undergraduate working at a normal pace.
+- **After an exam:** item-level results (which questions most students
+  missed) feed the next review session and the next year's teaching.
+  Record the lessons here without student names or scores.
+
+# Student work and grades
+
+- Student work, names and grades are confidential (FERPA). Read them
+  only for the task asked, keep them in Box, and never copy them into
+  the repo, this file, memory notes, or any outside service.
+- When helping review or grade: apply the rubric as written, show the
+  reasoning for each score, and flag borderline cases for the instructor
+  or TA. The instructor and TA assign grades; Claude drafts.
+- Feedback to students should be specific, brief and usable, in the
+  instructor's voice.
+
+# Before considering a task done
+
+- **Render** every new or changed `.Rmd` and look at the output.
+- **Look at figures** before settling on parameter values.
+- **Verify numerically** any quantitative claim, worked example or exam
+  answer, with code that was run.
+- **Flag ugly numbers** where students compute by hand; change the
+  example instead.
+- **Test student instructions as a student would:** click through the
+  InsightMaker steps, open the spreadsheet, run the R code from a clean
+  session, follow every link.
+- **Check nothing private is staged** before any commit.
+
+# Course redesign: computers and AI (instructor, Dec. 5, 2026)
+
+In earlier years students kept laptops open all class. That changes for
+2027, because AI can now stand in for the thinking.
+
+- **Lectures and lab periods are computer-free where feasible.**
+  In-class exercises are on paper, laptops closed, unless the activity
+  says otherwise.
+- **Calculators:** each lab group needs one for basic calculations
+  (the instructor has some and may buy more). Students are asked to
+  bring their own. Design in-class numbers for a scientific calculator,
+  not a spreadsheet.
+- **Most labs have two acts.** Act 1 is done during the lab period
+  (paper, closed laptops) and handed in by the group. Laptops open only
+  after a group has handed in Act 1; the group then starts Act 2
+  together in lab, and some groups may finish both. Act 2 allows AI and
+  is due the following week (probably at the start of the next lab).
+- **Every question is labeled AI discouraged or AI encouraged.** Core
+  skills (setting up a model, calculating, interpreting) are done
+  without AI; peripheral skills (making figures and the like) are fine
+  to do with AI.
+- Labs will likely be redone on this pattern: more labs turned in,
+  fewer two-week labs. Not final.
+- Top Hat is undecided for 2027, and it needs a device in class, which
+  cuts against the first rule.
+- The schedule will be revised continuously until classes start; the
+  current `CourseSchedule.csv` is the 2026 order on 2027 dates.
+
+# Open questions for the instructor
+
+Assumptions above that have not been confirmed:
+
+- Whether the grading weights and seven-lab structure carry over (tied
+  to the redesign above); TA name and office hours; Top Hat.
+- Which NRES 746 practices carry over: weekly web page plus instructor
+  guide, warm-up problems, pen-and-paper-first activities, AI-use
+  labels on coding questions, "as taught" notes after each lecture.
+- The course's AI policy for students, and how labs should state it.
+- Whether lab keys are ever posted to students, and where.
+- (Resolved Dec. 5, 2026) `GroupAssignments.csv`, a 2019 roster of
+  student names and project groups, was tracked here by mistake. It was
+  moved to Box (`Final Projects\2019\GroupAssignments_2019.csv`) and
+  deleted from the current version; the instructor chose not to scrub
+  git history. Rosters and group lists always go in Box.
+
+# Development status (update at the end of each thread)
+
+Snapshot: Sat., Dec. 5, 2026.
+
+- **Branches:** `gh-pages` (live) is as left at the end of Spring 2026
+  plus one commit removing a 2019 roster (4855455, pushed). All of the
+  work below is on local branch `reorg-2027`, **uncommitted** and not
+  pushed.
+- **Done on `reorg-2027` (Dec. 5):** supporting files moved into
+  `figures/`, `pdf/`, `data/`, `code/`, `docs/`, `archive/` (see
+  "Repository layout"); caches and RStudio state untracked and ignored;
+  about 30 spelling errors and doubled words fixed in sources and HTML;
+  five links that were already broken repaired (`Crowder1994.pdf`,
+  `MVP1.PNG`, `TED1.jpg` case mismatches; two `insightmaker.com` links
+  missing `https://`); `index.Rmd` rewritten in the section order of
+  UNR's Fall 2026 syllabus template, with the template's current policy
+  statements, and re-rendered. Link check over all rendered pages:
+  clean. Three pages spot-checked in the browser.
+- **Not done / to decide:**
+  - Syllabus and schedule rolled to Spring 2027 (Dec. 5): title, FA 337,
+    lab time, TA "TBD", Top Hat join code removed; `CourseSchedule.csv`
+    is the 2026 topic order shifted to 2027 dates (final exam Mon., May 10, 10:15am to 12:15pm, from UNR's generic finals schedule; the 2026 file disagreed with itself on the PVA
+    model due date, now Apr. 5 in both places). Lab count, grading
+    weights and Top Hat text on the syllabus are still as in 2026,
+    pending the redesign. `index.html` and `schedule.html` re-rendered.
+  - The syllabus (Dec. 5) now has a course-specific "Use of generative
+    AI" section, a "Laptops and phones in class" paragraph, the two-part
+    lab description and a calculator under materials, drafted from the
+    redesign rules above. The instructor has not yet reviewed the
+    wording. Two points in it are Claude's assumptions: exams are
+    closed-book on paper with a calculator, and the calculator should
+    be a scientific one.
+  - Student-visible code reads `data/<file>.csv`, which fails for a
+    student who pastes it. **Decided (instructor, Dec. 5):** displayed
+    code reads data from the site URL
+    (`https://kevintshoemaker.github.io/NRES-470/data/<file>`) so it
+    runs as pasted. Not yet done: the URLs exist only once `reorg-2027`
+    is published, so make and test the change then (Lecture 6, Lecture
+    7, Labs 3, 4 and 7).
+  - Moved from the repo to Box (Dec. 5): five unlinked worked
+    spreadsheets (to `Lab1`, `Lab3`, `Lab4`, `Lab7`), the Gotelli
+    chapters (`Readings\Gotelli`) and `offerletter.R` (`Misc`).
+    `data/Loggerhead2024_worked.xlsx` stays; Lecture 7 links to it on
+    purpose. All of these remain in git history, as does the 2019
+    roster. The instructor may want history scrubbed later, depending
+    on the work involved; not decided.
+  - PDF links to papers removed from pages and the schedule (Dec. 5);
+    `schedule.html` re-rendered, six other pages' HTML patched in place.
+    Knitr cache folders (`*_cache/`) deleted from disk; they rebuild on
+    render.
+    The intro page's link to an old syllabus PDF was removed and the two old
+    syllabus exports moved to Box `Misc`.
+  - Old URLs of moved files will stop working once this branch is
+    published. The instructor is not concerned (Dec. 5): WebCampus is
+    used for submissions, announcements, discussions and grades, not
+    for content, which lives on the website, Top Hat and InsightMaker.
+  - `PVA1_421.Rmd` links to `REKN.html`, which does not exist.
+    `LAB7.Rmd` has a hard-coded `setwd("E:\\GIT\\NRES-470")`.
+  - The pages were checked by spell-checker, heading outline and link
+    checker, not read line by line; content errors (wrong numbers,
+    outdated claims) have not been looked for.
+- InsightMaker connector: not yet added by the instructor (see
+  "InsightMaker and AI").

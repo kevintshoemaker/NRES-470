@@ -59,11 +59,11 @@ Census data is ultimately what we all **wish** we had! It means we follow a popu
 
 In this case, computing survival and fecundity (and variation in these parameters, and density-dependence) is relatively straightforward!
 
-![](census1.png){width=40%}
+![](figures/census1.png){width=40%}
 
-![](census2.png){width=80%}
+![](figures/census2.png){width=80%}
 
-![](census3.png){width=80%}
+![](figures/census3.png){width=80%}
 
 **PROS**
 - Can estimate survival and fecundity, env. stochasticity, density dependence- pretty much everything we want for a population model!
@@ -82,7 +82,7 @@ Recall the ["Stone Soup" analogy!](https://en.wikipedia.org/wiki/Stone_Soup) - e
         - Nesting success     
         - Population growth (lambda) is 1.09     
         - Now we can solve for the unknown -- hatchling survival!    
-        - For an example of this, see [Congdon et al 1993](congdon et al 1993.pdf)     
+        - For an example of this, see Congdon et al 1993 (available on WebCampus)     
 - Simplify! (Models are always simplified representations of reality)    
     - Ignore age structure? (i.e., use scalar model)    
     - Ignore density-dependence?      
@@ -103,9 +103,9 @@ Recall the ["Stone Soup" analogy!](https://en.wikipedia.org/wiki/Stone_Soup) - e
     - This type of thinking (looking for broad patterns across species) is often called "Macroecology"
     
     
-![](allometry2.jpg){width=50%}
+![](figures/allometry2.jpg){width=50%}
 
-![](allometry1.jpg){width=50%}
+![](figures/allometry1.jpg){width=50%}
 
 ## Aside- is expert opinion okay to use???
 
@@ -130,7 +130,7 @@ Recall the ["Stone Soup" analogy!](https://en.wikipedia.org/wiki/Stone_Soup) - e
 
 ## Statistics and wildlife population ecology
 
-![](statistics1.png){width=60%}
+![](figures/statistics1.png){width=60%}
 
 Capture-recapture analyses are derived from central principles of probability and statistics.
 
@@ -157,7 +157,7 @@ A "0" indicates that an animal was not captured in a given year.
 
 A "2" indicates that an animal was successfully captured in a given year but was not released back into the population (probably died due to handling or capture).
 
-![](caphist1.png){width=60%}
+![](figures/caphist1.png){width=60%}
 
 ### Two main types of CMR analyses
 
@@ -171,7 +171,7 @@ We attempt to estimate abundance!
 - No emigration
 - All individuals are observable (but not necessarily observed...)
 
-![](peterson1.png){width=75%}
+![](figures/peterson1.png){width=75%}
 
 Parameters estimated:
 
@@ -207,11 +207,11 @@ MARK is a numerical maximum-likelihood engine designed for mark-recapture analys
 
 ## Example of an open-population mark-recapture analysis!
 
-Let's run through a CJS analysis in R! To follow along, please [save this script and load it up in Rstudio](LECTURE15.R).
+Let's run through a CJS analysis in R! To follow along, please [save this script and load it up in Rstudio](code/LECTURE15.R).
 
 NOTE: this analysis includes both males and females (unlike the example in Lab 7), so the results will look somewhat different!
 
-![](dipper1.png){width=50%}
+![](figures/dipper1.png){width=50%}
 
 The European dipper data is THE classic example of a CMR dataset. Let's look at it!
 
@@ -247,7 +247,7 @@ dipper.ddl=make.design.data(dipper.proc)    # another helper function- process d
 
 capture.output(suppressMessages(   # note: this is just to suppress messages to avoid cluttering the website...
       mod.Phit.pt <-  crm(dipper.proc,dipper.ddl,model.parameters=list(Phi=list(formula=~time),p=list(formula=~time)),method="Nelder-Mead",hessian = T)
-),file="temp.txt") 
+),file="data/temp.txt") 
 
 mod.Phit.pt   # print out model
 mod.Phit.pt$results$AIC       # extract AIC
@@ -256,7 +256,7 @@ mod.Phit.pt$results$AIC       # extract AIC
 
 capture.output(suppressMessages(
   mod.Phidot.pdot <- crm(dipper.proc,dipper.ddl,model.parameters = list(Phi=list(formula=~1),p=list(formula=~1)),method="Nelder-Mead",hessian = TRUE)
-),file="temp.txt")
+),file="data/temp.txt")
 
 mod.Phidot.pdot
 mod.Phidot.pdot$results$AIC
@@ -265,7 +265,7 @@ mod.Phidot.pdot$results$AIC
 
 capture.output(suppressMessages(
   mod.Phisex.psex <- crm(dipper.proc,dipper.ddl,model.parameters = list(Phi=list(formula=~sex),p=list(formula=~sex)),method="Nelder-Mead",hessian = TRUE)
-),file="temp.txt")
+),file="data/temp.txt")
 
 mod.Phisex.psex
 mod.Phisex.psex$results$AIC
@@ -290,7 +290,7 @@ cml=create.model.list(c("Phi","p"))    # create list of all models to run
 
 capture.output(suppressMessages(suppressWarnings(
   allmodels <- crm.wrapper(cml,data=dipper.proc, ddl=dipper.ddl,external=FALSE,accumulate=FALSE,method="Nelder-Mead",hessian=TRUE)
-)),file="temp.txt")
+)),file="data/temp.txt")
 
 
 # AIC model selection  ----------------------------
