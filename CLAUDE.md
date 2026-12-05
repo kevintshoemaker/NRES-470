@@ -425,10 +425,9 @@ Assumptions above that have not been confirmed:
 
 Snapshot: Sat., Dec. 5, 2026.
 
-- **Branches:** `gh-pages` (live) is as left at the end of Spring 2026
-  plus one commit removing a 2019 roster (4855455, pushed). All of the
-  work below is on local branch `reorg-2027`, **uncommitted** and not
-  pushed.
+- **Branches:** `reorg-2027` was committed and merged into `gh-pages`
+  (fast-forward) on Dec. 5; work continues on `gh-pages`. Check
+  `git status` for whether the instructor has pushed.
 - **Done on `reorg-2027` (Dec. 5):** supporting files moved into
   `figures/`, `pdf/`, `data/`, `code/`, `docs/`, `archive/` (see
   "Repository layout"); caches and RStudio state untracked and ignored;
