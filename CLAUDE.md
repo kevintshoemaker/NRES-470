@@ -68,9 +68,8 @@ each spring.
   WebCampus. Pages cite a reading as plain text, with "(available on
   WebCampus)" where it helps; they do not link to a PDF of it. All
   papers and the Gotelli chapters were moved out on Dec. 5. `pdf/` now
-  holds only `im_reference.pdf` and
-  `MSY for kevin's class.pdf` (the last two unlinked; origin and
-  rights not checked).
+  holds only `im_reference.pdf` (Fortmann-Roe 2014, the InsightMaker
+  paper, open access under CC BY, so it can stay).
 - Never `git add -A`; add paths by name.
 - **Related repos, for reference only** (same instructor, same way of
   working with Claude): `E:\GIT\NRES-746` (graduate Advanced Analysis;
@@ -356,6 +355,15 @@ drafted" level of detail.
 
 # Before considering a task done
 
+**Development phase (instructor, Dec. 5, 2026):** until shortly before
+classes start (Jan. 20, 2027), planning and development come first.
+Temporarily broken pages or links on the site are acceptable, and
+checking that everything works at every step is not a good use of time.
+Do the checks below for the thing being built when it is cheap, skip
+site-wide verification, and keep a running list of known breakage in
+"Development status" for a full pass in early to mid January. The full
+checklist applies again once the semester is under way.
+
 - **Render** every new or changed `.Rmd` and look at the output.
 - **Look at figures** before settling on parameter values.
 - **Verify numerically** any quantitative claim, worked example or exam
@@ -374,7 +382,8 @@ In earlier years students kept laptops open all class. That changes for
 
 - **Lectures and lab periods are computer-free where feasible.**
   In-class exercises are on paper, laptops closed, unless the activity
-  says otherwise.
+  says otherwise. When laptops are closed, phones are put away too:
+  pen, paper and calculator only.
 - **Calculators:** each lab group needs one for basic calculations
   (the instructor has some and may buy more). Students are asked to
   bring their own. Design in-class numbers for a scientific calculator,
