@@ -126,9 +126,10 @@ Pages serves the `gh-pages` branch; `master` is not the working branch.
 for now, one lecture page per topic (`LECTUREn`), not one page per week
 as in NRES 746. A topic can span more or less than a week.
 
-**Pushing:** git's credential helper here belongs to GitHub Desktop, so
-`git push` from the command line fails ("could not read Username").
-Commit locally and ask the instructor to push from GitHub Desktop.
+**Pushing:** `git push` from the command line worked on Dec. 8, 2026
+(it had failed on Dec. 5 with a stale credential). Push only when the
+instructor asks; if it fails again, ask the instructor to push from
+GitHub Desktop.
 
 # Repository layout
 
@@ -548,8 +549,7 @@ Snapshot: Tue., Dec. 8, 2026.
   Dec. 5 reorganization (`9b4752e`). From Dec. 8, redesign work is
   committed on **`redesign-2027`** so the live site stays as it is
   until the redesign hangs together; merge into `gh-pages` (fast
-  forward) when the instructor says to publish. The instructor pushes
-  from GitHub Desktop.
+  forward) when the instructor says to publish.
 - **Where the redesign stands (Dec. 8):** see "Course redesign:
   computers and AI" and "Final project redesign". Decided so far: the
   2027 lecture sequence with three midterms (in `CourseSchedule.csv`),
