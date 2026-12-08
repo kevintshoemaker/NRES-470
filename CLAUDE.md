@@ -6,7 +6,8 @@ This file was first written Dec. 5, 2026, at the start of a
 semester-long update for **Spring 2027**; the same process will repeat
 each spring.
 
-- **Students:** about 45, mostly undergraduates (wildlife ecology and
+- **Students:** about 45 in most years (about 35 expected for Spring
+  2027), mostly undergraduates (wildlife ecology and
   conservation majors; prerequisites are an ecology course and NRES 310).
   A few graduate students enroll through the cross-listed NRES 670 and
   have extra expectations (see the syllabus, `index.Rmd`). Many students
@@ -399,10 +400,128 @@ In earlier years students kept laptops open all class. That changes for
   to do with AI.
 - Labs will likely be redone on this pattern: more labs turned in,
   fewer two-week labs. Not final.
-- Top Hat is undecided for 2027, and it needs a device in class, which
-  cuts against the first rule.
+- **Top Hat is likely being dropped for 2027** (instructor, Dec. 5; not
+  final). Replacement under discussion: a printed weekly handout of
+  in-class questions, turned in at the start of Friday lab and checked
+  for completion by the TA; multiple-choice answers are numbered so
+  students can vote by holding up fingers.
+- The text of the Spring 2026 Top Hat pages (14 topic pages, Labs 1-3,
+  the NRES 421 PVA page; instructor wording and questions, no student
+  responses, no answer keys) is saved in Box under `Top Hat/2026_pages`
+  for reuse. Also saved (Dec. 5): 17 older per-lecture questions that
+  are not on the topic pages (`Top Hat/older_question_bank.txt`), and
+  the text of the three online exams from the remote-teaching years
+  (`Exams/TopHat_online_exams`). Not captured: the practice exams and
+  one IBM question, which Top Hat would not open by link. The handouts
+  can take over the role of the topic pages: a student who misses class
+  can still follow along and hand one in (instructor, Dec. 5). The
+  topic pages hold about 41 questions in all
+  (16 multiple choice, 13 numeric, 9 discussion, 2 matching, 1
+  click-on-image); roughly a third need a model open on a laptop.
 - The schedule will be revised continuously until classes start; the
   current `CourseSchedule.csv` is the 2026 order on 2027 dates.
+
+# Final project redesign (instructor, Dec. 8, 2026; in discussion)
+
+The instructor likes the group PVA project but does not want to read
+and comment on AI-generated text. Direction so far, none of it final:
+
+- **Enrollment for 2027 looks closer to 35** than 45. Groups of 3
+  (the instructor's preferred size), so about 12 groups.
+- **A "recovery team" meeting replaces conference-style talks:**
+  constructive debate, not adversarial. Classmates sit as the panel.
+- **Dueling models:** about 6 species, at most two groups per species;
+  the two groups build independently and compare recommendations.
+- **Groups are likely assigned by the instructor** from students'
+  ranked species preferences. Two routes under discussion: an anonymous
+  form, or a lab period of short elevator pitches (species, concern,
+  why a PVA helps) followed by each student ranking a top 5.
+- **Game species** are an open question: some students want to model
+  hunted or fished species, and the meeting format has to fit them.
+- **Agreed by the instructor (Dec. 8):** pitch day builds the species
+  menu (60 to 90 seconds each, one data source named), students rank a
+  top 5, the instructor checks feasibility, announces six species and
+  assigns groups. Game species are allowed; the event is a "management
+  team meeting" with two flavors, a recovery team (listed species) and
+  a commission meeting (harvest strategy against a population
+  objective). The two groups on a species face the same decision and
+  build independently.
+- **Graduate students (one enrolled so far):** as in past years, an
+  individual PVA on their study species or one of their choosing,
+  acting as a group of one, with a full manuscript, a one-on-one model
+  defense and a solo briefing. Comparing two versions of their own
+  model and an R sensitivity analysis are suggested, not required. The
+  added requirement is a role in the undergraduates' dueling-model
+  meeting, such as chairing a panel (exact role not yet chosen).
+- **Lab groups rotate weekly** (assigned), so students get to know one
+  another; wanted regardless of how project groups form.
+- **Draft timeline (Claude, Dec. 8; not yet reviewed by the
+  instructor, `CourseSchedule.csv` not yet changed):** Fri. Feb. 19
+  pitch day and paper ranking ballot; Mon. Feb. 22 species and groups
+  announced; Fri. Mar. 5 group contract, one-page proposal form and
+  10-minute group meetings; Fri. Mar. 19 parameter table with sources;
+  Mon. Apr. 5 working model and short written methods; Fri. Apr. 9
+  model defense; Fri. Apr. 16 replication check (takes the slot of the
+  optional Lab 7); Fri. Apr. 23 draft memo and figures, rival groups
+  compare models; Fri. Apr. 30 and Mon. May 3 management team meeting;
+  Wed. May 12 final memo (grad manuscript). Suggested split of the 30%:
+  pitch 2, proposal and contract 3, parameter table 3, model defense 6,
+  replication check 3, rival comparison 2, meeting 7, final memo 4.
+- **The instructor tentatively adopted this timeline on Dec. 8**
+  ("let's tentatively plan on this schedule"); the lectures have not
+  been revised yet, so content and dates can still move.
+- **Heavy spots to resolve as the schedule is revised:** Apr. 19-23
+  (Midterm 2 on Apr. 21, draft memo and rival comparison on Apr. 23);
+  Apr. 5-9 (model and methods due, model defense, metapopulation
+  lectures); any week where a lab's Act 2 is due alongside a project
+  milestone. Fixes under consideration for April: ask only for figures
+  and a one-sentence recommendation on Apr. 23 (no draft memo), or
+  move the midterm.
+- **Decided (instructor, Dec. 8): no draft memo.** On Apr. 23 groups
+  bring figures and a one-sentence recommendation for the rival
+  comparison; the two-page memo is written once, after the meeting.
+- **Lecture rebalancing (instructor, Dec. 8):** introduce competition
+  and predation earlier, possibly before metapopulations. Pay for it by
+  trimming: Allee effects no longer get a whole lecture; less time on
+  life tables; the small- and declining-population paradigm lectures
+  are condensed (they belong more in conservation biology) but still
+  covered briefly.
+- **Lecture sequence accepted (instructor, Dec. 8: "I like the
+  sequence, let's go with it")** and written into
+  `CourseSchedule.csv`; `schedule.html` re-rendered. Three midterms
+  (Feb. 17, Mar. 17, Apr. 19), no separate review days. Order: growth,
+  density dependence and Allee; age structure and matrix models;
+  stochasticity; policy lecture and PVA (all before spring break);
+  then competition, predation, metapopulations, source-sink, parameter
+  estimation. Metapopulations after the model deadline is fine: most
+  groups build single-population models (instructor). Still loose:
+  Lab 6 (metapopulations) sits on Apr. 2, before its lectures, and
+  there is no species-interactions lab; the syllabus still describes
+  two midterms and the old project; `FINAL_PROJECTS.Rmd` is the old
+  version; the course map table above is the 2026 order.
+- **Hard constraint (instructor, Dec. 8):** everything a PVA needs, at
+  least the key concepts including probability and stochastic models,
+  is taught in time for groups to build their models.
+- **"Population models for policy decisions" (instructor's idea, Dec.
+  8):** one lecture replacing the small- and declining-population
+  paradigm lectures. It ends by defining PVA as the general tool that
+  brings population ecology to bear on species-level policy decisions.
+  Case study: the instructor's gopher tortoise work, recent and
+  earlier, including minimum viable population estimates. Claude has
+  not seen these papers; ask for them (Box `Readings`) before drafting.
+- **Exam structure (instructor, Dec. 8):** three midterms are in the
+  schedule; whether the final is optional is not decided. The idea: three
+  lower-stakes midterms in place of two, with the final optional for
+  students who want to improve their exam score.
+- Other ideas on the table (Claude's suggestions, liked but not
+  adopted): one-page proposal form, a live model defense with
+  "predict, then run" questions, a replication check of the written
+  methods, a two-page decision memo in place of the manuscript, a
+  final exam question on the student's own project.
+- Source material: the instructor's May 2026 teaching workshop folder,
+  `E:\Dropbox\My teaching\WSID` (`KTS final submission.docx` is a
+  redrafted assignment sheet; `WSID_notes.docx` has notes on graded
+  discussions, peer review and group contracts).
 
 # Open questions for the instructor
 
@@ -423,11 +542,30 @@ Assumptions above that have not been confirmed:
 
 # Development status (update at the end of each thread)
 
-Snapshot: Sat., Dec. 5, 2026.
+Snapshot: Tue., Dec. 8, 2026.
 
-- **Branches:** `reorg-2027` was committed and merged into `gh-pages`
-  (fast-forward) on Dec. 5; work continues on `gh-pages`. Check
-  `git status` for whether the instructor has pushed.
+- **Branches:** `gh-pages` is the live site and was last pushed at the
+  Dec. 5 reorganization (`9b4752e`). From Dec. 8, redesign work is
+  committed on **`redesign-2027`** so the live site stays as it is
+  until the redesign hangs together; merge into `gh-pages` (fast
+  forward) when the instructor says to publish. The instructor pushes
+  from GitHub Desktop.
+- **Where the redesign stands (Dec. 8):** see "Course redesign:
+  computers and AI" and "Final project redesign". Decided so far: the
+  2027 lecture sequence with three midterms (in `CourseSchedule.csv`),
+  the PVA project as pitch day, assigned groups of 3, dueling models
+  and a management team meeting, a two-page memo in place of the
+  manuscript, and the project timeline. Enrollment looks like about 35.
+- **Next steps, in rough order:** rewrite `FINAL_PROJECTS.Rmd` for the
+  new project (with rubrics in Box); bring the syllabus in line (three
+  midterms, project description, grading weights, Top Hat); decide
+  whether the final is optional and the participation-grade
+  replacement; plan the weekly units and handouts; redesign the labs in
+  two acts and re-sequence them (Lab 6 placement, a possible
+  species-interactions lab); write the combined "Population models for
+  policy decisions" lecture once the instructor supplies the gopher
+  tortoise papers; update the course map table above to the 2027
+  order.
 - **Done on `reorg-2027` (Dec. 5):** supporting files moved into
   `figures/`, `pdf/`, `data/`, `code/`, `docs/`, `archive/` (see
   "Repository layout"); caches and RStudio state untracked and ignored;
