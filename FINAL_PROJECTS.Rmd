@@ -1,360 +1,331 @@
 ---
-title: "Final projects!"
+title: "Final project: population viability analysis (PVA)"
 author: "NRES 470/670"
-date: "Spring 2026"
-output: 
-  html_document: 
+date: "Spring 2027"
+output:
+  html_document:
     theme: spacelab
     toc: yes
     toc_float: yes
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE, cache = TRUE)
+knitr::opts_chunk$set(echo = TRUE)
 ```
 
-## Final projects for NRES 470
+## The PVA project
 
-Students will work in groups of ~3-4 people to perform a population viability analysis (PVA) to rank conservation or management actions for a species of conservation concern (species of your choice!). Grading will be based on finished products (written and oral presentations) as well as project proposals and written peer reviews.
+Population viability analysis (PVA) is one important way in which population ecology is used in real-world wildlife conservation and management decisions. Agencies use PVA to decide whether to list a species, which recovery actions are worth funding, and how many animals can be harvested 'safely'.
 
-## Overview
+In this project you will work in a group of 3 or 4 (ideally 3!) to build a PVA model for a real species, and you will use your model to recommend a course of action to the people who have to make a decision about that species. At the end of the semester you will bring your recommendation to a **management team meeting**, where your classmates sit as the decision-making panel.
 
-- Select a species and management question of interest. 
-- Perform a thorough literature review on your species of interest- collect all the information you can about life history (e.g., age at maturity), key vital rates (e.g., stage-structured birth and survival rates), carrying capacity, etc. 
-- Construct a population viability analysis (PVA) model, parameterized using the best information you can find in the literature (using InsightMaker or R as a modeling platform). 
-- Use your PVA model to run **scenario tests** that address a conservation or management question (to test your research question)
-- Use the PVA results to rank conservation or management actions for your species or population of interest
-- _Write up the results_ and present your results to the class!
+There is one twist: **another group will be working on the same species, and building a model to address the same decision**. The two groups will build their models independently. Your models will not agree perfectly (real PVA models never do!), and figuring out why they differ is probably one of the most useful and important things you will do in this class!
 
-## Timeline (see WebCampus for 'official' deadlines)
+What you will be able to do by the end:
 
-- **PROPOSAL:** Due Mon March 2     
-- **INITIAL PVA** Due Mon April 6: description of how your PVA model works and where the parameter estimates come from -- and a link to a working PVA model!     
-- **DRAFT FINAL PAPER:** Due Mon April 20.
-- **PEER REVIEWS:** Fri Apr 24 in lab.
-- **FINAL PRESENTATIONS:** Fri May 1 and Mon May 4!
-- **FINAL FINAL PAPER:** Due Wed May 13 (last day of finals period)
+- Build a realistic population model for a real species, using everything from this course (age structure, density dependence, stochasticity), and defend the choices you made.
+- Find the numbers a model needs using a rigorous search of the published literature.
+- Use a model to compare management alternatives, and state clearly how sure you are (i.e., communicate uncertainty!).
+- Explain and defend a quantitative recommendation, out loud and in writing, to stakeholders and policymakers.
 
-Remember that the semester will get crazy at the end (including for your instructors). Plan ahead! 
+## How the project works
 
-## First project-related assignment: the proposal!
+1. **Pitch day.** Everyone pitches a species to the class. The pitches will give us our initial 'menu' of species to choose from.
+2. **Species and groups.** You rank your top 5 species. I pick six species from the menu and assign groups of 3, two groups per species, using your rankings.
+3. **Proposal.** Your group agrees on how you will work together, fills out a one-page proposal form, and meets with me or the TA.
+4. **Model plan.** You search the literature for the numbers your model needs, and your group writes down its plan for the model.
+5. **Model and methods.** You build a working PVA model and write a short description of how it works.
+6. **Model defense.** Your group sits down with me and the TA to demonstrate that you understand your own model and talk through plans for refinement.
+7. **Replication check.** Another group tries to rebuild your model from your written methods alone.
+8. **Compare models.** You meet with the other group working on your species and compare results.
+9. **Management team meeting.** Both groups brief the panel and discuss their recommendations.
+10. **Decision memo.** Your group writes a two-page memo to the decision maker.
 
-Your project proposal (approx 1 pg) will consist of:  
+There is no long final paper. Most of your grade comes from things you do in person: explaining your model, answering questions about it, and discussing your results.
 
-1. **Title**: should indicate what species you are modeling, and hint at what question(s) will be addressed  
-2. **Project participants**: provide names of all project participants (3-4).   
-3. **Research question(s)**: Provide one or more management-relevant questions that you plan to address using your population model. Putting "too many" questions is okay for now- we will talk them over in our project meetings right before spring break.  
-4. **Project rationale**: Describe your species and its current conservation and/or management status, and explain why your management/conservation question(s) are important. Be as specific as possible! Convince your instructors that your project is **interesting and important**! NOTE: you can re-use much of this material in the Introduction section of your final project write-up.   
-5. **Data sources**: Describe one or more information sources you plan to use to guide PVA construction and parameterization (convince your instructor/TA that your project is **doable**!)  
+## Timeline and points
 
-Some key parameters you will likely need for your PVA model (and will be searching the literature for!) are: 
+The project is worth 30% of your course grade. See WebCampus for the 'official' deadlines.
 
-- *survival rates* (usually age- or stage-structured)     
-- *birth rates* (usually age- or stage structured) and *age at maturity*    
-- *initial abundance*    
-- *carrying capacity (K)* (potentially for several subpopulations in a metapopulation model)     
-- *density dependence* (how do vital rates change as density increases?)         
-- *stochasticity* (annual variability in survival and birth rates)     
-- *dispersal rates* (for metapopulation models)      
-- *habitat quality* (for metapopulation models)       
-- *response to management** (links between management activities and the above population parameters - for running scenario tests!)       
+```{r echo=FALSE}
+timeline <- tibble::tribble(
+  ~Step,                                           ~When,                      ~Where,             ~`Points (of 30)`,
+  "Species pitch and ranking form",                "Fri Feb 19",               "in lab",           "2",
+  "Species and groups announced",                  "Mon Feb 22",               "in class",         "",
+  "Group contract, proposal form, group meetings", "Fri Mar 5",                "in lab",           "3",
+  "Model plan",                                    "Fri Mar 19",               "in lab",           "3",
+  "Working model and written methods",             "Mon Apr 5",                "WebCampus",        "graded with the model defense",
+  "Model defense",                                 "Fri Apr 9",                "in lab",           "6",
+  "Replication check",                             "Fri Apr 16",               "in lab",           "3",
+  "Figures and one-sentence recommendation; compare models with your counterpart group",
+                                                   "Fri Apr 23",               "in lab",           "2",
+  "Management team meeting",                       "Fri Apr 30 and Mon May 3", "in lab and class", "7",
+  "Decision memo",                                 "Wed May 12",               "WebCampus",        "4"
+)
+knitr::kable(timeline, align = "lllc")
+```
 
-We have gone over many of these concepts in class already- PVA puts all the concepts from this class together! You can get the above information directly from the published literature (or unpublished reports), or you estimate these parameters yourself using raw data (which we haven't yet gone over in class- and which you are not expected to do!!). If all else fails, you can use published records for similar species as a proxy (assuming that the vital rates are approximately the same)!
+Remember that the semester gets crazy at the end (including for your instructors). The steps are spread out so that no single one is huge. Don't fall behind!
 
-## Second project-related assignment: the initial PVA (the Methods section of your final paper)!
+## Using AI on this project
 
-Your **initial parameterized PVA model** will consist of:  
+Steps where AI could be used are labeled **AI discouraged** or **AI encouraged**, like the questions in your labs. Steps that happen face to face (the pitch, the proposal, the model defense, the management team meeting) have no label because there is nothing to label.
 
-1. **A ready-to-run PVA model**, in whatever software framework you are using (InsightMaker or R). This model does not need to be your "final final" model, but it should work (e.g., produce results), the parameter estimates should be backed by some evidence or rationale (see below), and it should be capable of running your proposed scenario tests.
+- **AI encouraged:** finding papers and reports, pulling numbers out of long documents (check every number against the original source!), making and polishing figures, troubleshooting InsightMaker or R errors, and checking your writing for clarity.
+- **AI discouraged:** deciding how your model is structured, building the model, interpreting the results, and deciding what to recommend. These are the core skills from this course, and learning skills takes time and energy and can't be outsourced!
 
-2. **Written rationale/evidence for all of your parameter estimates** and key modeling decisions.   
-    a. For each major decision you made in constructing the model, describe the information you used to back up your decision (and the sources of this information). Decisions include: how many stage or age classes in your model, what are the survival and reproductive rates for your species across its life history, what is your initial abundance(s), how does population density affect vital rates in your model (density-dependence -- including Allee effects if applicable), how much do birth and death rates vary from year to year (environmental stochasticity), what is the impact and timing of catastrophes (if applicable), etc. etc. Avoid pasting figures, tables, maps, etc. drawn directly from your information sources- instead, describe the information in words (and cite your source). It can also help to create a table that synthesizes information from multiple sources (i.e., a table in which each row represents a vital rate, and columns that indicate the parameter value, its confidence bounds, and the citation). 
-    b. What scenarios do you plan to test (e.g., management scenarios, climate change, harvest, etc), and how will these scenarios help you to address your research questions? NOTE: you don't need to have run your scenario tests- just state what scenario tests you will run! *It must be clear that the working model you submitted is capable of running all of your proposed scenario tests*. 
-    c. Literature cited (format not important, as long as it includes all key information: authors, year, title, journal/book etc.)  
+I am well aware that an AI assistant can build a running population model using R or InsightMaker from a one-sentence prompt. My job is to make sure you use your human brains to grapple with the material- not to prompt an AI. So ... much of this final project happens face to face. At the model defense and the management team meeting, any member of your group can be asked to explain any part of your model, with no help from a screen. Any model you built yourselves from scratch should be easy to explain! A model that was handed to you by an AI, on the other hand, is not.
 
-3. Feel free to include any lingering questions for your instructor/TA about your model that you'd like to go over during our next project meeting (remember to sign up for a meeting on our shared Google Sheet!).
-    
-## Third project-related assignment: the written project (applies to rough draft and final draft)!
+## Step 1: the species pitch
 
-Your written paper is expected to be in the style of a **scientific manuscript**. That is, it should have a *title*,*author list*, *abstract*, *introduction*, *methods*, *results*, *discussion*, *acknowledgements* and *literature cited* sections. Please also include your working PVA model (e.g., InsightMaker link or R code)- if you built your model using InsightMaker, place the InsightMaker link at the top of your Methods section.  
+On pitch day, each of you gets 60 to 90 seconds to pitch a species to the class. No slides! Your pitch should cover:
 
-**There are no formatting guidelines or page limits**. Please be as concise as possible while still covering all the key elements (see instructions and grading rubric below). You can use any standard format for your references (e.g., APA), all we ask is that you be consistent!
+- **The species** (and which population, if that matters).
+- **The concern.** Why is somebody worried about this population, or what decision has to be made about it?
+- **Why a PVA would help.** What could a population model tell managers that would help them make better decisions?
+- **One data source.** Name one published paper or agency report with survival or reproduction estimates for your species. This shows that the project is doable.
 
-### Abstract
-An abstract is often the most critical part of a scientific manuscript- because it's often the only part that many people read! A good abstract effectively summarizes everything in the paper- what the study is about, why readers should care, what the research questions are, how you answered your questions and what your key findings were, and what the findings mean in a broader context. All in about 250 words or less!   
+Hand in a pitch card (I will give you the card) with the species, the management decision in one sentence, and the citation for your data source.
 
-### Title
-A good title should be informative, should have the species name and should at least hint at what the research question is and its relevance to conservation/management.
+Which species make a good project?
 
-### Introduction
-This is where you introduce the topic and describe why it's important. You should also include your research questions here, along with any hypotheses that you are testing (this is usually the last paragraph of your introduction). You can recycle and flesh out the material from your proposal! This should be at least 3 paragraphs long.
+- Somebody has measured survival and reproduction for the species (or for a close relative).
+- There is a real management decision to make, with at least two options that a model could compare.
+- Game species are welcome! A harvest decision (how many tags? what season?) works well for this project because this is exactly the kind of question a population model is good at addressing!
 
-Remember to cite literature here (and use a consistent format for your in-text citations and literature cited)! Back up every statement with at least one citation! You should cite several references in your introduction (at least 3-5). For intro and all sections: every time you cite a paper/website/report, use the in-text citation format where you include the last name of the first author and the year of the publication: e.g., ```(Smith et al. 2023)```.
+After the pitches you will rank your top 5 species on a short online form, which you fill out on your phone or laptop before you leave lab. You don't have to rank your own species first.
 
-The first paragraph(s) of the introduction should provide a clear motivation for your research questions. By the time the reader comes to your research questions (at the end of your introduction) it should make sense why you are asking these questions!
+## Step 2: species and groups
 
-The last paragraph of your introduction should state your testable research question(s) along with any hypothesis you have (educated guesses about your anticipated results).
+I will check the top-ranked species to make sure the data are out there, choose six, and assign groups of 3 using your rankings. Each species will have two groups, and each species will come with a decision question that both groups address. For example:
 
-### Methods
-This is where you describe your PVA in enough detail that it *could be replicated* by another wildlife researcher! You can re-use much of your "initial PVA" assignment here. But unlike the "Initial PVA" assignment, this time you need to use paragraphs and complete sentences- no bulleted lists please!  
+- *Recovery team:* which of these recovery actions gives the population the best chance of persisting for the next 50 years?
+- *Commission meeting:* which harvest strategy keeps the population at or above its objective?
 
-Remember to justify all your decisions. Every parameter value you use (survival rates, abundance, birth rate, carrying capacity, etc.) and every factual statement you make needs to have a **citation**. It needs to be clear where every number in your model came from. You also need to justify the time frame for your model- you should not just use a 20-year simulation time frame just because it is the default for InsightMaker (and if you do use a 20-year time frame you need to be very specific about why- otherwise I’ll assume you were lazy and did not change the default!).
+The other group on your species is your **counterpart group**. Until the model comparison in Step 8, please build independently: don't share your model, your parameter values or your results with your counterpart group. You are not competing with them. The point is to have two independent answers to the same question, which is how we find out what the answer depends on.
 
-Try to avoid using InsightMaker jargon (RandPoisson, stocks, flows, links, ghost primitive, etc.). Instead, try to describe what your model does using "plain English".     
+## Step 3: group contract, proposal and group meeting
 
-The methods section should detail more than just how you put your model together and where your parameter values came from- it should also detail how you used the model to test your research questions.   
+This step happens in lab, on paper.
 
-- What different scenarios did you run?    
+**Group contract.** Your group writes down and signs how you will work together: when and how you will meet, how you will share the work, how you will make decisions, and what happens if someone misses a meeting or a deadline.
 
-- How did you use the simulation results to address your questions?  
-    - How did you visualize the results?     
-    - Did you perform any statistical analyses?  
-    
-Avoid including figures and tables reproduced from other studies. Just describe the key results in words and refer to the original source. Including these figures in your paper implies you created the figure yourself!
+**Proposal form** (one page, provided in lab):
 
-You need to define what you mean by ‘viability’, since there is no standard definition. If you are assessing minimum viable population size (MVP), you need to define your viability criterion- for example, ‘we considered populations with extinction risk less than 5% over 50 years to be viable'.
+1. **Population.** Which population are you modeling, and where?
+2. **Alternatives.** Two to four management alternatives you will compare, including "no action" or "current management" (business as usual).
+3. **What counts as success?** There is no standard definition of 'viability', so you need your own. For example: "less than 5% risk of falling below 50 females within 50 years", or "stays above the population objective of 2,000 animals in at least 9 of every 10 years".
+4. **Life cycle sketch.** Draw the life cycle diagram for your species: what are the stages, and which arrows connect them?
+5. **Data sources.** At least three sources you plan to use for parameter values.
+6. **Biggest worry.** What part of this are you least sure you can do?
 
-Define all acronyms (like PVA and MVP) the first time you use the acronym.
+**Group meeting.** Each group meets with me and the TA for about 10 minutes during lab to go over the proposal. Listing "too many" alternatives is okay at this point. We will talk them over in the meeting.
 
-Most of you will use female-only models- and if so you should state this explicitly, and describe how you accounted for this in your fecundity estimates (e.g., you assumed a 50% sex ratio, and therefore you multiplied the total birth rate by 50% to estimate the total number of female offspring produced per female).
+## Step 4: the model plan (AI encouraged for searching, AI discouraged for deciding)
 
-For both the methods and results, use the past tense- you are describing what you did, not what you will do.
+Before you build anything, your group needs to decide what goes into your model and where each number comes from. You will do the searching and reading ahead of time, and then write your **model plan** by hand in lab, with laptops closed.
 
-Please include a link to your InsightMaker model in your Methods section (ideally, at the top of your methods section, just to make it easier on me to find it!). If you used R, please provide your R code as an appendix.
+**Before lab:** search the literature for the information your model needs, and bring your sources with you, printed or as handwritten notes. Get your numbers from published papers or agency reports. You are not expected to estimate anything from raw data. If nobody has measured something for your species, you can use a closely related species as a stand-in, as long as you can explain why that is a reasonable choice.
 
-### Results
+If you use AI to help you search, open the original source and confirm every number yourself. AI assistants sometimes invent numbers and citations, and "the chatbot told me" will not hold up at your model defense.
 
-This is where you describe and present the relevant outputs from your model. Provide figures and tables to summarize your *relevant* results. You should include at least 2-3 figures as part of your results section. Each figure should have an informative caption placed directly below the figure. 
+**In lab:** your group fills out the model plan worksheet (provided in lab). It has one box for each decision:
 
-With PVA it can be difficult to decide what to present and what not to present. Always ask yourself: is it *relevant* to your main questions?
+- *Stages or age classes.* How many, and what are they?
+- *Survival rates* for each stage or age class.
+- *Birth rates* for each stage or age class, and *age at maturity*.
+- *Initial abundance.*
+- *Density dependence.* Which vital rates change as the population grows, and how? What is the carrying capacity (K)?
+- *Stochasticity.* How much do survival and birth rates vary from year to year?
+- *Catastrophes* (if they matter for your species). How often, and how bad?
+- *Management alternatives.* How does each alternative change the model? You can't run your scenarios without this!
 
-All figures need figure numbers and captions. Figure captions can be several sentences long and should have enough detail so that a reader can understand the figure without referring to the main text. All figure captions should include the name of the species being studied, should describe what the axes represent and describe any symbols/colors that are used. Figure captions should also describe where the data come from (in most cases, a population simulation model!).
+In each box, write what you chose, where it came from, and how sure you are. A box can hold a number, a sentence or a sketch (for density dependence, a quick graph of survival or birth rate against abundance says more than a paragraph).
 
-If you want to include a table from insightmaker, please import your insightmaker table results to excel so you can format nicely (rather than presenting a screenshot of an insightmaker table). Also try to avoid fractional individuals in your tables
+The TA and I will come around and talk with each group while you work. An empty box is not a disaster! It tells you (and us) what your group needs to track down before you start building.
 
-Don’t be constrained to Insightmaker’s figures! See the ["PVA" lecture](LECTURE12.html) for some examples of the kinds of figures you might make to present your results most effectively. Don't feel like you have to use R to make your figures- Excel is fine!! It's okay to include one or two Insightmaker figures (abundance over time), but for most of you it will be better (more concise, more informative) to summarize your results in a different way (like illustrating final abundance for each scenario as a bar plot, with each scenario presented side by side). Sometimes it helps to sketch out what you want the figure to look like, and then work "backwards" to try and figure out how to make that figure (your TA and instructor can help!!).
+## Step 5: the working model and written methods (AI discouraged)
 
-### Discussion
-This is where you describe what your results really tell us with respect to your main questions. The first paragraph in your discussion section should summarize the key results and why they are important. Include citations/references to other studies to indicate where your study fits into a broader context. I expect to see at least 3-4 in-text citations in your Discussion section.
+Submit two things on WebCampus:
 
-Also, in your discussion you should:
+**1. A working PVA model**, built in InsightMaker or R. It does not need to be your "final final" model, but it should run, it should follow your model plan from Step 4 (with whatever you have changed since), and it should be able to run every one of your management alternatives.
 
-- Describe any new questions that came up in the process of building and running your PVA
-- Describe any potential flaws with your PVA and how you might improve this in the future
-- Describe any future research that could be helpful in addressing your main questions 
+**2. Written methods** (two pages at most, not counting tables). Describe your model so that another wildlife biologist could rebuild it without seeing it. That is the test we will use in Step 7! Do NOT include a link to your model in this document.
 
-Limit your discussion of 'flaws' or shortcomings in your study to a single paragraph. And don’t start your discussion section with the ‘shortcomings’ paragraph. Start it instead with a summary of the important results and why/how those results are important for conservation and management.
- 
-Let me know if you have any questions or would like to go over anything before your final submission.
+Use tables wherever they make things clearer. At a minimum, include a parameter table with a row for every number in your model, like this:
 
-A rubric for the final written presentation can be found [here](docs/WrittenProject_rubric.docx). 
+```{r echo=FALSE}
+parameter_example <- tibble::tribble(
+  ~Parameter,              ~Value, ~`Range or uncertainty`, ~Source,             ~Notes,
+  "Adult female survival", "0.91", "0.85 to 0.95",          "Smith et al. 2019", "radio-collared females, 6 years"
+)
+knitr::kable(parameter_example)
+```
 
-## Fourth project-related assignment: **peer review**/feedback session
+If a number comes from a related species, say so in the Notes column.
 
-In our second to last lab meeting we will have a peer review session where we will ]give each other feedback on draft manuscripts. 
+The text of your methods should say:
 
-The way it will work is as follows:
+- What the stages or age classes are, and how individuals move between them each year.
+- How density dependence works in your model (which vital rate changes, and how).
+- What is random in your model (demographic stochasticity, environmental stochasticity, catastrophes) and how.
+- How each management alternative changes the model.
+- How long the simulation runs, and why. Don't use a 20-year time frame just because it is the InsightMaker default!
+- How many replicates you run, and what you measure at the end (your definition of success from Step 3).
 
-1. In the week before the peer review you will receive another group's draft manuscript via WebCampus. 
+Some advice:
 
-2. Before lab, please thoroughly read the manuscript you have been assigned, and make comments, paying particular attention to the [grading rubric](docs/WrittenProject_rubric.docx). 
+- Write in plain English and avoid InsightMaker or R jargon (e.g., stocks, flows, links, primitives, RandPoisson).
+- Most of you will build female-only models. If so, say it, and explain how you handled it in your birth rates (for example, you assumed a 50:50 sex ratio and so multiplied the total birth rate by 0.5 to get female offspring per female).
+- Define acronyms (like PVA) the first time you use them.
 
-3. During the lab period, you will first get together with the other students that were also assigned to review the same manuscript. You will have 30-35 minutes to compare notes and prepare a written peer-review of the manuscript that highlights both the strengths and the weaknesses that you found. Please make your comments as specific and constructive as possible. The goal is to give your classmates feedback that will be useful to them as they prepare their final drafts! *Please hand in your peer-review to the group that wrote the draft AND your instructor/TA* (submit/share via WebCampus)
+## Step 6: the model defense
 
-4. After that, we will break up into new groups. One representative from each peer-review group will meet with the project group that wrote the draft manuscript, to give feedback in person.
+Your group meets with me or the TA for about 10 minutes, with your model open on one laptop. Everyone in the group should be ready to answer; we will choose who answers each question.
 
-5. For any remaining time in lab, you will have a chance to work on your write-ups and presentations!
+We will ask you to:
 
-Bring your laptops to lab as usual so you can write, save and share your peer-review electronically with your classmates/instructors.
+- **Walk us through the model.** What happens to an individual in one time step?
+- **Justify a number.** We pick a parameter. Where did it come from, and how confident are you in it?
+- **Predict, then run.** We propose a change ("what if adult survival dropped by 5%?"). You predict what the model will do and explain why. Then we run it and see.
 
-The peer-review session will take approximately 2 hours in total, please plan accordingly!
+You don't need a perfect model to do well here. You need to understand the model you have, including what is wrong with it.
 
+## Step 7: the replication check (Act 1: AI discouraged; Act 2: AI encouraged)
 
-## Fifth project-related assignment: the oral presentation!
+A result that can't be reproduced is not worth much, in science or in management. In this lab your group receives the written methods of another group (never your counterpart group) and tries to rebuild their model from the description alone. Like most of your labs, it has two acts.
 
-Your group presentation should be in the style of an oral presentation at a conference. See below for guidance on giving a good oral presentation! 
+**Act 1: read like a replicator (on paper, laptops closed, about 25 minutes).** Read the methods carefully and imagine building the model step by step. Mark every place where you would have to guess: a missing number, a density-dependence rule that could be read two ways, a time frame that is never stated. Hand in your list of guesses before you open a laptop.
 
-Presentations will take place during our final lab period (and the following class period if needed). 
+**Act 2: rebuild the model (laptops open).** Now build it, in InsightMaker or R, using only the written methods. You are welcome to use an AI assistant for this part: you can hand it the methods and ask it to help you build the model. Only one person in your group needs access to one, and building it yourselves without AI is just as good (you might learn more!). Your grade does not depend on which way you choose.
 
-You will have 12 minutes to give your presentations, with 2 additional minutes for questions.  
+If you do use AI, ask it to list every assumption it made that was not stated in the methods. An AI may otherwise silently fill a gap with something reasonable-sounding and never tell you, which is the opposite of what a replicator should do! Compare its list with your own list from Act 1.
 
-A rubric for the presentations can be found [here](docs/presentationProject_rubric.docx)
+At the end of lab, hand in a one-page replication report:
 
-Please plan to attend all final presentations (including the entire lab period). Attendance and participation as an active audience member (e.g., asking questions!) is an important part of this class.  
+- Could you build a working model from the methods?
+- For the "no action" scenario, what did your rebuilt model produce? (We will tell you in lab which numbers to report.)
+- What was missing or unclear? Start from your Act 1 list, and add anything that only turned up once you started building (or that the AI had to assume).
+- One thing the methods did well.
 
+Your report goes to the group whose model you rebuilt, so that they can fix their methods before the memo. Your grade for this step is for the quality of your report on their model. Be specific, and be kind!
 
-### Tips for a great presentation!
+## Step 8: compare models with your counterpart group (AI encouraged for figures)
 
-Here are some general notes about how to prepare and deliver a great presentation:   
-- For all slides: *Less words, more pictures*! Wordy slides often cause people to stop paying attention! All of you are working with charismatic species, so you shouldn't have trouble finding nice pictures that capture people's attention. As for words, 3-5 bullet points maximum! Complete sentences are NOT needed in a presentation. Use a large, sans-serif font to improve readability.  
+By now you have run your management alternatives. Bring to lab:
 
-Note: make sure you give proper credit for all pictures (e.g., what website did it come from?)
+- **Two or three figures** that show what your model says about the alternatives. Don't be constrained to InsightMaker's figures! A plot of abundance over time is fine, but a figure that puts the alternatives side by side (say, the risk of failure under each one) usually makes the point better. See the ["PVA" lecture](LECTURE12.html) for examples. Excel is fine for this.
+- **A one-sentence recommendation.** "We recommend ___ because ___."
 
-- Excitement is infectious- make sure you convey your excitement about the project. You all worked very hard, and you should be proud of what you were able to do. Now you can share this excitement with your colleagues! Many inexperienced presenters make the mistake of highlighting only what they were *not* able to accomplish. Try to avoid this pitfall- shortcomings should be limited to a single slide in the discussion section of the presentation. 
+Then you finally get to see your counterpart group's model! Together, the two groups fill out one comparison sheet:
 
-- A good presentation should *tell a story*. It has a beginning, middle and an end. Every slide flows logically from what came before. 
+- Where do the two models differ in structure (stages, density dependence, stochasticity)?
+- Which parameter values differ the most, and why (different sources? different interpretation of the same source?)
+- Do the two models rank the alternatives in the same order?
+- If the recommendations differ, which difference between the models is most likely responsible? What information would settle it?
 
-- Keep it simple- don't use excess jargon, acronyms etc. Good communication skills means getting your points across in the simplest and clearest way possible. 
+You do not need to end up agreeing, and you should not change your model just to match theirs. You may improve your model after this lab if the comparison turns up a mistake.
 
-- Every presentation is a performance. Performance requires practice!! The real work comes before the performance- putting together the slides and practicing the delivery. When the time comes to actually give the performance, relax and have fun- the hard work is over!  
+## Step 9: the management team meeting
 
-Note: please don't use fancy backgrounds- keep your slides as clean as possible. Animations can be useful, but excessive animation is distracting!
+Each species gets one session of about 25 minutes, and the session is either a **recovery team meeting** (for a species of conservation concern) or a **commission meeting** (for a harvested species). Classmates who are not working on that species are the panel that has to make the decision.
 
-#### Title slide
+Each session runs like this:
 
-- Make a catchy title! This doesn't need to be the same title you used for your paper (but it can be)
-- Include the names of all co-authors
+1. **Briefings.** Each group gets 5 minutes and no more than three slides: your model in one diagram, your key figure, and your recommendation.
+2. **Discussion.** The panel asks questions, and the two groups respond to the panel and to each other. Why do the models agree or disagree? How much should the panel trust each result? What would change your mind?
+3. **Decision.** The panel members each write down which action they would take and why.
 
-#### Introduction
+Both groups are advising the same decision maker, so this is not a debate to win. A group that says "our counterpart group's model handles this better than ours, and here is why" is doing exactly what a good scientist does.
 
-- Tell your audience why they should care!! All of you are working with interesting species, and all of you are asking interesting questions. All of your audience is interested in wildlife conservation and management. There is absolutely no reason why you shouldn't be able to convince your audience to care about what you have to say!!
+What we are looking for:
 
-- Cite previous research as you set up your research question. Convince us that your research fills an important knowledge gap. What is the overall context of your research? 
+- A clear recommendation that follows from your model results.
+- Honesty about uncertainty: what is your model unsure about, and does it matter for the decision?
+- Every group member speaks and can answer questions.
+- You engage with the other group's model and with the panel's questions.
 
-- After you have framed the problem, *clearly state your research questions*!
+**When you are on the panel,** you fill out a short panel sheet for each session: one question you asked or wanted to ask, the action you would choose, and your reason. Panel sheets are part of your grade for the meeting, so plan to attend both days.
 
-#### Methods
+Tips for your briefing:
 
-- Provide a *very abbreviated* summary of your PVA model. You don't have time to provide all the details that are in your written Methods section! So try to distill the key elements of your methods. Be careful you don't spend too much time on this section! The details you provide here must be clearly relevant to your research questions. All you need to do is convince your peers that your methods were appropriate for addressing your questions. 
+- Less words, more pictures! Three to five bullet points on a slide at the most, in a large font.
+- Explain what the axes and symbols mean on every figure, and make the axis labels readable from the back of the room.
+- Practice. Five minutes goes fast.
 
-- You can include supplemental slides that provide more details on your methods (after the last "real" slide). It can be helpful to refer to supplemental slides if someone asks a question about your methods! 
+## Step 10: the decision memo (AI encouraged for editing, AI discouraged for content)
 
-#### Results and Discussion
+After the meeting, your group writes a memo of **two pages at most** to the decision maker (the recovery team leader or the wildlife commission). Figures, the parameter table and literature cited go on extra pages and don't count toward the two.
 
-- Include clear, well constructed figures that relate to the main questions. Only include those figures that are the most relevant to your main research questions- too many figures can be distracting.  
+1. **Recommendation.** Lead with it. What should be done?
+2. **Evidence.** What does your model say about each alternative? Refer to one or two figures. Every figure needs a number and a caption that makes sense without the main text: the species, what the axes show, what the colors or symbols mean.
+3. **The other model.** How did your counterpart group's model differ from yours, and what do you make of the difference? Did the meeting change your recommendation?
+4. **Uncertainty.** What is the biggest weakness of your model, and what data would be most worth collecting?
+5. **Model link.** A link to your final InsightMaker model, or your R code as an attachment.
 
-- For all plots, make sure you explain what the axes and symbols represent! Also, make sure the axis labels are large enough to be readable from the back of the room!
+Write for a busy reader who is smart but is not a modeler. No abstract, no literature review, and no filler: if a sentence doesn't help the reader decide, cut it.
 
-- Summarize key findings- what did you learn? Make sure these findings relate to the research questions stated in the introductory slides
+Each of you will also submit a short confidential evaluation of how your group shared the work.
 
-- Management implications- how could wildlife managers and policymakers act upon your findings??
+## Graduate students (NRES 670)
 
-- *Just one slide* discussing shortcomings of your project and how you would improve your model and design if you had additional time. 
+Graduate students do an individual project, acting as a group of one, on your own study species or another species of your choice. Your project can take one of two forms:
 
-- Describe what you or other researchers could do to expand upon your findings- what are the next steps? 
+- **A population model**, like the undergraduate projects: build a PVA and use it to compare management alternatives.
+- **A statistical analysis that feeds a population model.** If you have data, you can make the analysis the center of your project (for example, estimating survival from capture-recapture data). You still need a population model! It can be simple, but your project has to carry your estimates through to the population: what do they imply for population growth or extinction risk, and does the uncertainty in your estimates matter for management?
 
+You follow the same timeline, with these differences:
 
-#### Acknowledgements   
+- **Pitch day.** You pitch your own project. Your species does not go on the menu, and you don't rank species.
+- **Proposal.** If your project is built around a data set, you need to have the data in hand by the proposal date. Your proposal says what you will estimate and how the estimates will be used in your population model.
+- **Model plan and methods.** These cover your analysis as well as your population model.
+- **Model defense.** One-on-one with me, and it covers your analysis too.
+- **Replication check.** You take part as a group of one, on the population model. Nobody will be asked to redo your statistical analysis in a lab period!
+- **Model comparison.** You have no counterpart group. Bring your figures and your one-sentence recommendation, and we will go over them together.
+- **Management team meeting.** You give a solo briefing. You will also have a role in running the undergraduate sessions. Details to come!
+- **Final product.** A full manuscript in the style of a scientific paper (abstract, introduction, methods, results, discussion, literature cited) in place of the two-page memo. Whatever form your project takes, your discussion should say what your results mean for the management of your species.
 
-- Your final slide should acknowledge people who helped you with your project but who are not listed as a co-author.
+Talk to me early in the semester about your species, your data and your question.
 
+## Useful links
 
+Places to look for the information your PVA needs. Let me know if any of these links is "dead" so I can fix it!
 
+### Finding papers and reports
 
+- [Google Scholar](https://scholar.google.com/) will likely be your main tool for finding papers. Try searching for your species name plus "survival", "fecundity", "population viability" or "matrix model".
+- [UNR Libraries](https://library.unr.edu/) gives you Web of Science and full-text access to most journals. If a paper is behind a paywall, get to it through the library.
 
-## Potentially useful links!
+### Status, threats and management
 
-Publicly available datasets, potentially for final project...  
-(many links courtesy Tom Langen) (NOTE: some of these links may not work anymore- let me know if any of these links is "dead" so I can remove it!) 
+- [USFWS ECOS](https://ecos.fws.gov/ecp/): a page for every species listed (or considered for listing) under the Endangered Species Act, with recovery plans, five-year reviews and species status assessments. These documents often include a PVA, and they usually compile the best available survival and reproduction estimates in one place. Start here for any listed species!
+- [NOAA Fisheries species directory](https://www.fisheries.noaa.gov/species-directory): the same kind of information for marine mammals, sea turtles and marine fish.
+- [IUCN Red List](https://www.iucnredlist.org/): status, population trend, threats and generation length for species worldwide.
+- [NatureServe Explorer](https://explorer.natureserve.org/): conservation status and threats for North American species, state by state.
 
-[Google Scholar](https://scholar.google.com/) and Web of Science (access through UNR library services) will likely be your primary tools for finding papers!
+### Survival, reproduction and life history
 
-### BIODIVERSITY DATA CLEARINGHOUSES /ARCHIVES
-[International Union for the Conservation of Nature (IUCN) Redlist](http://www.iucnredlist.org/) (Searchable list of the world’s threatened and endangered plants and animal species on the IUCN Redlist.)  
+- [COMADRE and COMPADRE](https://compadre-db.org/): databases of published matrix population models for animals (COMADRE) and plants (COMPADRE). If somebody has already built a matrix model for your species, it is probably here, along with the citation.
+- [AnAge](https://genomics.senescence.info/species/): age at maturity, litter or clutch size, litters per year and maximum lifespan for thousands of vertebrates, with sources.
+- [Animal Diversity Web](https://animaldiversity.org/): readable species accounts with a reproduction and lifespan section. Good for getting oriented, and for finding the original sources.
+- [Birds of the World](https://birdsoftheworld.org/bow/home): a detailed account for every bird species, including a "Demography and Populations" section. It needs a subscription, so check whether you can get in through the UNR library.
+- [Vital Rates of North American Landbirds](https://www.vitalratesofnorthamericanlandbirds.org/): survival and productivity estimates for 158 landbird species from the MAPS bird-banding program.
+- [FishBase](https://www.fishbase.se/): growth, maturity, fecundity and mortality for fish.
+- [AmphibiaWeb](https://amphibiaweb.org/): species accounts for amphibians.
 
-[Conservation International Global Biodiversity Hotspots](http://www.biodiversityhotspots.org/Pages/default.aspx) (Detailed data on the attributes and threats to the world’s global biodiversity hotspots.)  
+### Abundance and trends
 
-[National Biological Information Infrastructure](http://www.nbii.gov/) (Data archive and clearinghouse for biological data from the US. Also provides standards for metadata.)  
+- [North American Breeding Bird Survey](https://www.pwrc.usgs.gov/bbs/): population trends for North American birds since 1966.
+- [eBird Status and Trends](https://science.ebird.org/en/status-and-trends): abundance maps and recent trends for birds.
+- [Living Planet Index](https://www.livingplanetindex.org/): thousands of time series of abundance for vertebrate populations around the world.
+- [NOAA marine mammal stock assessments](https://www.fisheries.noaa.gov/national/marine-mammal-protection/marine-mammal-stock-assessments): abundance, trend and human-caused mortality for every marine mammal stock in US waters.
 
-[Biological Inventories of the World’s Protected Areas](http://www.ice.ucdavis.edu/bioinventory/bioinventory.html) (Searchable species occurrence records and species lists for over 1,400 protected areas around the globe.)  
+### Game species and harvest
 
-[Global Biodiversity Information Facility](http://data.gbif.org/welcome.htm) (An enormous clearinghouse of biodiversity data) 
+- [Nevada Department of Wildlife](https://www.ndow.org/): search the site for the annual big game status report, which has population estimates, harvest and fawn or calf ratios by hunt unit. Other state wildlife agencies publish similar reports and species management plans, and these are often the best source for a harvested population.
+- [RAM Legacy Stock Assessment Database](https://www.ramlegacy.org/): biomass and catch time series for commercially fished stocks.
 
-[USGS avian data portal](https://migbirdapps.fws.gov/mbdc/databases/db_selection.html)     
+### Data archives
 
-[Global Population Dynamics Data Base(GPDD)](http://www3.imperial.ac.uk/cpb/research/patternsandprocesses/gpdd) (5000 population size time series for 1400 species, most of which have at least ten years of data. There are data on the natural history of the organism and the location & method of sampling.)   
-
-[GPDD, alternative link](https://www.imperial.ac.uk/cpb/gpdd2/secure/login.aspx)     
-
-[USGS Breeding Bird Survey](http://www.pwrc.usgs.gov/BBS/) (Breeding bird survey data back to 1966)  
-
-[Bird Point Count Database](http://www.pwrc.usgs.gov/point/) (Depository of bird point-count data from across the US.)   
-
-[Bird Studies Canada Nature Counts](http://www.bsc-eoc.org/birdmon/default/main.jsp) (Bird survey data archive for Canada, includes point counts and many other types of surveys.)  
-
-[Avian Knowledge Network](http://www.avianknowledge.net/content/datasets)  (Archive of aggregated bird surveys from many organizations and studies across throughout the western hemisphere, including Latin America.)  
-
-[NatureServe](http://www.natureserve.org/getData/index.jsp)  (Data on species of plants and animals in the Western Hemisphere, including detailed range maps) 
-
-[USGS bat data portal](https://my.usgs.gov/bpd/)     
- 
-[Comadre and Compadre matrix demography database](https://compadredb.wordpress.com/2015/10/05/introducing-the-comadre-animal-matrix-database/)    
-
-### GOVERNMENT AGENCY DATA PORTALS 
-
-[National Atlas](http://www.nationalatlas.gov/) (Geospatial data on the environment, economy, and people of the US).   
-
-[US Department of Agriculture Census of Agricultural Data](http://www.agcensus.usda.gov/) (Authoritative data on all aspects of agriculture in the US.)      
-
-[Centers for Disease Control & Prevention Data & Statistics](http://www.cdc.gov/datastatistics/) (Comprehensive data on all aspects of disease epidemiology.)     
-
-[USGS Water Data for the Nation](http://waterdata.usgs.gov/nwis) (Hydrological and water-quality data from across the US.)  
-
-[USGS Survey Disease Maps](http://diseasemaps.usgs.gov/index.html) (US County-scale maps of incidence patterns of various mosquito-vectored diseases)    
-
-[The Multi-resolution Land Characteristics Consortium (MRLC) National Land Cover Database](http://www.mrlc.gov/) (Land cover or land use, canopy cover, and impermeable surface area of the entire US, at a resolution of 30 m x 30 m, based on remote sensing data from satellite imagery.)  
-
-[US Fish & Wildlife Service National Wetlands Inventory](http://www.fws.gov/wetlands/) (Wetlands greater than 1 acre are mapped and classified throughout the US, Puerto Rico and US territories. Data can be examined using the [Wetland Mapper](http://www.fws.gov/wetlands/Data/Mapper.html) and then downloaded for use by a GIS application, or can by inspected directly using [Google Earth](http://www.fws.gov/wetlands/Data/GoogleEarth.html))   
-
-[USDA Forest Inventory and Analysis National Program](http://fia.fs.fed.us/) 
-[Forest Inventory Data Online (FIDO)](http://fia.fs.fed.us/tools-data/default.asp) (Highly-detailed periodic surveys of forest composition at sites throughout the US.)   
-
-[US Geological Survey](http://www.usgs.gov/) (Reports, data analysis, maps, and raw data on a diversity of topics related to environmental science, including biodiversity and emerging diseases.)
-
-[NOAA National Climate Data Center](http://www.ncdc.noaa.gov/oa/ncdc.html) (Extensive data archives of climate data, including paleoclimate.)
-
-### ENVIRONMENTAL DATA CLEARINGHOUSES
-[Ecotrends](http://www.ecotrends.info/EcoTrends/) (Data archive and data visualization tools for ecological data at sites distributed around the US.)  
-
-[NASA Global Change Master Directory](http://gcmd.nasa.gov/index.html) (Data on all aspects of global change, includes data on climate, land use, biodiversity and human dimensions.)  
-
-[Oak Ridge National Laboratory Distributed Active Archive Center for Biogeochemical Dynamics(ORNL DAAC)](http://daac.ornl.gov/index.shtml) (A NASA-sponsored source for biogeochemical and ecological data and models useful in environmental research.)  
-
-[Pole to Pole Ecological Research Lattice of Sites (P2ERLS)](http://www.p2erls.net/) (Portal to research stations and research networks, including their data archives.)  
-
-[Weatherspark](http://weatherspark.com/) (Visualized time-series data on local climate at sites around the globe.)  
-
-[Long Term Ecological Research (LTER) Network](http://www.lternet.edu/) (Network of research stations that have standardized monitoring programs as well as site-specific research. Sites are mandated to make data publicly available on the web.)  
-
-
-### RESEARCH PROJECT DATA ARCHIVES
-[Dryad](http://datadryad.org/) (Data archives for bioscience data from peer-reviewed journal articles from a large consortium of journals)   
-
-[Ecological Society of America (ESA) Data Registry](http://esapubs.org/archive/archive_D.htm)
-Archive of ecological and environmental data from ESA publications)  
-
-[National Center for Ecological Assessment & Synthesis (NCEAS) Data Repository](http://knb.ecoinformatics.org/knb/style/skins/nceas/index.jsp) (Data archive of contributed data sets of all types of ecological data.)  
-
-[NCEAS Scientific Computing Database](http://www.nceas.ucsb.edu/scicomp/) (Clearinghouse of climatological, geospatial, and other data. Also has shareware software for analysis.)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+- [Dryad](https://datadryad.org/): many papers archive their raw data here. If a paper you are using says "data available from Dryad", you can download it.
+- [USGS ScienceBase](https://www.sciencebase.gov/catalog/): data sets behind USGS studies, including many long-term wildlife monitoring projects.
