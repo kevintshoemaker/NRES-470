@@ -37,10 +37,15 @@ each spring.
   Spring 2027 instruction runs Jan. 19 to May 4, with spring break Mar.
   20-28, prep day May 5 and finals May 6-12 (UNR academic calendar; check
   it again before building the schedule).
-- **Assessment (2026 syllabus; confirm for 2027):** labs 20% (7 labs),
-  lecture participation and Top Hat quizzes 10%, group PVA project 30%
-  (groups of 3-4, written and oral), two midterms 10% each, final exam
-  20%. All exams are cumulative.
+- **Assessment (instructor, Dec. 10, 2026; on the syllabus):** labs 20%
+  (6 labs; the in-lab paper part is at least half of each lab's
+  points), weekly handouts 10% (completion, checked by the TA, lowest
+  two dropped; replaces Top Hat), group PVA project 30%, three equally
+  weighted midterms 40%. The final exam is optional and cumulative: it
+  replaces the lowest midterm score if higher, and stands in for a
+  missed midterm. Each midterm focuses on its own block with a few
+  questions reaching back. Still being considered by the instructor
+  (not adopted): dropping the final and dropping the lowest midterm.
 - **About the instructor:** R is home base. Background in ecology and
   conservation biology.
 
@@ -115,6 +120,13 @@ Pages serves the `gh-pages` branch; `master` is not the working branch.
 - **Companion scripts:** `code/<PAGE>.R`, made from the page by
   `rmd2rscript()` (defined at the bottom of `index.Rmd`; it writes into
   `code/`). Pages link to them.
+- **Syllabus PDF (Dec. 10, 2026):** `pdf/NRES470_syllabus.pdf` is built
+  from `index.Rmd` by `code/make_syllabus_pdf.R` (LaTeX via MiKTeX;
+  run it from the repo root with `RSTUDIO_PANDOC` set as above).
+  Rebuild it whenever the syllabus changes. The navbar has a
+  "Schedule and syllabus" dropdown: course schedule, syllabus web
+  page, syllabus PDF. On Dec. 10 only `index.html` and `schedule.html`
+  were re-rendered; the other pages' navbars were patched in place.
 - **Year roll-over:** pages carry "Spring 2026" in their YAML and the
   syllabus has 2026 dates, TA and Top Hat join code. Updating these for
   2027 is part of the first threads.
@@ -458,7 +470,9 @@ and comment on AI-generated text. Direction so far, none of it final:
   another; wanted regardless of how project groups form.
 - **Draft timeline (Claude, Dec. 8; not yet reviewed by the
   instructor, `CourseSchedule.csv` not yet changed):** Fri. Feb. 19
-  pitch day and paper ranking ballot; Mon. Feb. 22 species and groups
+  pitch day and ranking (instructor, Dec. 10: an online form the TA
+  builds during lab from the species pitched, filled out before
+  students leave; not a paper ballot); Mon. Feb. 22 species and groups
   announced; Fri. Mar. 5 group contract, one-page proposal form and
   10-minute group meetings; Fri. Mar. 19 parameter table with sources;
   Mon. Apr. 5 working model and short written methods; Fri. Apr. 9
@@ -468,6 +482,41 @@ and comment on AI-generated text. Direction so far, none of it final:
   Wed. May 12 final memo (grad manuscript). Suggested split of the 30%:
   pitch 2, proposal and contract 3, parameter table 3, model defense 6,
   replication check 3, rival comparison 2, meeting 7, final memo 4.
+- **Changed (instructor, Dec. 10): the Mar. 19 parameter table is
+  replaced by a handwritten "model plan"** filled out in lab, laptops
+  closed, on a worksheet with one box per modeling decision (stages,
+  survival, birth rates, initial abundance, density dependence,
+  stochasticity, catastrophes, how each management alternative changes
+  the model). Students bring sources on paper; the TA checks for
+  completion. Reason: some decisions don't fit a spreadsheet, and the
+  instructor does not want to read AI-generated text. The parameter
+  table moves into the Apr. 5 written methods ("use tables wherever
+  they help"). The model plan keeps the 3 points for now (Claude's
+  default, not confirmed).
+- **Replication check in two acts (instructor, Dec. 10):** Act 1 on
+  paper, laptops closed, about 25 minutes: the group lists every place
+  in the other group's methods where they would have to guess, and
+  hands the list in. Act 2, laptops open, AI encouraged: rebuild the
+  model, with AI if they like, asking it to list its unstated
+  assumptions. Only one person per group needs AI access and a no-AI
+  rebuild earns the same grade, so nothing assumes every student has
+  an account (free tiers have caps; the InsightMaker connector is not
+  assumed).
+- **Graduate projects (instructor, Dec. 10):** a graduate student may
+  center the project on a statistical analysis (for example, survival
+  from capture-recapture data), but it must still include a population
+  model, even a simple one, to test what the estimates imply. The 670
+  section of `FINAL_PROJECTS.Rmd` says so. Claude's additions there,
+  not confirmed: grad species stay off the pitch-day menu; data in
+  hand by the proposal date; grads join the replication check as a
+  group of one (population model only); with no counterpart group,
+  they go over figures with the instructor on Apr. 23.
+- **Project page links (Dec. 10):** the old list of about 40 data
+  portals (many dead, most unrelated to PVA) was replaced by about 20
+  links grouped by what a PVA needs (papers, status, vital rates,
+  trends, game species, data archives). Each was requested on Dec. 10;
+  IUCN, NOAA and eBird block scripted requests, so those three were not
+  machine-checked. Recheck all of them in the January pass.
 - **The instructor tentatively adopted this timeline on Dec. 8**
   ("let's tentatively plan on this schedule"); the lectures have not
   been revised yet, so content and dates can still move.
@@ -510,10 +559,8 @@ and comment on AI-generated text. Direction so far, none of it final:
   Case study: the instructor's gopher tortoise work, recent and
   earlier, including minimum viable population estimates. Claude has
   not seen these papers; ask for them (Box `Readings`) before drafting.
-- **Exam structure (instructor, Dec. 8):** three midterms are in the
-  schedule; whether the final is optional is not decided. The idea: three
-  lower-stakes midterms in place of two, with the final optional for
-  students who want to improve their exam score.
+- **Exam structure:** decided Dec. 10; see "Assessment" under Project
+  context.
 - Other ideas on the table (Claude's suggestions, liked but not
   adopted): one-page proposal form, a live model defense with
   "predict, then run" questions, a replication check of the written
@@ -556,11 +603,30 @@ Snapshot: Tue., Dec. 8, 2026.
   the PVA project as pitch day, assigned groups of 3, dueling models
   and a management team meeting, a two-page memo in place of the
   manuscript, and the project timeline. Enrollment looks like about 35.
-- **Next steps, in rough order:** rewrite `FINAL_PROJECTS.Rmd` for the
-  new project (with rubrics in Box); bring the syllabus in line (three
-  midterms, project description, grading weights, Top Hat); decide
-  whether the final is optional and the participation-grade
-  replacement; plan the weekly units and handouts; redesign the labs in
+- **`FINAL_PROJECTS.Rmd` rewritten (Dec. 10, first draft, not yet
+  reviewed in part by the instructor, committed Dec. 10):** ten steps on the Dec. 8
+  timeline and point split, labeled AI discouraged or encouraged where
+  AI could be used (face-to-face steps carry no label),
+  plus a graduate section; the old manuscript, peer-review and
+  presentation sections are gone. Details that are Claude's proposals, to confirm: no slides and a
+  pitch card on pitch day; the instructor sets one decision question
+  per species; "counterpart group" as the name for the other group (chosen by the instructor, Dec. 10, over "partner group"); the
+  replication check uses a group on a different species (counterpart
+  groups stay independent until Apr. 23) and is graded on the
+  reviewer's report; model and methods graded with the model defense;
+  meeting sessions of about 25 minutes (two 5-minute, three-slide
+  briefings, discussion, panel sheets counted toward the meeting
+  grade); memo of two pages plus figures and tables; an individual
+  confidential group evaluation. The page no longer links to
+  `docs/WrittenProject_rubric.docx` or
+  `docs/presentationProject_rubric.docx`. Still to make: rubrics (Box),
+  and the paper forms (pitch card, contract, proposal form,
+  replication report, comparison sheet, panel sheet).
+- **Syllabus brought in line with the redesign (Dec. 10):** grading
+  table, exams, weekly handouts (Top Hat text removed), project and
+  graduate-credit paragraphs, make-up policy; `index.html` re-rendered
+  and the PDF rebuilt. The instructor has not yet read the new wording.
+- **Next steps, in rough order:** plan the weekly units and handouts; redesign the labs in
   two acts and re-sequence them (Lab 6 placement, a possible
   species-interactions lab); write the combined "Population models for
   policy decisions" lecture once the instructor supplies the gopher

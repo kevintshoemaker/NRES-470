@@ -322,8 +322,23 @@ div.tocify {
         <li>
   <a href="index.html">Home</a>
 </li>
-<li>
-  <a href="schedule.html">Schedule</a>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Schedule and syllabus
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="schedule.html">Course schedule</a>
+    </li>
+    <li>
+      <a href="index.html">Syllabus (web page)</a>
+    </li>
+    <li>
+      <a href="pdf/NRES470_syllabus.pdf">Syllabus (PDF download)</a>
+    </li>
+  </ul>
 </li>
 <li class="dropdown">
   <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -541,8 +556,6 @@ modeling tool</a> (free, web-based, need account)<br />
 computing and graphics</a> (free installation)<br />
 </li>
 <li>Spreadsheet software (MS Excel, Google Sheets or equivalent)</li>
-<li>Top Hat (interactive classroom software- invitations should have
-been emailed to you)</li>
 </ul>
 <p><strong>Other materials</strong></p>
 <ul>
@@ -554,8 +567,13 @@ during lab, but not enough for everyone.</li>
 </div>
 <div id="class-procedures-and-structure" class="section level3">
 <h3>Class procedures and structure</h3>
-<p><strong>Lectures.</strong> Lecture grades will be based primarily on
-participation and short in-class quizzes (via Top Hat). Participation is
+<p><strong>Lectures and weekly handouts.</strong> Each week you will get
+a printed handout with the questions and short problems we will work
+through in lecture. You fill it in during class (on your own or with
+your neighbors, as directed) and turn it in at the start of Friday lab.
+Handouts are graded for completion, and your two lowest handout scores
+are dropped. If you miss a class you can still pick up the handout, work
+through it using the lecture page, and turn it in. Participation is
 essential to the learning process (and to our mutual enjoyment of this
 class). Learning is not a passive process; students are expected to
 engage with the material in class rather than simply listen and take
@@ -576,17 +594,11 @@ period, mostly on paper and with a calculator, and hands it in before
 leaving. Once your group has handed in the first part, you are welcome
 to open your laptops and get started on the second part together. The
 second part usually involves building models and making figures in
-InsightMaker, R or a spreadsheet, and is due the following week. Each
+InsightMaker, R or a spreadsheet, and is due the following week. The
+first part counts for at least half of the points for each lab. Each
 question in the second part is labeled to say whether AI tools are
 discouraged or encouraged for that question (see “Use of generative AI”
 below).</p>
-<p><strong>Top Hat.</strong> We will be using the <a
-href="https://tophat.com/">Top Hat</a> interactive learning platform in
-class. You will be able to submit answers to in-class questions using
-Apple or Android smartphones and tablets, laptops, or through text
-message. Top Hat is free of charge for UNR students this year! You
-should all have received an invitation via email. The join code will be
-posted on WebCampus.</p>
 <p><strong>Communication.</strong> Announcements about class
 cancellations, schedule changes and room changes will be posted on
 WebCampus. Please check the <a href="schedule.html">course schedule</a>
@@ -604,51 +616,61 @@ for updates frequently!</p>
 </thead>
 <tbody>
 <tr class="odd">
-<td align="left">Lab exercises (7 total)</td>
+<td align="left">Lab exercises (6 total)</td>
 <td align="left">20%</td>
 </tr>
 <tr class="even">
-<td align="left">Lectures/participation</td>
+<td align="left">Weekly handouts</td>
 <td align="left">10%</td>
 </tr>
 <tr class="odd">
-<td align="left">Group project</td>
+<td align="left">Group PVA project</td>
 <td align="left">30%</td>
 </tr>
 <tr class="even">
-<td align="left">Midterm exam #1 (date TBD)</td>
-<td align="left">10%</td>
+<td align="left">Midterm exams (3, equally weighted)</td>
+<td align="left">40%</td>
 </tr>
 <tr class="odd">
-<td align="left">Midterm exam #2 (date TBD)</td>
-<td align="left">10%</td>
-</tr>
-<tr class="even">
 <td align="left">Final exam</td>
-<td align="left">20%</td>
+<td align="left">optional (see below)</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Exams.</strong> There will be two midterm exams and a final
-exam, all of which will be cumulative, covering all course material
-covered up to the week prior to the exam. These will consist of
-multiple-choice, short-answer questions, and essay questions requiring
-synthesis of key concepts.</p>
+<p><strong>Exams.</strong> There will be three midterm exams, each given
+during a regular lecture period (dates are on the <a
+href="schedule.html">course schedule</a>). Each midterm focuses on the
+material covered since the previous exam, with a few questions that
+reach back to earlier topics, because the ideas in this course build on
+each other. Exams consist of multiple-choice, short-answer questions,
+and essay questions requiring synthesis of key concepts.</p>
+<p><strong>The final exam is optional.</strong> It is cumulative, and if
+your score on the final is higher than your lowest midterm score, it
+replaces that midterm score. It cannot lower your grade. If you miss a
+midterm, the final exam takes its place.</p>
 <p><strong>Final group project.</strong> Students will work in groups of
-3-4 to perform a population viability analysis (PVA) to rank
-conservation or management actions for a species of conservation concern
-(species of your choice!). Grading will be based on finished products
-(written and oral presentations) as well as participation and peer
-evaluations. See the <a href="FINAL_PROJECTS.html">final projects
-page</a> for details.</p>
+3 (assigned by your instructor, based on the species you are most
+interested in) to build a population viability analysis (PVA) and use it
+to recommend a conservation or management action for a real species. Two
+groups will work independently on each species, and at the end of the
+semester we will hold a management team meeting, where both groups brief
+a panel of their classmates and the panel weighs the evidence. Most of
+the project grade is earned in person: a short species pitch, a project
+proposal, a model defense (where you explain your model and predict how
+it will behave), and the management team meeting. The written products
+are short: a table of model parameters with sources, a description of
+your methods, and a two-page decision memo. Peer evaluations are used to
+adjust individual grades within a group. See the <a
+href="FINAL_PROJECTS.html">final projects page</a> for details.</p>
 <p><strong>Graduate credit (for students enrolled in NRES 670).</strong>
 Graduate students will be subject to additional expectations in order to
-receive graduate credit for this course. In particular, graduate
-students will be expected to develop an original lecture and lead an
-original lab activity related to a topic relevant to wildlife population
-ecology. Graduate students will also be expected to achieve a deeper
-understanding of the course material, and therefore will be expected to
-participate as leaders in discussions and lab activities.</p>
+receive graduate credit for this course. Graduate students complete the
+PVA project individually, on their own study species or another species
+of their choosing, and write it up as a full scientific manuscript.
+Graduate students will also take a leading role in the management team
+meeting (for example, chairing a panel), and will be expected to achieve
+a deeper understanding of the course material and to participate as
+leaders in discussions and lab activities.</p>
 </div>
 <div id="grading-criteria-scale-and-standards" class="section level3">
 <h3>Grading criteria, scale, and standards</h3>
@@ -659,9 +681,11 @@ to 73), C- (72 to 70), D+ (69 to 67), D (66 to 63), D- (62 to 60), F
 </div>
 <div id="late-work-and-make-up-exams" class="section level3">
 <h3>Late work and make-up exams</h3>
-<p>Missed exams and labs cannot be made up, except in the case of
-emergencies. If you miss a class meeting, it is your responsibility to
-talk to one of your classmates about what you missed. If you miss a lab
+<p>Missed labs cannot be made up, except in the case of emergencies.
+There are no make-up midterms: if you miss a midterm, the final exam
+takes its place (see “Exams” above). If you miss a class meeting, it is
+your responsibility to talk to one of your classmates about what you
+missed, and you can still turn in that week’s handout. If you miss a lab
 meeting, you are still responsible for completing the lab activities and
 write-up. Let me or your TA know in advance if you are going to miss
 class or lab.</p>
