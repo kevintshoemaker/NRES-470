@@ -38,7 +38,7 @@ each spring.
   20-28, prep day May 5 and finals May 6-12 (UNR academic calendar; check
   it again before building the schedule).
 - **Assessment (instructor, Dec. 10, 2026; on the syllabus):** labs 20%
-  (6 labs; the in-lab paper part is at least half of each lab's
+  (7 labs as of Dec. 13; the in-lab paper part is at least half of each lab's
   points), weekly handouts 10% (completion, checked by the TA, lowest
   two dropped; replaces Top Hat), group PVA project 30%, three equally
   weighted midterms 40%. The final exam is optional and cumulative: it
@@ -134,9 +134,31 @@ Pages serves the `gh-pages` branch; `master` is not the working branch.
   in `.claude/launch.json` (local only) serves the repo on port 8470. Commit and push only
   when the instructor asks.
 
-**Structure (instructor, Dec. 5, 2026):** keep the current structure
-for now, one lecture page per topic (`LECTUREn`), not one page per week
-as in NRES 746. A topic can span more or less than a week.
+**Structure (instructor, Dec. 5, 2026):** one lecture page per topic,
+not one page per week as in NRES 746. A topic can span more or less
+than a week.
+
+**Page names (instructor, Dec. 13, 2026):** rebuilt pages are named by
+topic, with no numbers (`systems_thinking.Rmd`, `exponential_growth.Rmd`;
+labs as `lab_<topic>.Rmd`, with the lab number only in the title, the
+navbar and the schedule). When a topic page or lab has been fully
+rebuilt from the legacy page, the legacy `.Rmd` and `.html` move to
+`archive/` with `git mv`, and links to them in other pages, `_site.yml`
+and `CourseSchedule.csv` are pointed at the new page (other pages'
+HTML is patched in place, navbar included).
+
+**What a weekly thread produces (instructor, Dec. 13, 2026):** the
+topic page(s) and lab page in the repo; and in Box, never in the repo,
+a weekly handout with key and a short instructor guide
+(`Weekly/Week<NN>/`), plus the lab's paper sheet and keys
+(`Lab<N>/2027/`). The Box documents are written in R Markdown and knit
+to PDF next to their sources. The guide gives a minute-by-minute plan
+with the breaks for activities, materials, the TA's grading with time
+estimates, and an "As taught" section to fill in. Student-facing
+wording is "part 1" (paper, in lab) and "part 2" (computer, due the
+next week), matching the syllabus; "Act 1/Act 2" is used only in this
+file. The paper sheet is not posted on the site, and the public lab
+page must not give away its answers.
 
 **Pushing:** `git push` from the command line worked on Dec. 8, 2026
 (it had failed on Dec. 5 with a stale credential). Push only when the
@@ -192,7 +214,7 @@ are page names, not weeks.
 
 | Weeks | Topic | Lecture pages | Lab | Gotelli |
 |:------|:-------------------------------|:---------------------|:-----------------------------|:------|
-| 1-2 | Course intro; systems thinking; what a population is; exponential growth | `INTRO`, `LECTURE1`, `LECTURE2` | Lab 1: exponential growth in Excel, R and InsightMaker | Ch. 1 |
+| 1-2 | Course intro; systems thinking; what a population is; exponential growth | `systems_thinking`, `exponential_growth` (rebuilt Dec. 13 from `INTRO`, `LECTURE1`, `LECTURE2`) | Lab 1 (`lab_exponential_growth`: by hand, spreadsheet, InsightMaker); Lab 2 (R, discrete and continuous growth; still the old `LAB1` page) | Ch. 1 |
 | 3-4 | Malthus and limits to growth; density dependence and logistic growth; Allee effects (passenger pigeon) | `LECTURE3`, `LECTURE4`, `LECTURE5` | Lab 2: density dependence, maximum sustainable yield (anchovy) | Ch. 2 |
 | 5-7 | Age structure and life tables; matrix population models (teasel, loggerhead) | `LECTURE6`, `LECTURE7` | Lab 3: life tables and age-structured models; Lab 4: matrix models in R and InsightMaker | Ch. 3 |
 | 8 | Review and Midterm 1 | | Lab 5: stochasticity and uncertainty | |
@@ -325,6 +347,24 @@ seriously. These rules come from NRES 746 and are assumed to hold here.
 - **Define jargon on first use.** Many students meet these terms here
   for the first time.
 
+More AI tics to avoid (instructor, Dec. 13, 2026; same list in the
+NRES 746 and NRES 701A CLAUDE.md files):
+
+- **Stop when the content stops.** No closing line that restates the
+  paragraph or sounds like a motto.
+- **People are the subject, not concepts.** "We add a stock", not "the
+  model tells us" or "feedback drives".
+- **Don't announce what's coming:** no "This tells you two things:",
+  "The answer is to...", "Here's the key:". Give the content.
+- **Links to other topics are where the AI sound piles up.** Say
+  concretely what the link is, once, or leave it out. Avoid connective
+  metaphors: bridge, lens, toolkit, map, language, "builds on".
+- **Bold sparingly:** a term where it's defined, not a lead-in phrase
+  on every bullet.
+- **Read it aloud.** If the instructor wouldn't say it that way in
+  class, rewrite it. Plain compound sentences are fine; strings of
+  short punchy sentences aren't.
+
 # R style
 
 - Base R by default; `ggplot2` and `dplyr`/`tidyr` where clearly simpler.
@@ -413,6 +453,23 @@ In earlier years students kept laptops open all class. That changes for
   to do with AI.
 - Labs will likely be redone on this pattern: more labs turned in,
   fewer two-week labs. Not final.
+- **Act 1 format (instructor, Dec. 13, 2026):** every student has
+  their own sheet and hands in their own. It opens with a section
+  done alone and in silence (about 10 minutes; the instructor calls
+  time, and the instructor and TA walk the room). The first group
+  step is always to go over the answers to the solo questions
+  together; students may correct their solo answers. Then the group
+  finishes the rest. One score per student for the whole sheet, on
+  correctness; no separate attempt score and no initialing of sheets.
+  This replaces the earlier "handed in by the group" wording here and
+  on the syllabus (syllabus not yet edited).
+- **Old Lab 1 becomes two labs (instructor, Dec. 13, 2026),** each
+  with an in-class part and a part due the following week, so the
+  lab count goes from six to seven (syllabus not yet edited).
+- **TA time (instructor, Dec. 13, 2026):** 20 hours a week. The TA
+  attends lectures and labs, meets the instructor for 30 to 60
+  minutes a week and holds one office hour; the rest (about 13
+  hours) goes to grading and WebCampus prep.
 - **Top Hat is likely being dropped for 2027** (instructor, Dec. 5; not
   final). Replacement under discussion: a printed weekly handout of
   in-class questions, turned in at the start of Friday lab and checked
@@ -590,7 +647,45 @@ Assumptions above that have not been confirmed:
 
 # Development status (update at the end of each thread)
 
-Snapshot: Tue., Dec. 8, 2026.
+Snapshot: Sun., Dec. 13, 2026.
+
+- **Week 1 built (Dec. 13; not yet read by the instructor, not
+  committed):**
+  - Repo: `systems_thinking.Rmd` (course intro, stocks and flows,
+    emergent properties, paper moose exercise), `exponential_growth.Rmd`
+    (week 2's topic, drafted now because Lab 1 opens with a
+    mini-lecture from its notation and discrete-growth sections; its
+    in-class exercises still need a week 2 handout),
+    `lab_exponential_growth.Rmd` (Lab 1: a wild horse herd, discrete
+    growth; part 2 is a spreadsheet, an InsightMaker model with a
+    fixed-removal exercise, an AI check and a 670 question). `INTRO`,
+    `LECTURE1` and `LECTURE2` are in `archive/`. Navbar, schedule and
+    syllabus updated (seven labs; part 1 is individual sheets);
+    `index.html`, `schedule.html` and the syllabus PDF rebuilt; other
+    pages' navbars patched in place.
+  - Box: `Weekly/Week01/` (handout, key, instructor guide) and
+    `Lab1/2027/` (part 1 sheet, part 1 key, part 2 key), each as
+    `.Rmd` and `.pdf`.
+  - Lab numbering: the old Lab 1 is split. Lab 2 (Jan. 29: R,
+    continuous versus discrete growth, doubling time, time to
+    extinction) is not built; the navbar and schedule point it at the
+    old `LAB1.html` for now, and `LAB1` gets archived when Lab 2 is
+    built. The navbar and schedule call the old `LAB2` to `LAB6` pages
+    Labs 3 to 7, but those pages' own titles still carry the old
+    numbers. `LAB7` (mark-recapture) is listed as optional.
+  - Claude's choices to confirm: Lab 1 is 20 points (10 per part);
+    the weekly handout is scored 0 to 2 for completion; wild horses as
+    the Lab 1 species (BLM figures checked Dec. 13: growth up to 20% a
+    year, doubling about every four years, Nevada 42,572 animals on
+    March 1, 2026 against a maximum AML of 12,811); moose for the
+    week 1 exercise with made-up numbers (NDOW's site gives no count).
+  - Not checked: the InsightMaker steps on the new pages (building a
+    model needs a sign-in; the old screenshots `IM1` to `IM3` were
+    dropped). The WebCampus quiz for Lab 1 part 2 is not set up.
+  - Week 2 thread: week 2 handout and guide for `exponential_growth`,
+    and Lab 2 (`lab_growth_in_R` or similar) from the R half of `LAB1`.
+
+Earlier snapshot: Tue., Dec. 8, 2026.
 
 - **Branches:** `gh-pages` is the live site and was last pushed at the
   Dec. 5 reorganization (`9b4752e`). From Dec. 8, redesign work is
@@ -626,6 +721,12 @@ Snapshot: Tue., Dec. 8, 2026.
   table, exams, weekly handouts (Top Hat text removed), project and
   graduate-credit paragraphs, make-up policy; `index.html` re-rendered
   and the PDF rebuilt. The instructor has not yet read the new wording.
+- **TA responsibilities document (Dec. 10):** a 2027 revision was
+  drafted in Box (`NRES 470 TA responsibilities 2027.docx`); the 2026
+  version is in Box `Archive`. Not yet reviewed by the instructor. It
+  has five bracketed "[confirm]" items: TA hours, lecture recording,
+  who makes the weekly lab group lists, the late penalties, and
+  whether student lab keys are still posted.
 - **Next steps, in rough order:** plan the weekly units and handouts; redesign the labs in
   two acts and re-sequence them (Lab 6 placement, a possible
   species-interactions lab); write the combined "Population models for

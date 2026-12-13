@@ -1,0 +1,292 @@
+---
+title: "Exponential growth"
+author: "NRES 470/670"
+date: "Spring 2027"
+output:
+  html_document:
+    theme: spacelab
+    toc: yes
+    toc_float: yes
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+![](figures/Human_population_growth_from_1800_to_2000.png){width=50%}
+
+## Central questions of population ecology
+
+### Ecological
+  - Why are some species more abundant than others?
+  - What causes population densities to vary in space and time?
+  - What causes populations to go extinct?
+  - What processes *regulate* population growth?
+  - How can predators and prey coexist sustainably?
+  - What factors allow strong competitors to coexist?
+  - What levels of connectivity are needed to maintain sustainable metapopulations?
+
+![](figures/White-tailed_deer.jpg){width=50%}
+
+### Conservation and management
+  - Is a focal species or population at risk of extinction?
+  - How do modern land use practices affect populations?
+  - What is the *Maximum Sustainable Yield* for an important game species?
+  - How can insect pests be effectively controlled?
+  - What land (and how much) should be protected to conserve target species?
+  - How can we reduce extinction risk for a focal population while minimizing costs?
+
+## What is a population?
+
+From Krebs (1972):
+"A population is defined as a group of organisms of the same species occupying a particular space at a particular time, with the potential to breed with each other"
+
+Spatial boundaries defining populations sometimes are easily defined, but can also be vague and difficult to determine.
+
+Population size, or abundance, is often represented as $N$, and is the most basic measurement of a wild population.
+
+## Mathematics and population ecology
+
+'Mathematics seems to endow one with a new sense'
+  - Charles Darwin
+
+'Like most mathematicians, he takes the hopeful biologist to the edge of the pond, points out that a good swim will help his work, and then pushes him in and leaves him to drown'
+  - Charles Elton, in reference to a work by Alfred Lotka
+
+![](figures/1976_Elton.jpg){width=30%}
+
+'The importance of the method is this: if we know certain variables, we can predict certain results which would not normally be predictable or even expected by ecologists. The stage of verification of these mathematical predictions has hardly begun; but their importance cannot be under-estimated.'
+  - Charles Elton
+
+Nobody gets pushed into the pond in this class! We will take the math one step at a time, and algebra is as far as you will need to go.
+
+## Exponential growth: the fundamental principle of population ecology
+
+![](figures/puffball2.jpg){width=50%}
+
+Giant puffballs produce 7 trillion offspring (12 zeroes!) in one reproductive event
+... If all of those individuals reached adulthood, the descendants from just two parent puffballs would weigh more than the entire planet in two generations!
+
+The reason? Populations can exhibit **exponential, or multiplicative, growth**, in which each addition to the population expands the rate of population growth (more individuals mean more reproductive output), leading to a **positive feedback loop**.
+
+![](figures/positivefeedback1.png)
+
+**Feedbacks** in systems occur when the input and output rates (e.g., births and deaths) vary depending upon the amount in the stock (e.g., a wild population!).
+
+Feedbacks are what leads to complex ('interesting') system behaviors and unexpected emergent properties.
+
+A reinforcing, or **positive feedback** (often called a 'vicious circle') leads to _exponential growth_, leading to insanely high numbers given enough time!
+
+A **negative feedback** is stabilizing, leading to regulated systems (and homeostasis in organismal biology!). We'll talk more about negative feedbacks in populations soon enough (population regulation).
+
+In our [moose model](systems_thinking.html) there was no feedback: the same number of calves was born every year no matter how many moose there were, so the population grew in a straight line.
+
+**Question:** What do the following have in common: snowball, people, rabbits, fire, bacteria, fleas, savings accounts, cancer?
+
+## Some notation
+
+First of all, we need a symbol to represent population size. This is $N$!
+
+$\Delta N$ represents the change in population size from one year to the next, ${N_{t+1}}-{N_t}$. The letter $t$ represents time (usually in years).
+
+The famous "BIDE" equation is a way to break down $\Delta N$ into components.
+
+$$\Delta N = B + I - D - E \qquad \text{(Eq. 1)}$$
+
+where $B$ represents the number of births, $I$ represents the number of immigrants, $D$ represents the number of deaths, and $E$ represents the number of emigrants.
+
+If we ignore immigration and emigration, then the BIDE equation simplifies to:
+
+$$\Delta N = B - D \qquad \text{(Eq. 2)}$$
+
+Now let's focus on $B$ and $D$. The important thing to recognize is that the total number of births and deaths should get larger as the population size gets larger. That is, $B$ and $D$ are not *constant* (this is what was wrong with the moose model!). They change as the population size $N$ gets bigger or smaller.
+
+How can we re-express this statement in terms of more fundamental properties of the population?
+
+What about the *percent of the population that dies each year (percent mortality)*? Or... the *number of births per individual (per-capita birth rate)*?
+
+We will often call these quantities **population vital rates** (or per-capita demographic rates). "Per capita" means "per individual". These quantities do not necessarily change as the population size $N$ gets bigger or smaller (at least in a simple exponential growth model).
+
+Examples of population vital rates:
+
++ "*for every female in the population*, we expect 1.1 offspring will be born" (birth, or fertility, rate)
++ "we expect 3% of the current population to be harvested this year" (harvest rate)
++ "we expect 10% of the current population to die in the coming year" (mortality rate)
++ "we expect 90% of the current population to survive in the coming year" (survival rate)
+
+The population vital rates are often expressed as lower case letters. So $b$ represents per-capita birth rate, and $d$ represents per-capita death rate (the fraction of the population dying each year).
+
+To compute the per-capita birth rate $b$, we divide the total number of births ($B$) by the population size $N$:
+
+$$b = \frac {B_t}{N_t} \qquad \text{(Eq. 3)}$$
+
+or, rearranged in terms of $B$ (total births):
+
+$$B_t = b \cdot N_t \qquad \text{(Eq. 4)}$$
+
+In words: "the number of births in a given year is equal to the per-capita birth rate times the population size that year".
+
+Similarly,
+
+$$D_t = d \cdot N_t \qquad \text{(Eq. 5)}$$
+
+Okay, we're almost there. Substituting Eq. 4 and Eq. 5 into Eq. 2:
+
+$$\Delta N = b \cdot N_t - d \cdot N_t\qquad \text{(Eq. 6)}$$
+
+which is equal to:
+
+$$\Delta N = (b - d) \cdot N_t \qquad \text{(Eq. 7)}$$
+
+which could also be written:
+
+$$\Delta N = r \cdot N_t\qquad \text{(Eq. 8)}$$
+
+where $r$ represents the difference between the per-capita birth and death rates.
+
+This is probably the most fundamental equation of population ecology.
+
+If $r$ is positive, then births are greater than deaths and the population grows.
+
+$$r>0 \implies growing \space population$$
+
+If $r$ is negative then deaths exceed births and the population declines.
+
+$$r<0 \implies declining \space population$$
+
+**Question:** Draw the stock-and-flow diagram for Eq. 6, with a stock, two flows, two variables and the links between them. Which part of the diagram is $N$? Which is $b \cdot N_t$? Where is the feedback?
+
+## Discrete population growth
+
+Many wildlife populations have a birth pulse: all the young are born in a few weeks each spring. A population like this grows in spurts. Effectively, this results in a "stair-step" pattern, looking something like this:
+
+```{r echo=FALSE}
+
+x <- c(1, rep(2:20, each = 2))
+y <- numeric(length(x))
+y[1] <- 30
+for(i in 2:length(x)){
+  if(i %% 2){
+    y[i] <- y[i-1] * 1.07
+  }else{
+    y[i] <- y[i-1]
+  }
+}
+plot(x, y, type = "l", ylab = "Abundance N", xlab = "Time (years)", lwd = 2, col = "brown")
+
+```
+
+For a population like this we count the animals once a year and ask how much bigger the population is than it was at the last count. I will use the subscript *d* to indicate that the rates are for **discrete growth** (one step per year).
+
+$$N_{t+1}=N_t + b_d \cdot N_t - d_d \cdot N_t  \qquad \text{(Eq. 9)}$$
+
+$$N_{t+1}=N_t + r_d \cdot N_t  \qquad \text{(Eq. 10)}$$
+
+$$N_{t+1}=N_t \cdot (1 + r_d)  \qquad \text{(Eq. 11)}$$
+
+$$N_{t+1}=\lambda \cdot N_t  \qquad \text{(Eq. 12)}$$
+
+You've probably seen "Lambda" (Greek letter $\lambda$) before. Lambda is the *finite rate of growth* of a population: it is what you multiply this year's abundance by to get next year's abundance. You can compute it from two counts using the formula $\frac {N_{t+1}}{N_t}$, or from the discrete growth rate using $\lambda = 1 + r_d$.
+
+A Lambda above 1 means that births exceed deaths each year, and the population is growing:
+
+$$\lambda>1 \implies growing \space population$$
+
+And...
+
+$$\lambda<1 \implies declining \space population$$
+
+### A worked example
+
+Suppose 40 desert bighorn sheep are released into an empty mountain range. Each year there are 0.25 lambs born per sheep ($b_d = 0.25$), and 10% of the sheep die ($d_d = 0.10$).
+
+- $r_d = b_d - d_d = 0.25 - 0.10 = 0.15$
+- $\lambda = 1 + r_d = 1.15$
+- After one year: $N_1 = 1.15 \cdot 40 = 46$ sheep
+- After two years: $N_2 = 1.15 \cdot 46 = 52.9$ sheep
+
+Notice that the population gained 6 sheep in the first year and 6.9 in the second. The *rate* stayed the same but the *number added* went up, because there were more sheep to do the reproducing. That is the positive feedback at work.
+
+(And what about that 0.9 of a sheep? A model like this gives us the number we expect on average, so we keep the decimals while we calculate and round at the end.)
+
+To get from year 0 to year 2 we multiplied by $\lambda$ twice. To get to year $t$ we multiply by $\lambda$ a total of $t$ times:
+
+$$N_t = N_0 \cdot \lambda^{t}    \qquad \text{(Eq. 13)}$$
+
+where $N_0$ is the initial abundance. So after 10 years we expect $40 \cdot 1.15^{10} = 162$ sheep, with no need to work through years 1 to 9.
+
+**Question:** After how many years will there be more than 80 sheep (double the number released)? Use Eq. 13 and your calculator, and try a few values of $t$.
+
+## Continuous population growth
+
+Other populations (people, bacteria, feral hogs) reproduce year-round. A continuously growing population is always growing: no matter how small the time step, there is always some population growth during that time period.
+
+We can use *calculus notation* to describe the change in population size for a continuously growing population:
+
+$$\frac{dN}{dt} = r \cdot N  \qquad \text{(Eq. 14)}$$
+
+Read $\frac{dN}{dt}$ as "the rate of change in $N$ at this instant". You will not need to do any calculus in this class! If you follow the rules of calculus to "solve" this equation, you get an equation that describes the population size at any given time $t$:
+
+$$N_t = N_0 e^{rt}  \qquad \text{(Eq. 15)}$$
+
+That is, population size at time $t$ is equal to the initial abundance $N_0$ multiplied by the number *e* (about 2.718, the base of the natural logarithm) raised to the power $rt$. Your calculator has an *e^x^* key for this.
+
+### Doubling time
+
+One of the most intuitive ways to think about exponential growth is in terms of the *doubling time*: the time (usually in years) it takes for a population to double in size.
+
+Let's compute the doubling time for a population with 7% annual growth.
+
+If you replace $N_t$ in Eq. 15 with $2 \cdot N_0$ (a doubling of the initial population size) and replace $r$ with 0.07, then you can solve for $t$. The result is: $t = \frac{ln(2)}{0.07}$. The natural logarithm of 2 is 0.69, which is close to 0.7. Since we tend to think in percentages, we can multiply the top and bottom by 100 and we get $t = \frac{70}{7}$, which means this population will double approximately every 10 years!
+
+In general, to compute the approximate doubling time of a population, take the number 70 and divide by the annual growth rate in percent. This is called the "rule of 70".
+
+### The difference between discrete and continuous growth
+
+It can be difficult to conceptualize the difference between discrete and continuous growth. Here are some statements to illustrate it:
+
+$b_d=0.9$: "Babies enter the population at a per-capita rate of 0.9 per female per year, but individuals only give birth once each spring"
+$b=0.9$: "New individuals enter the population at a rate of 0.9 per female per year, and these new individuals are born continuously throughout the year"
+$d_d=0.23$: "Approximately 23% of the population dies each year, and nearly all the deaths occur during winter hibernation"
+$d=0.23$: "The population loses individuals at a rate of 23% per year, and the deaths occur evenly throughout the year"
+$r_d=0.15$: "The population size one year from now will be exactly 15% higher than it is today"
+$r=0.15$: "The population is growing continuously at a rate of 15% per year". NOTE: you will not have exactly 15% more individuals one year later. In fact you will have 16.2% more, due to *compounding* (the population keeps growing within each year, and the individuals added in January are themselves reproducing by June).
+
+You can convert between Lambda ($\lambda$) and either kind of growth rate:
+
+| | Discrete growth | Continuous growth |
+|:--|:--|:--|
+| From rate to Lambda | $\lambda = 1+r_d$ | $\lambda = e^r$ |
+| From Lambda to rate | $r_d = \lambda-1$ | $r = ln(\lambda)$ |
+
+**Question:** What is Lambda for a population that is growing at a *discrete* rate of 7% per year?
+
+**Question:** What is Lambda for a population that is growing *continuously* at a rate of 7% per year?
+
+## In-class exercises
+
+We will work through these on the weekly handout, with a calculator.
+
+**Question:** Recall the giant puffball. If each puffball produces 7 trillion offspring and every one of them survived to reproduce once, how many puffballs would there be after two generations, starting from two parents? What is $\lambda$ (per generation) for this population?
+
+**Question:** Look at the human population graph at the top of this page. Using two points on the graph and what you know about exponential growth, estimate the per-capita growth rate of the human population over those two centuries. What is the doubling time?
+
+**Discussion:** No real population grows exponentially forever. So why is exponential growth "the fundamental principle" of population ecology?
+
+## Exponential growth in InsightMaker
+
+Here is how to turn the [moose model](systems_thinking.html) into a model with feedback. (We will do much more of this in lab.)
+
+1. Open [InsightMaker](https://insightmaker.com/) and start a new model. Create a [Stock] and a [Flow] into it, and name them *Population* and *Births*. Set the initial value of the stock to 2.
+
+2. The number of births depends on a per-capita rate. Add a [Variable] named *Birth rate* and set its value to 0.5. Now draw a [Link] from *Birth rate* to *Births*, and another from *Population* to *Births*. The links let us use these two quantities in the equation for the flow.
+
+3. Open the equation for the *Births* flow and set it to `[Population] * [Birth rate]`. That is, the total inflow is the size of the stock multiplied by the per-capita rate.
+
+4. Run the simulation. Does it do what you would expect? How is the shape different from the moose model?
+
+**Question:** Recall the basic equation of exponential growth: $\Delta N = r \cdot N_t$. Which part of the equation matches which part of the InsightMaker model (stock, flow, variable)?
+
+And just for fun, here is a [video](https://www.youtube.com/watch?v=9znsuCphHUU&list=PLE431532ABEAD0082) about exponential growth you might want to check out.
+
+[--go to next lecture--](LECTURE3.html)

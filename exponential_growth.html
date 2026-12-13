@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+<meta name="author" content="NRES 470/670" />
+
+
+<title>Exponential growth</title>
+
+<script src="site_libs/header-attrs-2.29/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/spacelab.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">NRES 470/670</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Home</a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Schedule and syllabus
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="schedule.html">Course schedule</a>
+    </li>
+    <li>
+      <a href="index.html">Syllabus (web page)</a>
+    </li>
+    <li>
+      <a href="pdf/NRES470_syllabus.pdf">Syllabus (PDF download)</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Lectures
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="systems_thinking.html">Welcome; systems thinking</a>
+    </li>
+    <li>
+      <a href="exponential_growth.html">Exponential growth</a>
+    </li>
+    <li>
+      <a href="LECTURE3.html">Thomas Malthus (Limits to growth)</a>
+    </li>
+    <li>
+      <a href="LECTURE4.html">Population Regulation (Logistic growth)</a>
+    </li>
+    <li>
+      <a href="LECTURE5.html">Positive density dependence (Allee effect)</a>
+    </li>
+    <li>
+      <a href="LECTURE6.html">Age-structured populations</a>
+    </li>
+    <li>
+      <a href="LECTURE7.html">Matrix population models</a>
+    </li>
+    <li>
+      <a href="LECTURE8.html">Stochastic population models</a>
+    </li>
+    <li>
+      <a href="LECTURE9.html">Small population paradigm</a>
+    </li>
+    <li>
+      <a href="LECTURE11.html">Declining population paradigm</a>
+    </li>
+    <li>
+      <a href="LECTURE13.html">Metapopulations</a>
+    </li>
+    <li>
+      <a href="LECTURE15.html">Parameter estimation</a>
+    </li>
+    <li>
+      <a href="LECTURE16.html">Species interactions: competition</a>
+    </li>
+    <li>
+      <a href="LECTURE17.html">Species interactions: prey-predator</a>
+    </li>
+    <li>
+      <a href="LECTURE18.html">Wrap-up</a>
+    </li>
+    <li>
+      <a href="PVA1_421.html">NRES421: PVA basics</a>
+    </li>
+    <li>
+      <a href="PVA2_421.html">NRES421: grizzly PVA</a>
+    </li>
+    <li>
+      <a href="PVA3_421.html">NRES421: loggerhead PVA</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Labs
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="lab_exponential_growth.html">Lab 1: exponential growth</a>
+    </li>
+    <li>
+      <a href="LAB1.html">Lab 2: exponential growth in R (2026 version)</a>
+    </li>
+    <li>
+      <a href="LAB2.html">Lab 3: logistic growth</a>
+    </li>
+    <li>
+      <a href="LAB3.html">Lab 4: age-structured population growth</a>
+    </li>
+    <li>
+      <a href="LAB4.html">Lab 5: matrix population models</a>
+    </li>
+    <li>
+      <a href="LAB5.html">Lab 6: stochasticity and uncertainty</a>
+    </li>
+    <li>
+      <a href="LAB6.html">Lab 7: metapopulations</a>
+    </li>
+    <li>
+      <a href="LAB7.html">Capture-mark-recapture (optional)</a>
+    </li>
+    <li>
+      <a href="FINAL_PROJECTS.html">Final Projects!</a>
+    </li>
+    <li>
+      <a href="LECTURE12.html">Overview of PVA</a>
+    </li>
+    <li>
+      <a href="LECTURE14.html">PVA example: pdogs and ferrets</a>
+    </li>
+    <li>
+      <a href="EXTRA_CREDIT.html">Extra Credit!</a>
+    </li>
+    <li>
+      <a href="LECTURE10.html">Individual-based models</a>
+    </li>
+  </ul>
+</li>
+<li>
+  <a href="Links.html">Links</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Exponential growth</h1>
+<h4 class="author">NRES 470/670</h4>
+<h4 class="date">Spring 2027</h4>
+
+</div>
+
+
+<p><img src="figures/Human_population_growth_from_1800_to_2000.png"
+style="width:50.0%" /></p>
+<div id="central-questions-of-population-ecology"
+class="section level2">
+<h2>Central questions of population ecology</h2>
+<div id="ecological" class="section level3">
+<h3>Ecological</h3>
+<ul>
+<li>Why are some species more abundant than others?</li>
+<li>What causes population densities to vary in space and time?</li>
+<li>What causes populations to go extinct?</li>
+<li>What processes <em>regulate</em> population growth?</li>
+<li>How can predators and prey coexist sustainably?</li>
+<li>What factors allow strong competitors to coexist?</li>
+<li>What levels of connectivity are needed to maintain sustainable
+metapopulations?</li>
+</ul>
+<p><img src="figures/White-tailed_deer.jpg" style="width:50.0%" /></p>
+</div>
+<div id="conservation-and-management" class="section level3">
+<h3>Conservation and management</h3>
+<ul>
+<li>Is a focal species or population at risk of extinction?</li>
+<li>How do modern land use practices affect populations?</li>
+<li>What is the <em>Maximum Sustainable Yield</em> for an important game
+species?</li>
+<li>How can insect pests be effectively controlled?</li>
+<li>What land (and how much) should be protected to conserve target
+species?</li>
+<li>How can we reduce extinction risk for a focal population while
+minimizing costs?</li>
+</ul>
+</div>
+</div>
+<div id="what-is-a-population" class="section level2">
+<h2>What is a population?</h2>
+<p>From Krebs (1972): “A population is defined as a group of organisms
+of the same species occupying a particular space at a particular time,
+with the potential to breed with each other”</p>
+<p>Spatial boundaries defining populations sometimes are easily defined,
+but can also be vague and difficult to determine.</p>
+<p>Population size, or abundance, is often represented as <span
+class="math inline">\(N\)</span>, and is the most basic measurement of a
+wild population.</p>
+</div>
+<div id="mathematics-and-population-ecology" class="section level2">
+<h2>Mathematics and population ecology</h2>
+<p>‘Mathematics seems to endow one with a new sense’ - Charles
+Darwin</p>
+<p>‘Like most mathematicians, he takes the hopeful biologist to the edge
+of the pond, points out that a good swim will help his work, and then
+pushes him in and leaves him to drown’ - Charles Elton, in reference to
+a work by Alfred Lotka</p>
+<p><img src="figures/1976_Elton.jpg" style="width:30.0%" /></p>
+<p>‘The importance of the method is this: if we know certain variables,
+we can predict certain results which would not normally be predictable
+or even expected by ecologists. The stage of verification of these
+mathematical predictions has hardly begun; but their importance cannot
+be under-estimated.’ - Charles Elton</p>
+<p>Nobody gets pushed into the pond in this class! We will take the math
+one step at a time, and algebra is as far as you will need to go.</p>
+</div>
+<div
+id="exponential-growth-the-fundamental-principle-of-population-ecology"
+class="section level2">
+<h2>Exponential growth: the fundamental principle of population
+ecology</h2>
+<p><img src="figures/puffball2.jpg" style="width:50.0%" /></p>
+<p>Giant puffballs produce 7 trillion offspring (12 zeroes!) in one
+reproductive event … If all of those individuals reached adulthood, the
+descendants from just two parent puffballs would weigh more than the
+entire planet in two generations!</p>
+<p>The reason? Populations can exhibit <strong>exponential, or
+multiplicative, growth</strong>, in which each addition to the
+population expands the rate of population growth (more individuals mean
+more reproductive output), leading to a <strong>positive feedback
+loop</strong>.</p>
+<p><img src="figures/positivefeedback1.png" /></p>
+<p><strong>Feedbacks</strong> in systems occur when the input and output
+rates (e.g., births and deaths) vary depending upon the amount in the
+stock (e.g., a wild population!).</p>
+<p>Feedbacks are what leads to complex (‘interesting’) system behaviors
+and unexpected emergent properties.</p>
+<p>A reinforcing, or <strong>positive feedback</strong> (often called a
+‘vicious circle’) leads to <em>exponential growth</em>, leading to
+insanely high numbers given enough time!</p>
+<p>A <strong>negative feedback</strong> is stabilizing, leading to
+regulated systems (and homeostasis in organismal biology!). We’ll talk
+more about negative feedbacks in populations soon enough (population
+regulation).</p>
+<p>In our <a href="systems_thinking.html">moose model</a> there was no
+feedback: the same number of calves was born every year no matter how
+many moose there were, so the population grew in a straight line.</p>
+<p><strong>Question:</strong> What do the following have in common:
+snowball, people, rabbits, fire, bacteria, fleas, savings accounts,
+cancer?</p>
+</div>
+<div id="some-notation" class="section level2">
+<h2>Some notation</h2>
+<p>First of all, we need a symbol to represent population size. This is
+<span class="math inline">\(N\)</span>!</p>
+<p><span class="math inline">\(\Delta N\)</span> represents the change
+in population size from one year to the next, <span
+class="math inline">\({N_{t+1}}-{N_t}\)</span>. The letter <span
+class="math inline">\(t\)</span> represents time (usually in years).</p>
+<p>The famous “BIDE” equation is a way to break down <span
+class="math inline">\(\Delta N\)</span> into components.</p>
+<p><span class="math display">\[\Delta N = B + I - D - E \qquad
+\text{(Eq. 1)}\]</span></p>
+<p>where <span class="math inline">\(B\)</span> represents the number of
+births, <span class="math inline">\(I\)</span> represents the number of
+immigrants, <span class="math inline">\(D\)</span> represents the number
+of deaths, and <span class="math inline">\(E\)</span> represents the
+number of emigrants.</p>
+<p>If we ignore immigration and emigration, then the BIDE equation
+simplifies to:</p>
+<p><span class="math display">\[\Delta N = B - D \qquad \text{(Eq.
+2)}\]</span></p>
+<p>Now let’s focus on <span class="math inline">\(B\)</span> and <span
+class="math inline">\(D\)</span>. The important thing to recognize is
+that the total number of births and deaths should get larger as the
+population size gets larger. That is, <span
+class="math inline">\(B\)</span> and <span
+class="math inline">\(D\)</span> are not <em>constant</em> (this is what
+was wrong with the moose model!). They change as the population size
+<span class="math inline">\(N\)</span> gets bigger or smaller.</p>
+<p>How can we re-express this statement in terms of more fundamental
+properties of the population?</p>
+<p>What about the <em>percent of the population that dies each year
+(percent mortality)</em>? Or… the <em>number of births per individual
+(per-capita birth rate)</em>?</p>
+<p>We will often call these quantities <strong>population vital
+rates</strong> (or per-capita demographic rates). “Per capita” means
+“per individual”. These quantities do not necessarily change as the
+population size <span class="math inline">\(N\)</span> gets bigger or
+smaller (at least in a simple exponential growth model).</p>
+<p>Examples of population vital rates:</p>
+<ul>
+<li>“<em>for every female in the population</em>, we expect 1.1
+offspring will be born” (birth, or fertility, rate)</li>
+<li>“we expect 3% of the current population to be harvested this year”
+(harvest rate)</li>
+<li>“we expect 10% of the current population to die in the coming year”
+(mortality rate)</li>
+<li>“we expect 90% of the current population to survive in the coming
+year” (survival rate)</li>
+</ul>
+<p>The population vital rates are often expressed as lower case letters.
+So <span class="math inline">\(b\)</span> represents per-capita birth
+rate, and <span class="math inline">\(d\)</span> represents per-capita
+death rate (the fraction of the population dying each year).</p>
+<p>To compute the per-capita birth rate <span
+class="math inline">\(b\)</span>, we divide the total number of births
+(<span class="math inline">\(B\)</span>) by the population size <span
+class="math inline">\(N\)</span>:</p>
+<p><span class="math display">\[b = \frac {B_t}{N_t} \qquad \text{(Eq.
+3)}\]</span></p>
+<p>or, rearranged in terms of <span class="math inline">\(B\)</span>
+(total births):</p>
+<p><span class="math display">\[B_t = b \cdot N_t \qquad \text{(Eq.
+4)}\]</span></p>
+<p>In words: “the number of births in a given year is equal to the
+per-capita birth rate times the population size that year”.</p>
+<p>Similarly,</p>
+<p><span class="math display">\[D_t = d \cdot N_t \qquad \text{(Eq.
+5)}\]</span></p>
+<p>Okay, we’re almost there. Substituting Eq. 4 and Eq. 5 into Eq.
+2:</p>
+<p><span class="math display">\[\Delta N = b \cdot N_t - d \cdot
+N_t\qquad \text{(Eq. 6)}\]</span></p>
+<p>which is equal to:</p>
+<p><span class="math display">\[\Delta N = (b - d) \cdot N_t \qquad
+\text{(Eq. 7)}\]</span></p>
+<p>which could also be written:</p>
+<p><span class="math display">\[\Delta N = r \cdot N_t\qquad \text{(Eq.
+8)}\]</span></p>
+<p>where <span class="math inline">\(r\)</span> represents the
+difference between the per-capita birth and death rates.</p>
+<p>This is probably the most fundamental equation of population
+ecology.</p>
+<p>If <span class="math inline">\(r\)</span> is positive, then births
+are greater than deaths and the population grows.</p>
+<p><span class="math display">\[r&gt;0 \implies growing \space
+population\]</span></p>
+<p>If <span class="math inline">\(r\)</span> is negative then deaths
+exceed births and the population declines.</p>
+<p><span class="math display">\[r&lt;0 \implies declining \space
+population\]</span></p>
+<p><strong>Question:</strong> Draw the stock-and-flow diagram for Eq. 6,
+with a stock, two flows, two variables and the links between them. Which
+part of the diagram is <span class="math inline">\(N\)</span>? Which is
+<span class="math inline">\(b \cdot N_t\)</span>? Where is the
+feedback?</p>
+</div>
+<div id="discrete-population-growth" class="section level2">
+<h2>Discrete population growth</h2>
+<p>Many wildlife populations have a birth pulse: all the young are born
+in a few weeks each spring. A population like this grows in spurts.
+Effectively, this results in a “stair-step” pattern, looking something
+like this:</p>
+<p><img src="exponential_growth_files/figure-html/unnamed-chunk-1-1.png" width="672" /></p>
+<p>For a population like this we count the animals once a year and ask
+how much bigger the population is than it was at the last count. I will
+use the subscript <em>d</em> to indicate that the rates are for
+<strong>discrete growth</strong> (one step per year).</p>
+<p><span class="math display">\[N_{t+1}=N_t + b_d \cdot N_t - d_d \cdot
+N_t  \qquad \text{(Eq. 9)}\]</span></p>
+<p><span class="math display">\[N_{t+1}=N_t + r_d \cdot N_t  \qquad
+\text{(Eq. 10)}\]</span></p>
+<p><span class="math display">\[N_{t+1}=N_t \cdot (1 + r_d)  \qquad
+\text{(Eq. 11)}\]</span></p>
+<p><span class="math display">\[N_{t+1}=\lambda \cdot N_t  \qquad
+\text{(Eq. 12)}\]</span></p>
+<p>You’ve probably seen “Lambda” (Greek letter <span
+class="math inline">\(\lambda\)</span>) before. Lambda is the <em>finite
+rate of growth</em> of a population: it is what you multiply this year’s
+abundance by to get next year’s abundance. You can compute it from two
+counts using the formula <span class="math inline">\(\frac
+{N_{t+1}}{N_t}\)</span>, or from the discrete growth rate using <span
+class="math inline">\(\lambda = 1 + r_d\)</span>.</p>
+<p>A Lambda above 1 means that births exceed deaths each year, and the
+population is growing:</p>
+<p><span class="math display">\[\lambda&gt;1 \implies growing \space
+population\]</span></p>
+<p>And…</p>
+<p><span class="math display">\[\lambda&lt;1 \implies declining \space
+population\]</span></p>
+<div id="a-worked-example" class="section level3">
+<h3>A worked example</h3>
+<p>Suppose 40 desert bighorn sheep are released into an empty mountain
+range. Each year there are 0.25 lambs born per sheep (<span
+class="math inline">\(b_d = 0.25\)</span>), and 10% of the sheep die
+(<span class="math inline">\(d_d = 0.10\)</span>).</p>
+<ul>
+<li><span class="math inline">\(r_d = b_d - d_d = 0.25 - 0.10 =
+0.15\)</span></li>
+<li><span class="math inline">\(\lambda = 1 + r_d = 1.15\)</span></li>
+<li>After one year: <span class="math inline">\(N_1 = 1.15 \cdot 40 =
+46\)</span> sheep</li>
+<li>After two years: <span class="math inline">\(N_2 = 1.15 \cdot 46 =
+52.9\)</span> sheep</li>
+</ul>
+<p>Notice that the population gained 6 sheep in the first year and 6.9
+in the second. The <em>rate</em> stayed the same but the <em>number
+added</em> went up, because there were more sheep to do the reproducing.
+That is the positive feedback at work.</p>
+<p>(And what about that 0.9 of a sheep? A model like this gives us the
+number we expect on average, so we keep the decimals while we calculate
+and round at the end.)</p>
+<p>To get from year 0 to year 2 we multiplied by <span
+class="math inline">\(\lambda\)</span> twice. To get to year <span
+class="math inline">\(t\)</span> we multiply by <span
+class="math inline">\(\lambda\)</span> a total of <span
+class="math inline">\(t\)</span> times:</p>
+<p><span class="math display">\[N_t = N_0 \cdot \lambda^{t}    \qquad
+\text{(Eq. 13)}\]</span></p>
+<p>where <span class="math inline">\(N_0\)</span> is the initial
+abundance. So after 10 years we expect <span class="math inline">\(40
+\cdot 1.15^{10} = 162\)</span> sheep, with no need to work through years
+1 to 9.</p>
+<p><strong>Question:</strong> After how many years will there be more
+than 80 sheep (double the number released)? Use Eq. 13 and your
+calculator, and try a few values of <span
+class="math inline">\(t\)</span>.</p>
+</div>
+</div>
+<div id="continuous-population-growth" class="section level2">
+<h2>Continuous population growth</h2>
+<p>Other populations (people, bacteria, feral hogs) reproduce
+year-round. A continuously growing population is always growing: no
+matter how small the time step, there is always some population growth
+during that time period.</p>
+<p>We can use <em>calculus notation</em> to describe the change in
+population size for a continuously growing population:</p>
+<p><span class="math display">\[\frac{dN}{dt} = r \cdot N  \qquad
+\text{(Eq. 14)}\]</span></p>
+<p>Read <span class="math inline">\(\frac{dN}{dt}\)</span> as “the rate
+of change in <span class="math inline">\(N\)</span> at this instant”.
+You will not need to do any calculus in this class! If you follow the
+rules of calculus to “solve” this equation, you get an equation that
+describes the population size at any given time <span
+class="math inline">\(t\)</span>:</p>
+<p><span class="math display">\[N_t = N_0 e^{rt}  \qquad \text{(Eq.
+15)}\]</span></p>
+<p>That is, population size at time <span
+class="math inline">\(t\)</span> is equal to the initial abundance <span
+class="math inline">\(N_0\)</span> multiplied by the number <em>e</em>
+(about 2.718, the base of the natural logarithm) raised to the power
+<span class="math inline">\(rt\)</span>. Your calculator has an
+<em>e<sup>x</sup></em> key for this.</p>
+<div id="doubling-time" class="section level3">
+<h3>Doubling time</h3>
+<p>One of the most intuitive ways to think about exponential growth is
+in terms of the <em>doubling time</em>: the time (usually in years) it
+takes for a population to double in size.</p>
+<p>Let’s compute the doubling time for a population with 7% annual
+growth.</p>
+<p>If you replace <span class="math inline">\(N_t\)</span> in Eq. 15
+with <span class="math inline">\(2 \cdot N_0\)</span> (a doubling of the
+initial population size) and replace <span
+class="math inline">\(r\)</span> with 0.07, then you can solve for <span
+class="math inline">\(t\)</span>. The result is: <span
+class="math inline">\(t = \frac{ln(2)}{0.07}\)</span>. The natural
+logarithm of 2 is 0.69, which is close to 0.7. Since we tend to think in
+percentages, we can multiply the top and bottom by 100 and we get <span
+class="math inline">\(t = \frac{70}{7}\)</span>, which means this
+population will double approximately every 10 years!</p>
+<p>In general, to compute the approximate doubling time of a population,
+take the number 70 and divide by the annual growth rate in percent. This
+is called the “rule of 70”.</p>
+</div>
+<div id="the-difference-between-discrete-and-continuous-growth"
+class="section level3">
+<h3>The difference between discrete and continuous growth</h3>
+<p>It can be difficult to conceptualize the difference between discrete
+and continuous growth. Here are some statements to illustrate it:</p>
+<p><span class="math inline">\(b_d=0.9\)</span>: “Babies enter the
+population at a per-capita rate of 0.9 per female per year, but
+individuals only give birth once each spring” <span
+class="math inline">\(b=0.9\)</span>: “New individuals enter the
+population at a rate of 0.9 per female per year, and these new
+individuals are born continuously throughout the year” <span
+class="math inline">\(d_d=0.23\)</span>: “Approximately 23% of the
+population dies each year, and nearly all the deaths occur during winter
+hibernation” <span class="math inline">\(d=0.23\)</span>: “The
+population loses individuals at a rate of 23% per year, and the deaths
+occur evenly throughout the year” <span
+class="math inline">\(r_d=0.15\)</span>: “The population size one year
+from now will be exactly 15% higher than it is today” <span
+class="math inline">\(r=0.15\)</span>: “The population is growing
+continuously at a rate of 15% per year”. NOTE: you will not have exactly
+15% more individuals one year later. In fact you will have 16.2% more,
+due to <em>compounding</em> (the population keeps growing within each
+year, and the individuals added in January are themselves reproducing by
+June).</p>
+<p>You can convert between Lambda (<span
+class="math inline">\(\lambda\)</span>) and either kind of growth
+rate:</p>
+<table>
+<thead>
+<tr class="header">
+<th align="left"></th>
+<th align="left">Discrete growth</th>
+<th align="left">Continuous growth</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">From rate to Lambda</td>
+<td align="left"><span class="math inline">\(\lambda =
+1+r_d\)</span></td>
+<td align="left"><span class="math inline">\(\lambda = e^r\)</span></td>
+</tr>
+<tr class="even">
+<td align="left">From Lambda to rate</td>
+<td align="left"><span class="math inline">\(r_d =
+\lambda-1\)</span></td>
+<td align="left"><span class="math inline">\(r =
+ln(\lambda)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Question:</strong> What is Lambda for a population that is
+growing at a <em>discrete</em> rate of 7% per year?</p>
+<p><strong>Question:</strong> What is Lambda for a population that is
+growing <em>continuously</em> at a rate of 7% per year?</p>
+</div>
+</div>
+<div id="in-class-exercises" class="section level2">
+<h2>In-class exercises</h2>
+<p>We will work through these on the weekly handout, with a
+calculator.</p>
+<p><strong>Question:</strong> Recall the giant puffball. If each
+puffball produces 7 trillion offspring and every one of them survived to
+reproduce once, how many puffballs would there be after two generations,
+starting from two parents? What is <span
+class="math inline">\(\lambda\)</span> (per generation) for this
+population?</p>
+<p><strong>Question:</strong> Look at the human population graph at the
+top of this page. Using two points on the graph and what you know about
+exponential growth, estimate the per-capita growth rate of the human
+population over those two centuries. What is the doubling time?</p>
+<p><strong>Discussion:</strong> No real population grows exponentially
+forever. So why is exponential growth “the fundamental principle” of
+population ecology?</p>
+</div>
+<div id="exponential-growth-in-insightmaker" class="section level2">
+<h2>Exponential growth in InsightMaker</h2>
+<p>Here is how to turn the <a href="systems_thinking.html">moose
+model</a> into a model with feedback. (We will do much more of this in
+lab.)</p>
+<ol style="list-style-type: decimal">
+<li><p>Open <a href="https://insightmaker.com/">InsightMaker</a> and
+start a new model. Create a [Stock] and a [Flow] into it, and name them
+<em>Population</em> and <em>Births</em>. Set the initial value of the
+stock to 2.</p></li>
+<li><p>The number of births depends on a per-capita rate. Add a
+[Variable] named <em>Birth rate</em> and set its value to 0.5. Now draw
+a [Link] from <em>Birth rate</em> to <em>Births</em>, and another from
+<em>Population</em> to <em>Births</em>. The links let us use these two
+quantities in the equation for the flow.</p></li>
+<li><p>Open the equation for the <em>Births</em> flow and set it to
+<code>[Population] * [Birth rate]</code>. That is, the total inflow is
+the size of the stock multiplied by the per-capita rate.</p></li>
+<li><p>Run the simulation. Does it do what you would expect? How is the
+shape different from the moose model?</p></li>
+</ol>
+<p><strong>Question:</strong> Recall the basic equation of exponential
+growth: <span class="math inline">\(\Delta N = r \cdot N_t\)</span>.
+Which part of the equation matches which part of the InsightMaker model
+(stock, flow, variable)?</p>
+<p>And just for fun, here is a <a
+href="https://www.youtube.com/watch?v=9znsuCphHUU&amp;list=PLE431532ABEAD0082">video</a>
+about exponential growth you might want to check out.</p>
+<p><a href="LECTURE3.html">–go to next lecture–</a></p>
+</div>
+
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = true;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

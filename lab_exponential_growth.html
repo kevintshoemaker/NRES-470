@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+<meta name="author" content="NRES 470/670" />
+
+
+<title>Lab 1: exponential growth of a wild horse herd</title>
+
+<script src="site_libs/header-attrs-2.29/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/spacelab.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">NRES 470/670</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Home</a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Schedule and syllabus
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="schedule.html">Course schedule</a>
+    </li>
+    <li>
+      <a href="index.html">Syllabus (web page)</a>
+    </li>
+    <li>
+      <a href="pdf/NRES470_syllabus.pdf">Syllabus (PDF download)</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Lectures
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="systems_thinking.html">Welcome; systems thinking</a>
+    </li>
+    <li>
+      <a href="exponential_growth.html">Exponential growth</a>
+    </li>
+    <li>
+      <a href="LECTURE3.html">Thomas Malthus (Limits to growth)</a>
+    </li>
+    <li>
+      <a href="LECTURE4.html">Population Regulation (Logistic growth)</a>
+    </li>
+    <li>
+      <a href="LECTURE5.html">Positive density dependence (Allee effect)</a>
+    </li>
+    <li>
+      <a href="LECTURE6.html">Age-structured populations</a>
+    </li>
+    <li>
+      <a href="LECTURE7.html">Matrix population models</a>
+    </li>
+    <li>
+      <a href="LECTURE8.html">Stochastic population models</a>
+    </li>
+    <li>
+      <a href="LECTURE9.html">Small population paradigm</a>
+    </li>
+    <li>
+      <a href="LECTURE11.html">Declining population paradigm</a>
+    </li>
+    <li>
+      <a href="LECTURE13.html">Metapopulations</a>
+    </li>
+    <li>
+      <a href="LECTURE15.html">Parameter estimation</a>
+    </li>
+    <li>
+      <a href="LECTURE16.html">Species interactions: competition</a>
+    </li>
+    <li>
+      <a href="LECTURE17.html">Species interactions: prey-predator</a>
+    </li>
+    <li>
+      <a href="LECTURE18.html">Wrap-up</a>
+    </li>
+    <li>
+      <a href="PVA1_421.html">NRES421: PVA basics</a>
+    </li>
+    <li>
+      <a href="PVA2_421.html">NRES421: grizzly PVA</a>
+    </li>
+    <li>
+      <a href="PVA3_421.html">NRES421: loggerhead PVA</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Labs
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="lab_exponential_growth.html">Lab 1: exponential growth</a>
+    </li>
+    <li>
+      <a href="LAB1.html">Lab 2: exponential growth in R (2026 version)</a>
+    </li>
+    <li>
+      <a href="LAB2.html">Lab 3: logistic growth</a>
+    </li>
+    <li>
+      <a href="LAB3.html">Lab 4: age-structured population growth</a>
+    </li>
+    <li>
+      <a href="LAB4.html">Lab 5: matrix population models</a>
+    </li>
+    <li>
+      <a href="LAB5.html">Lab 6: stochasticity and uncertainty</a>
+    </li>
+    <li>
+      <a href="LAB6.html">Lab 7: metapopulations</a>
+    </li>
+    <li>
+      <a href="LAB7.html">Capture-mark-recapture (optional)</a>
+    </li>
+    <li>
+      <a href="FINAL_PROJECTS.html">Final Projects!</a>
+    </li>
+    <li>
+      <a href="LECTURE12.html">Overview of PVA</a>
+    </li>
+    <li>
+      <a href="LECTURE14.html">PVA example: pdogs and ferrets</a>
+    </li>
+    <li>
+      <a href="EXTRA_CREDIT.html">Extra Credit!</a>
+    </li>
+    <li>
+      <a href="LECTURE10.html">Individual-based models</a>
+    </li>
+  </ul>
+</li>
+<li>
+  <a href="Links.html">Links</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Lab 1: exponential growth of a wild horse
+herd</h1>
+<h4 class="author">NRES 470/670</h4>
+<h4 class="date">Spring 2027</h4>
+
+</div>
+
+
+<p>In this lab you will build your first real population model three
+ways: by hand, in a spreadsheet, and in InsightMaker. The model is the
+same each time. If the three versions agree, you can be fairly sure you
+built it right!</p>
+<div id="background" class="section level2">
+<h2>Background</h2>
+<p>Wild horses have no natural predators over most of Nevada, and their
+herds grow fast. The Bureau of Land Management (BLM) reports that herds
+can grow by up to 20 percent a year and can double about every four
+years. In March 2026 the BLM estimated that Nevada’s public lands held
+about 42,600 wild horses and burros, against a statewide management
+target (the “appropriate management level”) of about 12,800. Managers
+have two main tools: fertility control (darting mares with a
+contraceptive vaccine) and gathers (rounding up horses and removing them
+from the range). You can read more on the BLM’s <a
+href="https://www.blm.gov/programs/wild-horse-and-burro">wild horse and
+burro program</a> pages.</p>
+<p>We will follow one herd area. An aerial survey this spring counted
+<strong>250 horses</strong>. Each year there are <strong>0.24 foals born
+per horse</strong> (<span class="math inline">\(b_d = 0.24\)</span>) and
+<strong>4% of the horses die</strong> (<span class="math inline">\(d_d =
+0.04\)</span>). The management target for this herd area is no more than
+500 horses.</p>
+<p>Horses foal in the spring, so we will treat this as a population with
+<em>discrete</em> growth, one step per year. Everything you need is in
+the “Discrete population growth” section of the <a
+href="exponential_growth.html">exponential growth</a> page. The two
+equations we will lean on are:</p>
+<p><span class="math display">\[N_{t+1}=\lambda \cdot N_t \qquad
+\text{where } \lambda = 1 + r_d = 1 + b_d - d_d\]</span></p>
+<p><span class="math display">\[N_t = N_0 \cdot \lambda^{t}\]</span></p>
+</div>
+<div id="how-this-lab-works" class="section level2">
+<h2>How this lab works</h2>
+<p><strong>Part 1 (in lab, on paper).</strong> Laptops closed and phones
+away: you need a pen and a calculator. You will get a printed sheet. You
+start on your own, then compare answers with your lab group and finish
+the sheet together. Everyone hands in their own sheet.</p>
+<p><strong>Part 2 (on a computer, due at the start of next week’s
+lab).</strong> Once everyone in your group has handed in part 1, open a
+laptop and get started on part 2 together. Finish it on your own time
+and submit your answers on WebCampus. You are welcome to work with your
+group, but everyone submits their own answers, their own spreadsheet
+figure and a link to their own InsightMaker model.</p>
+<p>Each exercise in part 2 is labeled <strong>AI discouraged</strong> or
+<strong>AI encouraged</strong>. Where AI is discouraged, the exercise is
+practice for something you will need to do yourself on an exam and in
+your final project, so asking a chatbot to do it for you defeats the
+purpose.</p>
+</div>
+<div id="part-2" class="section level2">
+<h2>Part 2</h2>
+<div id="exercise-1-the-herd-in-a-spreadsheet" class="section level3">
+<h3>Exercise 1: the herd in a spreadsheet</h3>
+<p><strong>AI discouraged</strong> for building the spreadsheet and
+answering the questions. <strong>AI encouraged</strong> for formatting
+the figure in 1b.</p>
+<p>Use Excel, Google Sheets or whatever spreadsheet software you
+like.</p>
+<ol style="list-style-type: decimal">
+<li><p>Open a blank spreadsheet. Type the labels <code>Year</code> in
+cell A1 and <code>Horses</code> in cell B1.</p></li>
+<li><p>We need somewhere to keep the model’s parameters. Type the labels
+<code>birth rate</code>, <code>death rate</code> and <code>lambda</code>
+in cells D1, D2 and D3. Type the values 0.24 and 0.04 in cells E1 and
+E2.</p></li>
+<li><p>In cell E3, compute <span class="math inline">\(\lambda\)</span>
+from the two rates with a formula. Formulas in a spreadsheet start with
+an equals sign: type <code>=1+E1-E2</code> and hit enter. The cell
+should now show 1.2.</p></li>
+<li><p>Type 0 in cell A2 and 1 in cell A3. Select both cells, then drag
+the small square at the bottom right corner of the selection down to row
+22. You should now have years 0 through 20.</p></li>
+<li><p>Type the initial herd size, 250, in cell B2.</p></li>
+<li><p>In cell B3 we want next year’s herd, which is last year’s herd
+times <span class="math inline">\(\lambda\)</span>. Type
+<code>=B2*E3</code> and hit enter. It should match the herd size you
+worked out by hand for next spring.</p></li>
+<li><p>Now select cell B3 and drag its small square down to row 22 to
+copy the formula to the other years.</p></li>
+<li><p>What happened? The herd has dropped to zero! Click on cell B4 to
+see the formula that was copied there. It reads <code>=B3*E4</code>. The
+<code>B3</code> part is what we want: the herd size from the previous
+year. But <code>E4</code> is an empty cell. When you copy a formula
+down, the spreadsheet shifts <em>every</em> cell reference down a row.
+We like that for the herd size, but <span
+class="math inline">\(\lambda\)</span> always lives in cell E3.</p></li>
+<li><p>To pin a reference in place, put dollar signs in it. Go back to
+cell B3 and change the formula to <code>=B2*$E$3</code>. Then copy it
+down to row 22 again.</p></li>
+<li><p>Check your model against your work from part 1: years 1 to 3
+should match the table you filled in by hand.</p></li>
+</ol>
+<p>NOTE: you can format the cells in column B to show whole numbers (in
+Excel: select column B &gt;&gt; Format Cells &gt;&gt; Number &gt;&gt;
+Decimal places = 0).</p>
+<ol start="11" style="list-style-type: decimal">
+<li>Make a plot of the herd over time. Select both columns of data and
+insert a <em>scatter plot</em> (with lines). Change the birth rate in
+cell E1 and watch the data and the plot update, then set it back to
+0.24.</li>
+</ol>
+<p><strong>1a.</strong> [numeric] How many horses are in the herd in
+year 15?</p>
+<p><strong>1b.</strong> [image upload] Upload your figure of herd size
+over 20 years. It needs a label on each axis and a title that says what
+the figure shows. (AI encouraged: if you are not sure how to add or
+format these in your spreadsheet software, an AI tool is a good way to
+find out.)</p>
+<p><strong>1c.</strong> [numeric] Fertility control: change the birth
+rate to 0.14. In which year does the herd first exceed the management
+target of 500 horses? (Set the birth rate back to 0.24 when you are
+done.)</p>
+</div>
+<div id="exercise-2-the-herd-in-insightmaker" class="section level3">
+<h3>Exercise 2: the herd in InsightMaker</h3>
+<p><strong>AI discouraged.</strong></p>
+<p>You should already have a free <a
+href="https://insightmaker.com/">InsightMaker</a> account.</p>
+<ol style="list-style-type: decimal">
+<li><p>Create a new Insight (model) and clear the demo model so you have
+a blank canvas. Save it with a name like “Lab 1 wild horses”.</p></li>
+<li><p>Add a [Stock] named <em>Herd</em>. Set its initial value to 250.
+In the stock’s settings, make sure the stock is not allowed to go
+negative.</p></li>
+<li><p>Draw a [Flow] into <em>Herd</em> and name it <em>Births</em>.
+Draw a [Flow] out of <em>Herd</em> and name it <em>Deaths</em>.</p></li>
+<li><p>Add two [Variables] named <em>Birth rate</em> and <em>Death
+rate</em>, with values 0.24 and 0.04. Draw a [Link] from <em>Birth
+rate</em> to <em>Births</em> and a [Link] from <em>Death rate</em> to
+<em>Deaths</em>.</p></li>
+<li><p>Set the flow rate of <em>Births</em> to
+<code>[Birth rate] * [Herd]</code> and the flow rate of <em>Deaths</em>
+to <code>[Death rate] * [Herd]</code>.</p></li>
+</ol>
+<p>Can you already see the feedback loop in your diagram? (Just a
+thought question, not part of what you hand in!)</p>
+<ol start="6" style="list-style-type: decimal">
+<li><p>Open the simulation settings. Set the time units to years, the
+simulation length to 20 and the time step to 1. For the simulation
+algorithm choose the Euler method (it takes one simple step per time
+step, which is what we want for a herd that foals once a year).</p></li>
+<li><p>Run the simulation. Look at the table of results as well as the
+plot. Your model should match your spreadsheet in every year. If it
+doesn’t, find out why before you go on!</p></li>
+<li><p>Turn on the value slider for <em>Birth rate</em> and <em>Death
+rate</em> (in each variable’s settings), with a minimum of 0, a maximum
+of 1 and a step of 0.01. Now you can change the rates from the panel at
+the side of the canvas. Try a few values, re-running the simulation each
+time, then set them back to 0.24 and 0.04.</p></li>
+<li><p>Make your Insight public (in the sharing settings) so that your
+instructors can open it, and copy its web address.</p></li>
+</ol>
+<p><strong>2a.</strong> [InsightMaker link] Paste the link to your
+model.</p>
+<p><strong>2b.</strong> [short text] Starting from the model you just
+submitted, describe two different ways to make the herd neither grow nor
+decline by moving only one slider. Give the slider and the value for
+each.</p>
+<p><strong>Clone your Insight before you go on</strong> (so the model
+you linked in 2a doesn’t change). Always clone an Insight after you have
+submitted a link to it!</p>
+<p>In your cloned model, add a gather: draw a second [Flow] out of
+<em>Herd</em>, name it <em>Removals</em>, and set its flow rate to the
+number of horses per year that you worked out in part 1 (the number of
+removals that holds a herd of 250 steady). Run the model to check that
+the herd now holds steady at 250.</p>
+<p>But aerial surveys are never perfect. Suppose the survey missed a few
+horses, or counted a few twice.</p>
+<p><strong>2c.</strong> [two numeric answers] Keep removing the same
+number of horses per year. (i) If there were really 260 horses at the
+start, how many horses are in the herd in year 20? (ii) If there were
+really 240 horses at the start, in which year does the herd first reach
+zero?</p>
+<p><strong>2d.</strong> [short text, 2 or 3 sentences] What do your
+answers to 2c tell you about a policy of removing a fixed number of
+horses every year? Suggest a removal rule that would not have this
+problem.</p>
+</div>
+<div id="exercise-3-check-your-work-against-an-ai"
+class="section level3">
+<h3>Exercise 3: check your work against an AI</h3>
+<p><strong>AI encouraged.</strong></p>
+<p>Ask an AI tool (ChatGPT, Claude, Gemini, Copilot or similar; the free
+versions are fine) to project this herd: 250 horses, 0.24 foals per
+horse per year, 4% dying each year, births and deaths once a year, for
+15 years. Compare its answer for year 15 with your own answer to 1a.</p>
+<p><strong>3.</strong> [short text] Which tool did you use, and what did
+it say the herd size would be in year 15? Did it match your answer? If
+not, who was wrong, and how did you figure that out?</p>
+<p>If you don’t have access to an AI tool, or would rather not use one,
+check your answer to 1a with the equation <span
+class="math inline">\(N_t = N_0 \cdot \lambda^{t}\)</span> and your
+calculator instead, and say that is what you did. It earns the same
+credit.</p>
+</div>
+<div id="for-graduate-students-nres-670" class="section level3">
+<h3>For graduate students (NRES 670)</h3>
+<p><strong>4.</strong> [short text or image upload] In exercise 2, a
+fixed number of removals each year held a herd of 250 steady. For a herd
+with growth multiplier <span class="math inline">\(\lambda\)</span> and
+a fixed removal of <span class="math inline">\(H\)</span> horses per
+year, derive an expression for the herd size <span
+class="math inline">\(N^*\)</span> at which the herd holds steady. Then
+explain, in two or three sentences, why a herd that starts slightly
+above or below <span class="math inline">\(N^*\)</span> moves away from
+it rather than back toward it.</p>
+</div>
+</div>
+<div id="checklist-for-lab-1" class="section level2">
+<h2>Checklist for Lab 1</h2>
+<ul>
+<li>Part 1: your own paper sheet, handed in during lab.</li>
+<li>Part 2, on WebCampus, by the start of next week’s lab:
+<ul>
+<li>1a (number), 1b (figure), 1c (number)</li>
+<li>2a (link to a public Insight), 2b (short text), 2c (two numbers), 2d
+(short text)</li>
+<li>3 (short text)</li>
+<li>4 (NRES 670 only)</li>
+</ul></li>
+</ul>
+<p><strong>Before the next lab:</strong> install <a
+href="https://cran.r-project.org/">R</a> and <a
+href="https://posit.co/download/rstudio-desktop/">RStudio</a> on your
+laptop (both are free; install R first). We will use them in Lab 2.</p>
+</div>
+
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = true;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

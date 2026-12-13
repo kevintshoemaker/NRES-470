@@ -1,0 +1,139 @@
+---
+title: "Lab 1: exponential growth of a wild horse herd"
+author: "NRES 470/670"
+date: "Spring 2027"
+output:
+  html_document:
+    theme: spacelab
+    toc: yes
+    toc_float: yes
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+In this lab you will build your first real population model three ways: by hand, in a spreadsheet, and in InsightMaker. The model is the same each time. If the three versions agree, you can be fairly sure you built it right!
+
+## Background
+
+Wild horses have no natural predators over most of Nevada, and their herds grow fast. The Bureau of Land Management (BLM) reports that herds can grow by up to 20 percent a year and can double about every four years. In March 2026 the BLM estimated that Nevada's public lands held about 42,600 wild horses and burros, against a statewide management target (the "appropriate management level") of about 12,800. Managers have two main tools: fertility control (darting mares with a contraceptive vaccine) and gathers (rounding up horses and removing them from the range). You can read more on the BLM's [wild horse and burro program](https://www.blm.gov/programs/wild-horse-and-burro) pages.
+
+We will follow one herd area. An aerial survey this spring counted **250 horses**. Each year there are **0.24 foals born per horse** ($b_d = 0.24$) and **4% of the horses die** ($d_d = 0.04$). The management target for this herd area is no more than 500 horses.
+
+Horses foal in the spring, so we will treat this as a population with *discrete* growth, one step per year. Everything you need is in the "Discrete population growth" section of the [exponential growth](exponential_growth.html) page. The two equations we will lean on are:
+
+$$N_{t+1}=\lambda \cdot N_t \qquad \text{where } \lambda = 1 + r_d = 1 + b_d - d_d$$
+
+$$N_t = N_0 \cdot \lambda^{t}$$
+
+## How this lab works
+
+**Part 1 (in lab, on paper).** Laptops closed and phones away: you need a pen and a calculator. You will get a printed sheet. You start on your own, then compare answers with your lab group and finish the sheet together. Everyone hands in their own sheet.
+
+**Part 2 (on a computer, due at the start of next week's lab).** Once everyone in your group has handed in part 1, open a laptop and get started on part 2 together. Finish it on your own time and submit your answers on WebCampus. You are welcome to work with your group, but everyone submits their own answers, their own spreadsheet figure and a link to their own InsightMaker model.
+
+Each exercise in part 2 is labeled **AI discouraged** or **AI encouraged**. Where AI is discouraged, the exercise is practice for something you will need to do yourself on an exam and in your final project, so asking a chatbot to do it for you defeats the purpose.
+
+## Part 2
+
+### Exercise 1: the herd in a spreadsheet
+
+**AI discouraged** for building the spreadsheet and answering the questions. **AI encouraged** for formatting the figure in 1b.
+
+Use Excel, Google Sheets or whatever spreadsheet software you like.
+
+1. Open a blank spreadsheet. Type the labels `Year` in cell A1 and `Horses` in cell B1.
+
+2. We need somewhere to keep the model's parameters. Type the labels `birth rate`, `death rate` and `lambda` in cells D1, D2 and D3. Type the values 0.24 and 0.04 in cells E1 and E2.
+
+3. In cell E3, compute $\lambda$ from the two rates with a formula. Formulas in a spreadsheet start with an equals sign: type `=1+E1-E2` and hit enter. The cell should now show 1.2.
+
+4. Type 0 in cell A2 and 1 in cell A3. Select both cells, then drag the small square at the bottom right corner of the selection down to row 22. You should now have years 0 through 20.
+
+5. Type the initial herd size, 250, in cell B2.
+
+6. In cell B3 we want next year's herd, which is last year's herd times $\lambda$. Type `=B2*E3` and hit enter. It should match the herd size you worked out by hand for next spring.
+
+7. Now select cell B3 and drag its small square down to row 22 to copy the formula to the other years.
+
+8. What happened? The herd has dropped to zero! Click on cell B4 to see the formula that was copied there. It reads `=B3*E4`. The `B3` part is what we want: the herd size from the previous year. But `E4` is an empty cell. When you copy a formula down, the spreadsheet shifts *every* cell reference down a row. We like that for the herd size, but $\lambda$ always lives in cell E3.
+
+9. To pin a reference in place, put dollar signs in it. Go back to cell B3 and change the formula to `=B2*$E$3`. Then copy it down to row 22 again.
+
+10. Check your model against your work from part 1: years 1 to 3 should match the table you filled in by hand.
+
+NOTE: you can format the cells in column B to show whole numbers (in Excel: select column B >> Format Cells >> Number >> Decimal places = 0).
+
+11. Make a plot of the herd over time. Select both columns of data and insert a *scatter plot* (with lines). Change the birth rate in cell E1 and watch the data and the plot update, then set it back to 0.24.
+
+**1a.** [numeric] How many horses are in the herd in year 15?
+
+**1b.** [image upload] Upload your figure of herd size over 20 years. It needs a label on each axis and a title that says what the figure shows. (AI encouraged: if you are not sure how to add or format these in your spreadsheet software, an AI tool is a good way to find out.)
+
+**1c.** [numeric] Fertility control: change the birth rate to 0.14. In which year does the herd first exceed the management target of 500 horses? (Set the birth rate back to 0.24 when you are done.)
+
+### Exercise 2: the herd in InsightMaker
+
+**AI discouraged.**
+
+You should already have a free [InsightMaker](https://insightmaker.com/) account.
+
+1. Create a new Insight (model) and clear the demo model so you have a blank canvas. Save it with a name like "Lab 1 wild horses".
+
+2. Add a [Stock] named *Herd*. Set its initial value to 250. In the stock's settings, make sure the stock is not allowed to go negative.
+
+3. Draw a [Flow] into *Herd* and name it *Births*. Draw a [Flow] out of *Herd* and name it *Deaths*.
+
+4. Add two [Variables] named *Birth rate* and *Death rate*, with values 0.24 and 0.04. Draw a [Link] from *Birth rate* to *Births* and a [Link] from *Death rate* to *Deaths*.
+
+5. Set the flow rate of *Births* to `[Birth rate] * [Herd]` and the flow rate of *Deaths* to `[Death rate] * [Herd]`.
+
+Can you already see the feedback loop in your diagram? (Just a thought question, not part of what you hand in!)
+
+6. Open the simulation settings. Set the time units to years, the simulation length to 20 and the time step to 1. For the simulation algorithm choose the Euler method (it takes one simple step per time step, which is what we want for a herd that foals once a year).
+
+7. Run the simulation. Look at the table of results as well as the plot. Your model should match your spreadsheet in every year. If it doesn't, find out why before you go on!
+
+8. Turn on the value slider for *Birth rate* and *Death rate* (in each variable's settings), with a minimum of 0, a maximum of 1 and a step of 0.01. Now you can change the rates from the panel at the side of the canvas. Try a few values, re-running the simulation each time, then set them back to 0.24 and 0.04.
+
+9. Make your Insight public (in the sharing settings) so that your instructors can open it, and copy its web address.
+
+**2a.** [InsightMaker link] Paste the link to your model.
+
+**2b.** [short text] Starting from the model you just submitted, describe two different ways to make the herd neither grow nor decline by moving only one slider. Give the slider and the value for each.
+
+**Clone your Insight before you go on** (so the model you linked in 2a doesn't change). Always clone an Insight after you have submitted a link to it!
+
+In your cloned model, add a gather: draw a second [Flow] out of *Herd*, name it *Removals*, and set its flow rate to the number of horses per year that you worked out in part 1 (the number of removals that holds a herd of 250 steady). Run the model to check that the herd now holds steady at 250.
+
+But aerial surveys are never perfect. Suppose the survey missed a few horses, or counted a few twice.
+
+**2c.** [two numeric answers] Keep removing the same number of horses per year. (i) If there were really 260 horses at the start, how many horses are in the herd in year 20? (ii) If there were really 240 horses at the start, in which year does the herd first reach zero?
+
+**2d.** [short text, 2 or 3 sentences] What do your answers to 2c tell you about a policy of removing a fixed number of horses every year? Suggest a removal rule that would not have this problem.
+
+### Exercise 3: check your work against an AI
+
+**AI encouraged.**
+
+Ask an AI tool (ChatGPT, Claude, Gemini, Copilot or similar; the free versions are fine) to project this herd: 250 horses, 0.24 foals per horse per year, 4% dying each year, births and deaths once a year, for 15 years. Compare its answer for year 15 with your own answer to 1a.
+
+**3.** [short text] Which tool did you use, and what did it say the herd size would be in year 15? Did it match your answer? If not, who was wrong, and how did you figure that out?
+
+If you don't have access to an AI tool, or would rather not use one, check your answer to 1a with the equation $N_t = N_0 \cdot \lambda^{t}$ and your calculator instead, and say that is what you did. It earns the same credit.
+
+### For graduate students (NRES 670)
+
+**4.** [short text or image upload] In exercise 2, a fixed number of removals each year held a herd of 250 steady. For a herd with growth multiplier $\lambda$ and a fixed removal of $H$ horses per year, derive an expression for the herd size $N^*$ at which the herd holds steady. Then explain, in two or three sentences, why a herd that starts slightly above or below $N^*$ moves away from it rather than back toward it.
+
+## Checklist for Lab 1
+
+* Part 1: your own paper sheet, handed in during lab.
+* Part 2, on WebCampus, by the start of next week's lab:
+    + 1a (number), 1b (figure), 1c (number)
+    + 2a (link to a public Insight), 2b (short text), 2c (two numbers), 2d (short text)
+    + 3 (short text)
+    + 4 (NRES 670 only)
+
+**Before the next lab:** install [R](https://cran.r-project.org/) and [RStudio](https://posit.co/download/rstudio-desktop/) on your laptop (both are free; install R first). We will use them in Lab 2.
