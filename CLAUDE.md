@@ -32,7 +32,8 @@ each spring.
   are the main materials. Other readings are assigned on WebCampus
   (Canvas). Don't link to third-party copies of books.
 - **Software students use:** InsightMaker (web-based systems models),
-  Excel or Google Sheets, R, and Top Hat for in-class questions.
+  Excel or Google Sheets, and R. Top Hat was dropped for 2027; printed
+  weekly handouts replace it.
 - **Schedule (Spring 2027, instructor, Dec. 5, 2026):** Monday and
   Wednesday lectures at 10am (50 min), Friday lab 3 to 5:45pm, all in
   FA 337. Instructor office hours as in 2026 (Wed. 11am to noon, FA
@@ -713,6 +714,23 @@ Assumptions above that have not been confirmed:
 # Development status (update at the end of each thread)
 
 Snapshot: Sun., Dec. 13, 2026.
+
+- **Site-wide changes from the planning thread (Dec. 10 to 13, all
+  committed and pushed to `redesign-2027`, through `9a8a3bf`):**
+  syllabus grading scheme and PDF with the "Schedule and syllabus"
+  menu; no required textbook (Gotelli as reference, Stevens online
+  book optional); widget helper and the first widget (Lambda slider,
+  stair steps) on `exponential_growth`, with a paragraph saying the
+  discrete and continuous models are both simplifications; license
+  file, page footer and syllabus section. Details are under "Project
+  context" and "The website". The instructor has not yet read the
+  new syllabus wording. To-do notes asking for the same license were
+  left in the NRES 746 and NRES 701A `CLAUDE.md` files at the
+  instructor's request (uncommitted there).
+- **Open from that thread:** drop the final and the lowest midterm,
+  or keep the optional final (instructor undecided); whether Gotelli
+  chapters can be posted on WebCampus (ask the library; the schedule
+  still lists them as readings); credits for third-party images.
 
 - **Kick-off lecture redesigned (instructor, Dec. 13, after the first
   build):** the course opens with the role of models, not with
