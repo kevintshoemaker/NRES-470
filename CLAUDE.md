@@ -132,6 +132,47 @@ Pages serves the `gh-pages` branch; `master` is not the working branch.
   "Schedule and syllabus" dropdown: course schedule, syllabus web
   page, syllabus PDF. On Dec. 10 only `index.html` and `schedule.html`
   were re-rendered; the other pages' navbars were patched in place.
+- **Widgets (instructor, Dec. 13, 2026):** same convention as NRES 746
+  and NRES 701A. Each interactive widget is a standalone HTML/JavaScript
+  file in `widgets/`, placed by an R chunk that calls
+  `widget("name.html")`, so running that chunk in RStudio opens the
+  widget in the Viewer. Never put a widget in a `{=html}` raw block.
+  Plain JavaScript, no Shiny (no server on GitHub Pages).
+  - The helper `_widget.R` is at the repo root (copied Dec. 13 from
+    the NRES 701A repo, paths adjusted). `source("_widget.R")` in the
+    page's setup chunk. First widget, to use as the model:
+    `widgets/lambda_growth.html` on `exponential_growth` (one slider
+    for Lambda, the bighorn example, fixed axes so curves can be
+    compared; wrapper class `w470exp`, ids prefixed `exp-`). Built
+    Dec. 13, not yet seen by the instructor or committed.
+  - **Widget or InsightMaker? (instructor, Dec. 13, 2026):** a simple
+    demo that illustrates one specific learning objective is an
+    embedded widget; a more complex demo with many sliders is an
+    InsightMaker model.
+  - Use them wherever one helps illustrate a key point, for lecture
+    and for students to try outside class. Keep each one simple: one
+    clear point and only the controls that point needs.
+  - A widget that shows numbers computed on the page gets them from the
+    page's own R code: `widget("name.html", data = d)` writes `d` into
+    the page as JSON and the widget reads `window.widgetData["name"]`.
+  - Scope each widget's CSS under a wrapper class and prefix its element
+    ids, so several widgets can share a page.
+- **Hidden "where to land" notes (instructor, Dec. 13, 2026; as in
+  NRES 746 and NRES 701A):** right under each discussion question or
+  in-page prompt on a topic page, a ```` ```{asis, echo=FALSE} ````
+  chunk holds a *Land:* note with the points the discussion should
+  reach. The instructor reads and edits them in the `.Rmd` when
+  rewriting or judging a question, without opening the instructor
+  guide; they never reach the HTML.
+  - Never use `<!-- -->` comments for this: they end up in the public
+    HTML source.
+  - The `.Rmd` is in the public repo, so the notes can be found on
+    GitHub. Keep answers that must stay private (lab and exam keys)
+    out of them.
+  - The Box instructor guide keeps its own copy. When a question
+    changes, update its hidden note and flag the guide.
+  - After rendering, check that "Land:" does not appear in the page's
+    HTML.
 - **Year roll-over:** pages carry "Spring 2026" in their YAML and the
   syllabus has 2026 dates, TA and Top Hat join code. Updating these for
   2027 is part of the first threads.
@@ -144,7 +185,7 @@ not one page per week as in NRES 746. A topic can span more or less
 than a week.
 
 **Page names (instructor, Dec. 13, 2026):** rebuilt pages are named by
-topic, with no numbers (`systems_thinking.Rmd`, `exponential_growth.Rmd`;
+topic, with no numbers (`why_models.Rmd`, `exponential_growth.Rmd`;
 labs as `lab_<topic>.Rmd`, with the lab number only in the title, the
 navbar and the schedule). When a topic page or lab has been fully
 rebuilt from the legacy page, the legacy `.Rmd` and `.html` move to
@@ -219,7 +260,7 @@ are page names, not weeks.
 
 | Weeks | Topic | Lecture pages | Lab | Gotelli |
 |:------|:-------------------------------|:---------------------|:-----------------------------|:------|
-| 1-2 | Course intro; systems thinking; what a population is; exponential growth | `systems_thinking`, `exponential_growth` (rebuilt Dec. 13 from `INTRO`, `LECTURE1`, `LECTURE2`) | Lab 1 (`lab_exponential_growth`: by hand, spreadsheet, InsightMaker); Lab 2 (R, discrete and continuous growth; still the old `LAB1` page) | Ch. 1 |
+| 1-2 | Course intro; why we model populations; what a population is; exponential growth | `why_models`, `exponential_growth` (rebuilt Dec. 13 from `INTRO`, `LECTURE1`, `LECTURE2`) | Lab 1 (`lab_exponential_growth`: by hand, spreadsheet, InsightMaker); Lab 2 (R, discrete and continuous growth; still the old `LAB1` page) | Ch. 1 |
 | 3-4 | Malthus and limits to growth; density dependence and logistic growth; Allee effects (passenger pigeon) | `LECTURE3`, `LECTURE4`, `LECTURE5` | Lab 2: density dependence, maximum sustainable yield (anchovy) | Ch. 2 |
 | 5-7 | Age structure and life tables; matrix population models (teasel, loggerhead) | `LECTURE6`, `LECTURE7` | Lab 3: life tables and age-structured models; Lab 4: matrix models in R and InsightMaker | Ch. 3 |
 | 8 | Review and Midterm 1 | | Lab 5: stochasticity and uncertainty | |
@@ -361,6 +402,14 @@ NRES 746 and NRES 701A CLAUDE.md files):
   model tells us" or "feedback drives".
 - **Don't announce what's coming:** no "This tells you two things:",
   "The answer is to...", "Here's the key:". Give the content.
+- **No pointer sentences.** These are short sentences that only promise
+  an explanation is coming: "The dot colors show why." "Here's the
+  catch." "The figure tells the story." "That's where density dependence comes in."
+  Delete the sentence and start with the explanation itself. If a
+  figure or widget carries the point, tell the reader what to look at
+  and what they will see: "The curve flattens near 500: births and deaths balance there." Two checks: the sentence can be deleted
+  with nothing lost, or it ends on a bare "why", "how" or "what
+  happens".
 - **Links to other topics are where the AI sound piles up.** Say
   concretely what the link is, once, or leave it out. Avoid connective
   metaphors: bridge, lens, toolkit, map, language, "builds on".
@@ -654,9 +703,40 @@ Assumptions above that have not been confirmed:
 
 Snapshot: Sun., Dec. 13, 2026.
 
-- **Week 1 built (Dec. 13; not yet read by the instructor, not
-  committed):**
-  - Repo: `systems_thinking.Rmd` (course intro, stocks and flows,
+- **Kick-off lecture redesigned (instructor, Dec. 13, after the first
+  build):** the course opens with the role of models, not with
+  systems thinking. `systems_thinking` was renamed `why_models`
+  ("Why model populations?"). Arc: a management question and a gut
+  guess; nature is complicated (short; lynx-hare kept, Lorenz and the
+  emergent-property question cut); a model is a simplification on
+  purpose; one model written four ways (words, stock-flow diagram,
+  equation, simulation), with a plain case for both math and
+  simulation; a straight-line model fitted to early whooping crane
+  counts and compared with the later data; "all models are wrong"
+  with two kinds of usefulness (understanding, and parameters as
+  dials for management); the course as a chain of models, each fixing
+  what the last left out. The instructor liked the idea of opening
+  later units with "what does our current model get wrong?" (Claude's
+  suggestion, not yet a rule). No InsightMaker build in lecture 1.
+  - Data: winter counts of the Aransas-Wood Buffalo whooping crane
+    flock, 1938 to 2014, in `data/whooping_cranes.csv` (typed from the
+    International Crane Foundation's "Historic whooping crane numbers",
+    which credits the Recovery Team; year = start of winter). The
+    model uses 1940 and 1960 (26 to 36, so 0.5 cranes a year) and
+    predicts 61 for 2010 against a count of 278; other fitting windows
+    miss about as badly. The same series can serve week 2 (about 3.4%
+    a year, 1940 to 2010).
+  - Tried first and dropped the same day (instructor agreed): the
+    Yellowstone grizzly series (`grizzly` in the R package `popbio`,
+    1959 to 1997). Over the recovery years a straight line fits about
+    as well as a curve and the result depends on the starting year.
+    Keep it for the stochasticity and PVA weeks.
+  - The week 1 handout, key and guide in Box were rewritten to match.
+    Not committed.
+- **Week 1 built (Dec. 13; committed as `37dd25e`; later the same day
+  the lecture page was redesigned, see above):**
+  - Repo: `systems_thinking.Rmd` (since renamed `why_models.Rmd`; at
+    first: course intro, stocks and flows,
     emergent properties, paper moose exercise), `exponential_growth.Rmd`
     (week 2's topic, drafted now because Lab 1 opens with a
     mini-lecture from its notation and discrete-growth sections; its
@@ -682,8 +762,8 @@ Snapshot: Sun., Dec. 13, 2026.
     the weekly handout is scored 0 to 2 for completion; wild horses as
     the Lab 1 species (BLM figures checked Dec. 13: growth up to 20% a
     year, doubling about every four years, Nevada 42,572 animals on
-    March 1, 2026 against a maximum AML of 12,811); moose for the
-    week 1 exercise with made-up numbers (NDOW's site gives no count).
+    March 1, 2026 against a maximum AML of 12,811); (the moose exercise first used in
+    week 1 was replaced by the whooping crane data).
   - Not checked: the InsightMaker steps on the new pages (building a
     model needs a sign-in; the old screenshots `IM1` to `IM3` were
     dropped). The WebCampus quiz for Lab 1 part 2 is not set up.

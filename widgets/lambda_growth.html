@@ -1,0 +1,105 @@
+<div class="w470exp" id="exp-widget">
+<style>
+.w470exp { max-width: 680px; margin: 1em 0 1.5em; font-family: inherit; }
+.w470exp .exp-control { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+.w470exp label { font-size: 17px; font-weight: bold; color: #2c3e50; margin: 0; }
+.w470exp input[type="range"] { flex: 1 1 260px; min-width: 200px; }
+.w470exp svg { width: 100%; height: auto; display: block; }
+.w470exp .exp-axis text { font-size: 14px; fill: #333; }
+.w470exp .exp-axis line { stroke: #ddd; }
+.w470exp .exp-axis .exp-frame { stroke: #333; }
+.w470exp .exp-title { font-size: 15px; fill: #333; text-anchor: middle; }
+.w470exp .exp-start { stroke: #777; stroke-width: 1.5; stroke-dasharray: 6 5; }
+.w470exp .exp-start-label { font-size: 14px; fill: #555; }
+.w470exp .exp-line { fill: none; stroke: #a0522d; stroke-width: 2.5; }
+.w470exp .exp-dot { fill: #a0522d; stroke: #fff; stroke-width: 1; }
+.w470exp .exp-off { font-size: 14px; fill: #a0522d; text-anchor: end; }
+.w470exp .exp-result { font-size: 18px; margin: 6px 0 0; min-height: 2.8em; }
+</style>
+<div class="exp-control">
+  <label for="exp-lambda">Lambda (&lambda;) = <span id="exp-lambda-value">1.15</span></label>
+  <input type="range" id="exp-lambda" min="0.85" max="1.25" step="0.01" value="1.15">
+</div>
+<svg id="exp-svg" viewBox="0 0 680 400" role="img"
+     aria-label="Number of bighorn sheep over 15 years for the chosen value of lambda"></svg>
+<p class="exp-result" id="exp-result" aria-live="polite"></p>
+<script>
+(function () {
+  // Discrete exponential growth, N_t = N_0 * lambda^t (Eq. 13 on the page),
+  // for the bighorn sheep example: 40 sheep released, followed for 15 years.
+  var N0 = 40, YEARS = 15, YMAX = 350;
+  var NS = "http://www.w3.org/2000/svg";
+  var svg = document.getElementById("exp-svg");
+  var slider = document.getElementById("exp-lambda");
+  var W = 680, left = 70, right = 660, top = 20, bottom = 340;
+
+  function el(name, attrs, parent, text) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    (parent || svg).appendChild(e);
+    return e;
+  }
+  function x(t) { return left + (right - left) * t / YEARS; }
+  function y(n) { return bottom - (bottom - top) * n / YMAX; }
+
+  // Axes and grid (drawn once)
+  var axis = el("g", { "class": "exp-axis" });
+  for (var n = 0; n <= YMAX; n += 50) {
+    el("line", { x1: left, x2: right, y1: y(n), y2: y(n) }, axis);
+    el("text", { x: left - 8, y: y(n) + 5, "text-anchor": "end" }, axis, n);
+  }
+  for (var t = 0; t <= YEARS; t += 5) {
+    el("text", { x: x(t), y: bottom + 20, "text-anchor": "middle" }, axis, t);
+  }
+  el("line", { "class": "exp-frame", x1: left, x2: right, y1: bottom, y2: bottom }, axis);
+  el("line", { "class": "exp-frame", x1: left, x2: left, y1: top, y2: bottom }, axis);
+  el("text", { "class": "exp-title", x: (left + right) / 2, y: bottom + 45 }, svg, "Time (years)");
+  el("text", { "class": "exp-title", x: 18, y: (top + bottom) / 2,
+               transform: "rotate(-90 18 " + (top + bottom) / 2 + ")" }, svg, "Number of sheep (N)");
+
+  // The starting herd, for comparison
+  el("line", { "class": "exp-start", x1: left, x2: right, y1: y(N0), y2: y(N0) });
+  el("text", { "class": "exp-start-label", x: right - 4, y: y(N0) - 6, "text-anchor": "end" },
+     svg, "40 sheep released");
+
+  // The curve is clipped where it leaves the chart
+  var clip = el("clipPath", { id: "exp-clip" }, el("defs", {}));
+  el("rect", { x: left, y: top - 6, width: right - left + 8, height: bottom - top + 12 }, clip);
+  var curve = el("g", { "clip-path": "url(#exp-clip)" });
+  var line = el("polyline", { "class": "exp-line" }, curve);
+  var dots = [];
+  for (var i = 0; i <= YEARS; i++) dots.push(el("circle", { "class": "exp-dot", r: 5 }, curve));
+  var off = el("text", { "class": "exp-off", x: right - 4, y: top + 14 }, svg, "");
+
+  function draw() {
+    var lambda = parseFloat(slider.value), pts = [], n;
+    for (var i = 0; i <= YEARS; i++) {
+      // Stair steps: flat through the year, then a jump at the yearly count
+      if (i > 0) pts.push(x(i) + "," + y(n));
+      n = N0 * Math.pow(lambda, i);
+      pts.push(x(i) + "," + y(n));
+      dots[i].setAttribute("cx", x(i));
+      dots[i].setAttribute("cy", y(n));
+    }
+    line.setAttribute("points", pts.join(" "));
+    off.textContent = n > YMAX ? "the herd grows off the chart" : "";
+
+    document.getElementById("exp-lambda-value").textContent = lambda.toFixed(2);
+    var pct = Math.round(Math.abs(lambda - 1) * 100);
+    var n10 = Math.round(N0 * Math.pow(lambda, 10)), n15 = Math.round(N0 * Math.pow(lambda, 15));
+    var msg;
+    if (pct === 0) {
+      msg = "Births equal deaths, so the herd stays at 40 sheep.";
+    } else {
+      msg = "The herd " + (lambda > 1 ? "grows" : "shrinks") + " by " + pct +
+            "% each year. The 40 sheep become " + n10 + " after 10 years and " +
+            n15 + " after 15 years.";
+    }
+    document.getElementById("exp-result").textContent = msg;
+  }
+  slider.addEventListener("input", draw);
+  draw();
+})();
+</script>
+</div>

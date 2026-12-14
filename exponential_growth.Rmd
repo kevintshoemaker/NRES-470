@@ -11,6 +11,7 @@ output:
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
+source("_widget.R")   # widget(): places a widget from widgets/ in the page (or the RStudio Viewer)
 ```
 
 ![](figures/Human_population_growth_from_1800_to_2000.png){width=50%}
@@ -79,7 +80,7 @@ A reinforcing, or **positive feedback** (often called a 'vicious circle') leads 
 
 A **negative feedback** is stabilizing, leading to regulated systems (and homeostasis in organismal biology!). We'll talk more about negative feedbacks in populations soon enough (population regulation).
 
-In our [moose model](systems_thinking.html) there was no feedback: the same number of calves was born every year no matter how many moose there were, so the population grew in a straight line.
+In our [first whooping crane model](why_models.html) there was no feedback: the same number of cranes was added every year no matter how many cranes there were, so the population grew in a straight line.
 
 **Question:** What do the following have in common: snowball, people, rabbits, fire, bacteria, fleas, savings accounts, cancer?
 
@@ -99,7 +100,7 @@ If we ignore immigration and emigration, then the BIDE equation simplifies to:
 
 $$\Delta N = B - D \qquad \text{(Eq. 2)}$$
 
-Now let's focus on $B$ and $D$. The important thing to recognize is that the total number of births and deaths should get larger as the population size gets larger. That is, $B$ and $D$ are not *constant* (this is what was wrong with the moose model!). They change as the population size $N$ gets bigger or smaller.
+Now let's focus on $B$ and $D$. The important thing to recognize is that the total number of births and deaths should get larger as the population size gets larger. That is, $B$ and $D$ are not *constant* (this is what was wrong with our first whooping crane model!). They change as the population size $N$ gets bigger or smaller.
 
 How can we re-express this statement in terms of more fundamental properties of the population?
 
@@ -217,6 +218,14 @@ where $N_0$ is the initial abundance. So after 10 years we expect $40 \cdot 1.15
 
 **Question:** After how many years will there be more than 80 sheep (double the number released)? Use Eq. 13 and your calculator, and try a few values of $t$.
 
+### Try it: change Lambda
+
+Drag the slider to change $\lambda$ for the bighorn herd. Each dot is a yearly count, and the dashed line is the 40 sheep we released. A small change in $\lambda$ makes a big difference after 15 years: at 1.05 the herd about doubles, and at 1.15 there are about eight times as many sheep.
+
+```{r lambda-widget, echo=FALSE}
+widget("lambda_growth.html")
+```
+
 ## Continuous population growth
 
 Other populations (people, bacteria, feral hogs) reproduce year-round. A continuously growing population is always growing: no matter how small the time step, there is always some population growth during that time period.
@@ -252,6 +261,8 @@ $d=0.23$: "The population loses individuals at a rate of 23% per year, and the d
 $r_d=0.15$: "The population size one year from now will be exactly 15% higher than it is today"
 $r=0.15$: "The population is growing continuously at a rate of 15% per year". NOTE: you will not have exactly 15% more individuals one year later. In fact you will have 16.2% more, due to *compounding* (the population keeps growing within each year, and the individuals added in January are themselves reproducing by June).
 
+Both of these models are extreme simplifications! Very few wild populations are purely discrete or purely continuous. Many are somewhere in between: the births come in a pulse each spring, but the deaths are spread through the whole year. A real bighorn herd jumps up at lambing and then drifts down until the next spring, so it would look more like a sawtooth than a staircase or a smooth curve. We use the discrete model when we count a population once a year and want to know how it changes from one count to the next, and for most wildlife populations that is a good enough description.
+
 You can convert between Lambda ($\lambda$) and either kind of growth rate:
 
 | | Discrete growth | Continuous growth |
@@ -275,7 +286,7 @@ We will work through these on the weekly handout, with a calculator.
 
 ## Exponential growth in InsightMaker
 
-Here is how to turn the [moose model](systems_thinking.html) into a model with feedback. (We will do much more of this in lab.)
+Here is how to build a model with feedback, which our [first whooping crane model](why_models.html) did not have. (We will do much more of this in lab.)
 
 1. Open [InsightMaker](https://insightmaker.com/) and start a new model. Create a [Stock] and a [Flow] into it, and name them *Population* and *Births*. Set the initial value of the stock to 2.
 
@@ -283,7 +294,7 @@ Here is how to turn the [moose model](systems_thinking.html) into a model with f
 
 3. Open the equation for the *Births* flow and set it to `[Population] * [Birth rate]`. That is, the total inflow is the size of the stock multiplied by the per-capita rate.
 
-4. Run the simulation. Does it do what you would expect? How is the shape different from the moose model?
+4. Run the simulation. Does it do what you would expect? How is the shape different from the straight line of our first whooping crane model?
 
 **Question:** Recall the basic equation of exponential growth: $\Delta N = r \cdot N_t$. Which part of the equation matches which part of the InsightMaker model (stock, flow, variable)?
 

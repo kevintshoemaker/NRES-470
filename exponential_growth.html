@@ -348,7 +348,7 @@ div.tocify {
   </a>
   <ul class="dropdown-menu" role="menu">
     <li>
-      <a href="systems_thinking.html">Welcome; systems thinking</a>
+      <a href="why_models.html">Welcome; why model populations?</a>
     </li>
     <li>
       <a href="exponential_growth.html">Exponential growth</a>
@@ -563,9 +563,10 @@ insanely high numbers given enough time!</p>
 regulated systems (and homeostasis in organismal biology!). We’ll talk
 more about negative feedbacks in populations soon enough (population
 regulation).</p>
-<p>In our <a href="systems_thinking.html">moose model</a> there was no
-feedback: the same number of calves was born every year no matter how
-many moose there were, so the population grew in a straight line.</p>
+<p>In our <a href="why_models.html">first whooping crane model</a> there
+was no feedback: the same number of cranes was added every year no
+matter how many cranes there were, so the population grew in a straight
+line.</p>
 <p><strong>Question:</strong> What do the following have in common:
 snowball, people, rabbits, fire, bacteria, fleas, savings accounts,
 cancer?</p>
@@ -597,8 +598,9 @@ that the total number of births and deaths should get larger as the
 population size gets larger. That is, <span
 class="math inline">\(B\)</span> and <span
 class="math inline">\(D\)</span> are not <em>constant</em> (this is what
-was wrong with the moose model!). They change as the population size
-<span class="math inline">\(N\)</span> gets bigger or smaller.</p>
+was wrong with our first whooping crane model!). They change as the
+population size <span class="math inline">\(N\)</span> gets bigger or
+smaller.</p>
 <p>How can we re-express this statement in terms of more fundamental
 properties of the population?</p>
 <p>What about the <em>percent of the population that dies each year
@@ -738,6 +740,120 @@ than 80 sheep (double the number released)? Use Eq. 13 and your
 calculator, and try a few values of <span
 class="math inline">\(t\)</span>.</p>
 </div>
+<div id="try-it-change-lambda" class="section level3">
+<h3>Try it: change Lambda</h3>
+<p>Drag the slider to change <span
+class="math inline">\(\lambda\)</span> for the bighorn herd. Each dot is
+a yearly count, and the dashed line is the 40 sheep we released. A small
+change in <span class="math inline">\(\lambda\)</span> makes a big
+difference after 15 years: at 1.05 the herd about doubles, and at 1.15
+there are about eight times as many sheep.</p>
+<div class="w470exp" id="exp-widget">
+<style>
+.w470exp { max-width: 680px; margin: 1em 0 1.5em; font-family: inherit; }
+.w470exp .exp-control { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+.w470exp label { font-size: 17px; font-weight: bold; color: #2c3e50; margin: 0; }
+.w470exp input[type="range"] { flex: 1 1 260px; min-width: 200px; }
+.w470exp svg { width: 100%; height: auto; display: block; }
+.w470exp .exp-axis text { font-size: 14px; fill: #333; }
+.w470exp .exp-axis line { stroke: #ddd; }
+.w470exp .exp-axis .exp-frame { stroke: #333; }
+.w470exp .exp-title { font-size: 15px; fill: #333; text-anchor: middle; }
+.w470exp .exp-start { stroke: #777; stroke-width: 1.5; stroke-dasharray: 6 5; }
+.w470exp .exp-start-label { font-size: 14px; fill: #555; }
+.w470exp .exp-line { fill: none; stroke: #a0522d; stroke-width: 2.5; }
+.w470exp .exp-dot { fill: #a0522d; stroke: #fff; stroke-width: 1; }
+.w470exp .exp-off { font-size: 14px; fill: #a0522d; text-anchor: end; }
+.w470exp .exp-result { font-size: 18px; margin: 6px 0 0; min-height: 2.8em; }
+</style>
+<div class="exp-control">
+  <label for="exp-lambda">Lambda (&lambda;) = <span id="exp-lambda-value">1.15</span></label>
+  <input type="range" id="exp-lambda" min="0.85" max="1.25" step="0.01" value="1.15">
+</div>
+<svg id="exp-svg" viewBox="0 0 680 400" role="img"
+     aria-label="Number of bighorn sheep over 15 years for the chosen value of lambda"></svg>
+<p class="exp-result" id="exp-result" aria-live="polite"></p>
+<script>
+(function () {
+  // Discrete exponential growth, N_t = N_0 * lambda^t (Eq. 13 on the page),
+  // for the bighorn sheep example: 40 sheep released, followed for 15 years.
+  var N0 = 40, YEARS = 15, YMAX = 350;
+  var NS = "http://www.w3.org/2000/svg";
+  var svg = document.getElementById("exp-svg");
+  var slider = document.getElementById("exp-lambda");
+  var W = 680, left = 70, right = 660, top = 20, bottom = 340;
+
+  function el(name, attrs, parent, text) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    (parent || svg).appendChild(e);
+    return e;
+  }
+  function x(t) { return left + (right - left) * t / YEARS; }
+  function y(n) { return bottom - (bottom - top) * n / YMAX; }
+
+  // Axes and grid (drawn once)
+  var axis = el("g", { "class": "exp-axis" });
+  for (var n = 0; n <= YMAX; n += 50) {
+    el("line", { x1: left, x2: right, y1: y(n), y2: y(n) }, axis);
+    el("text", { x: left - 8, y: y(n) + 5, "text-anchor": "end" }, axis, n);
+  }
+  for (var t = 0; t <= YEARS; t += 5) {
+    el("text", { x: x(t), y: bottom + 20, "text-anchor": "middle" }, axis, t);
+  }
+  el("line", { "class": "exp-frame", x1: left, x2: right, y1: bottom, y2: bottom }, axis);
+  el("line", { "class": "exp-frame", x1: left, x2: left, y1: top, y2: bottom }, axis);
+  el("text", { "class": "exp-title", x: (left + right) / 2, y: bottom + 45 }, svg, "Time (years)");
+  el("text", { "class": "exp-title", x: 18, y: (top + bottom) / 2,
+               transform: "rotate(-90 18 " + (top + bottom) / 2 + ")" }, svg, "Number of sheep (N)");
+
+  // The starting herd, for comparison
+  el("line", { "class": "exp-start", x1: left, x2: right, y1: y(N0), y2: y(N0) });
+  el("text", { "class": "exp-start-label", x: right - 4, y: y(N0) - 6, "text-anchor": "end" },
+     svg, "40 sheep released");
+
+  // The curve is clipped where it leaves the chart
+  var clip = el("clipPath", { id: "exp-clip" }, el("defs", {}));
+  el("rect", { x: left, y: top - 6, width: right - left + 8, height: bottom - top + 12 }, clip);
+  var curve = el("g", { "clip-path": "url(#exp-clip)" });
+  var line = el("polyline", { "class": "exp-line" }, curve);
+  var dots = [];
+  for (var i = 0; i <= YEARS; i++) dots.push(el("circle", { "class": "exp-dot", r: 5 }, curve));
+  var off = el("text", { "class": "exp-off", x: right - 4, y: top + 14 }, svg, "");
+
+  function draw() {
+    var lambda = parseFloat(slider.value), pts = [], n;
+    for (var i = 0; i <= YEARS; i++) {
+      // Stair steps: flat through the year, then a jump at the yearly count
+      if (i > 0) pts.push(x(i) + "," + y(n));
+      n = N0 * Math.pow(lambda, i);
+      pts.push(x(i) + "," + y(n));
+      dots[i].setAttribute("cx", x(i));
+      dots[i].setAttribute("cy", y(n));
+    }
+    line.setAttribute("points", pts.join(" "));
+    off.textContent = n > YMAX ? "the herd grows off the chart" : "";
+
+    document.getElementById("exp-lambda-value").textContent = lambda.toFixed(2);
+    var pct = Math.round(Math.abs(lambda - 1) * 100);
+    var n10 = Math.round(N0 * Math.pow(lambda, 10)), n15 = Math.round(N0 * Math.pow(lambda, 15));
+    var msg;
+    if (pct === 0) {
+      msg = "Births equal deaths, so the herd stays at 40 sheep.";
+    } else {
+      msg = "The herd " + (lambda > 1 ? "grows" : "shrinks") + " by " + pct +
+            "% each year. The 40 sheep become " + n10 + " after 10 years and " +
+            n15 + " after 15 years.";
+    }
+    document.getElementById("exp-result").textContent = msg;
+  }
+  slider.addEventListener("input", draw);
+  draw();
+})();
+</script>
+</div>
+</div>
 </div>
 <div id="continuous-population-growth" class="section level2">
 <h2>Continuous population growth</h2>
@@ -808,6 +924,15 @@ continuously at a rate of 15% per year”. NOTE: you will not have exactly
 due to <em>compounding</em> (the population keeps growing within each
 year, and the individuals added in January are themselves reproducing by
 June).</p>
+<p>Both of these models are extreme simplifications! Very few wild
+populations are purely discrete or purely continuous. Many are somewhere
+in between: the births come in a pulse each spring, but the deaths are
+spread through the whole year. A real bighorn herd jumps up at lambing
+and then drifts down until the next spring, so it would look more like a
+sawtooth than a staircase or a smooth curve. We use the discrete model
+when we count a population once a year and want to know how it changes
+from one count to the next, and for most wildlife populations that is a
+good enough description.</p>
 <p>You can convert between Lambda (<span
 class="math inline">\(\lambda\)</span>) and either kind of growth
 rate:</p>
@@ -861,9 +986,9 @@ population ecology?</p>
 </div>
 <div id="exponential-growth-in-insightmaker" class="section level2">
 <h2>Exponential growth in InsightMaker</h2>
-<p>Here is how to turn the <a href="systems_thinking.html">moose
-model</a> into a model with feedback. (We will do much more of this in
-lab.)</p>
+<p>Here is how to build a model with feedback, which our <a
+href="why_models.html">first whooping crane model</a> did not have. (We
+will do much more of this in lab.)</p>
 <ol style="list-style-type: decimal">
 <li><p>Open <a href="https://insightmaker.com/">InsightMaker</a> and
 start a new model. Create a [Stock] and a [Flow] into it, and name them
@@ -878,7 +1003,8 @@ quantities in the equation for the flow.</p></li>
 <code>[Population] * [Birth rate]</code>. That is, the total inflow is
 the size of the stock multiplied by the per-capita rate.</p></li>
 <li><p>Run the simulation. Does it do what you would expect? How is the
-shape different from the moose model?</p></li>
+shape different from the straight line of our first whooping crane
+model?</p></li>
 </ol>
 <p><strong>Question:</strong> Recall the basic equation of exponential
 growth: <span class="math inline">\(\Delta N = r \cdot N_t\)</span>.
