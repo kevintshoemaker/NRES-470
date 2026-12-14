@@ -24,8 +24,13 @@ each spring.
   and declining-population paradigms, PVA, metapopulations and
   source-sink dynamics, parameter estimation (mark-recapture), competition
   and predation.
-- **Textbook:** Gotelli, *A Primer of Ecology*. Other readings are
-  assigned on WebCampus (Canvas).
+- **Textbook (instructor, Dec. 13, 2026):** none required. Gotelli,
+  *A Primer of Ecology*, is out of print and listed as a reference
+  text with no purchase link. Stevens' free online *Primer of Ecology
+  using R* (https://hankstevens.github.io/Primer-of-Ecology/) is
+  listed as optional and more advanced. The web pages and handouts
+  are the main materials. Other readings are assigned on WebCampus
+  (Canvas). Don't link to third-party copies of books.
 - **Software students use:** InsightMaker (web-based systems models),
   Excel or Google Sheets, R, and Top Hat for in-class questions.
 - **Schedule (Spring 2027, instructor, Dec. 5, 2026):** Monday and
