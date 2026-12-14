@@ -157,6 +157,17 @@ Pages serves the `gh-pages` branch; `master` is not the working branch.
     the page as JSON and the widget reads `window.widgetData["name"]`.
   - Scope each widget's CSS under a wrapper class and prefix its element
     ids, so several widgets can share a page.
+- **License (instructor, Dec. 13, 2026):** text, figures made for the
+  course and widgets are CC BY-NC-SA 4.0; R code is MIT (`LICENSE.md`).
+  Every page carries a footer notice from `_footer.html`, set through
+  `output: html_document: includes: after_body` in `_site.yml`, and
+  the syllabus has a "Reuse of course materials" section. On Dec. 13
+  only `index.html` was re-rendered; the footer was patched into the
+  other pages' HTML. The footer links to `LICENSE.md` on `gh-pages`,
+  which resolves once this branch is published. Still to do (January
+  pass): credit or replace third-party images in `figures/`, which the
+  license does not cover. The instructor was pointed to UNR's
+  intellectual property policy; not checked by Claude.
 - **Hidden "where to land" notes (instructor, Dec. 13, 2026; as in
   NRES 746 and NRES 701A):** right under each discussion question or
   in-page prompt on a topic page, a ```` ```{asis, echo=FALSE} ````
