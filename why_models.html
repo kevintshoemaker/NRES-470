@@ -12,7 +12,7 @@
 <meta name="author" content="NRES 470/670" />
 
 
-<title>Welcome to NRES 470/670! Systems thinking</title>
+<title>Welcome to NRES 470/670! Why model populations?</title>
 
 <script src="site_libs/header-attrs-2.29/header-attrs.js"></script>
 <script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
@@ -348,7 +348,7 @@ div.tocify {
   </a>
   <ul class="dropdown-menu" role="menu">
     <li>
-      <a href="systems_thinking.html">Welcome; systems thinking</a>
+      <a href="why_models.html">Welcome; why model populations?</a>
     </li>
     <li>
       <a href="exponential_growth.html">Exponential growth</a>
@@ -452,6 +452,9 @@ div.tocify {
   </ul>
 </li>
 <li>
+  <a href="math_review.html">Math review</a>
+</li>
+<li>
   <a href="Links.html">Links</a>
 </li>
       </ul>
@@ -466,8 +469,8 @@ div.tocify {
 
 
 
-<h1 class="title toc-ignore">Welcome to NRES 470/670! Systems
-thinking</h1>
+<h1 class="title toc-ignore">Welcome to NRES 470/670! Why model
+populations?</h1>
 <h4 class="author">NRES 470/670</h4>
 <h4 class="date">Spring 2027</h4>
 
@@ -512,8 +515,9 @@ and is due the following week.</li>
 <li><strong>AI tools</strong> are welcome for some tasks and not for
 others. Every question in the second part of a lab says which. See the
 syllabus for the reasoning.</li>
-<li><strong>Textbook:</strong> Gotelli, <em>A Primer of Ecology</em>.
-Other readings are posted on WebCampus.</li>
+<li><strong>Textbook:</strong> there is nothing to buy. These web pages
+and the handouts are the main materials, and other readings are posted
+on WebCampus.</li>
 <li><strong>Software:</strong> <a
 href="https://insightmaker.com/">InsightMaker</a> (free, runs in a web
 browser), <a href="https://cran.r-project.org/">R</a> with <a
@@ -524,8 +528,55 @@ spreadsheet program (Excel or Google Sheets).</li>
 and pace are appropriate. Please don’t hesitate to suggest ways to make
 this class better!</p>
 </div>
-<div id="systems-ecology-a-way-of-thinking" class="section level2">
-<h2>Systems ecology: a way of thinking</h2>
+<div id="a-question-to-start-with" class="section level2">
+<h2>A question to start with</h2>
+<p><img src="figures/whooping_crane.jpg" style="width:30.0%" /></p>
+<p><em>A whooping crane at the Calgary Zoo. Photo: Sasata, Wikimedia
+Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC
+BY-SA 3.0</a>.</em></p>
+<p>The whooping crane is the tallest bird in North America and one of
+the rarest. Only one natural wild flock is left. It nests in Wood
+Buffalo National Park in northern Canada and flies about 2,500 miles
+each fall to spend the winter on the Texas coast, in and around Aransas
+National Wildlife Refuge. Because the whole flock winters in one small
+area, biologists have been able to count nearly every bird, every
+winter, since 1938.</p>
+<p>Imagine it is 1960, and these are the counts you have:</p>
+<table>
+<caption>Whooping cranes counted on the Texas coast (the year is the
+start of each winter)</caption>
+<thead>
+<tr class="header">
+<th align="right">1940</th>
+<th align="right">1945</th>
+<th align="right">1950</th>
+<th align="right">1955</th>
+<th align="right">1960</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">26</td>
+<td align="right">22</td>
+<td align="right">31</td>
+<td align="right">28</td>
+<td align="right">36</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Question:</strong> How many whooping cranes do you think
+there will be in 2010? Write down your best guess, without calculating
+anything.</p>
+<p>If we compare guesses around the room, we will get many different
+numbers. Everyone who guessed used some kind of model: a picture in
+their head of how the population changes from year to year. The trouble
+with a model that lives in your head is that nobody else can see what
+you assumed, and so nobody can check it or improve it. Most of this
+course is about getting those assumptions out of our heads and onto
+paper, where we can test them.</p>
+</div>
+<div id="nature-is-complicated" class="section level2">
+<h2>Nature is complicated</h2>
 <p><img src="figures/FoodWeb1.jpg" style="width:50.0%" /></p>
 <p>Ecology is messy. When we work in natural environments, we are
 dealing with <em>inherently complex systems</em>. <em>All elements in a
@@ -537,80 +588,145 @@ fascinating.</p>
 systems. And wildlife conservation and management is the task of
 manipulating these linkages to meet societal objectives for natural
 systems.</p>
-<p>Although this is not a systems ecology class, systems thinking
-provides an excellent framework for understanding natural populations,
-and understanding how linkages (abiotic and biotic environments) might
-affect them, and how to manage natural populations effectively.</p>
+<p>When many interacting parts are linked together, the whole system
+often behaves in ways that you would never guess from looking at the
+parts one at a time. These are called <strong>emergent
+properties</strong>: properties of a system that are not properties of
+any of its parts. Take a classic predator-prey system:</p>
+<p><a href="https://insightmaker.com/insight/68437/">InsightMaker
+lynx-hare example</a></p>
+<p>Neither the lynx nor the hare population would cycle if the other
+species weren’t there. The cycles are an <em>emergent property</em> of
+the two-species system! (We will come back to predators and prey later
+in the course.)</p>
+<p><strong>Question:</strong> Name three things that affect how many
+whooping cranes there are.</p>
 </div>
-<div id="stocks-and-flows" class="section level2">
-<h2>Stocks and flows</h2>
-<p>We will describe nearly every system in this course with the same few
+<div id="a-model-is-a-simplification-on-purpose" class="section level2">
+<h2>A model is a simplification, on purpose</h2>
+<p>Your list of three things could easily have been a list of thirty:
+blue crabs to eat in the Texas marshes, drought on the nesting grounds,
+power lines along the migration route, hurricanes, predators, disease,
+the age of each bird, and on and on. We can’t put all of that in a
+model, and we shouldn’t try. A model that includes everything is as hard
+to understand as the real system, and we don’t have the data to build it
+anyway.</p>
+<p>So a <strong>model</strong> is a simplified description of a real
+system, and the simplifying is done on purpose. The hard thinking in
+modeling is deciding what we have to include to answer our question and
+what we can safely ignore. We will make that decision over and over in
+this course, and it never gets easy!</p>
+<p>In this class we always start with the simplest model we can think
+of. Then we ask what it gets wrong, and we add only what we need to fix
+that.</p>
+</div>
+<div id="one-model-four-ways-to-write-it" class="section level2">
+<h2>One model, four ways to write it</h2>
+<p>We will write nearly every model in this course in four ways. Here
+they are for the simplest model of the crane flock I can think of.</p>
+<p><strong>In words.</strong> “The flock grows by the same number of
+cranes every year.”</p>
+<p><strong>As a diagram.</strong> We will draw populations with two
 building blocks:</p>
 <ul>
 <li>A <strong>stock</strong> is a quantity of something that can pile up
-or drain away: water in a bathtub, dollars in a bank account, moose in a
-mountain range.</li>
+or drain away: water in a bathtub, dollars in a bank account, whooping
+cranes in the flock.</li>
 <li>A <strong>flow</strong> is a rate at which stuff enters or leaves a
 stock: water coming in through the faucet (a flow in) or leaving through
-the drain (a flow out). For a population, births are a flow in and
-deaths are a flow out.</li>
-<li>A <strong>variable</strong> stores a piece of information that the
-model needs, such as a birth rate.</li>
-<li>A <strong>link</strong> shows that one part of the model uses
-information from another part. Unlike a flow, a link does not move any
-stuff.</li>
+the drain (a flow out). For our cranes, chicks that survive to join the
+flock are a flow in and deaths are a flow out.</li>
 </ul>
-<p>A stock only changes through its flows:</p>
-<ul>
-<li>If the flow in is larger than the flow out, the stock increases over
-time.</li>
-<li>If the flow out is larger than the flow in, the stock decreases over
-time.</li>
-<li>If the flow in equals the flow out, the stock does not change.</li>
-</ul>
-<p>A stock can’t change instantaneously, and if there are no flows, it
-can’t change at all.</p>
+<p>A stock only changes through its flows. If the flow in is larger than
+the flow out, the stock increases over time. If the flow out is larger,
+the stock decreases. If they are equal, the stock does not change.</p>
+<p><strong>As an equation.</strong> If <span
+class="math inline">\(N_t\)</span> is the number of cranes in year <span
+class="math inline">\(t\)</span>, and <span
+class="math inline">\(c\)</span> is the number added each year:</p>
+<p><span class="math inline">\(N_{t+1} = N_t + c\)</span></p>
+<p><strong>As a simulation.</strong> Start with the number of cranes in
+the first year, apply the equation to get the next year, and repeat. You
+can do this by hand in a table, in a spreadsheet, in InsightMaker or in
+R.</p>
+<div id="why-bother-with-the-equation" class="section level3">
+<h3>Why bother with the equation?</h3>
+<p>Many of you would be happy to skip that third one! Here is why we
+won’t.</p>
+<p>Words are easy to read, but they are vague. “The population grows
+over time” could mean a hundred different things. An equation can only
+mean one thing, so two people who read it will make the same prediction,
+and when the prediction fails we know what was wrong.</p>
+<p>An equation can also save a lot of work. If we add <span
+class="math inline">\(c\)</span> cranes every year, then after <span
+class="math inline">\(t\)</span> years we have added <span
+class="math inline">\(c \times t\)</span> cranes:</p>
+<p><span class="math inline">\(N_t = N_0 + c \times t\)</span></p>
+<p>Here <span class="math inline">\(N_0\)</span> is the number of cranes
+we started with. With this equation we can jump straight to any year
+without working through all the years in between, and we can turn it
+around to ask <em>when</em> the flock will reach a certain size.</p>
 </div>
-<div id="emergent-properties" class="section level2">
-<h2>Emergent properties</h2>
-<p>This is one of the most powerful ideas in systems thinking – when you
-put many interacting, linked parts together, systems often behave in
-interesting and unexpected ways!</p>
-<p>Specifically, <strong>emergent properties</strong> are properties of
-a system that are not themselves properties of its component parts. For
-example, chemical compounds A, B, and C have no known benefits to
-humans, but when combined together, they have important medicinal
-properties; in this case, medicinal properties emerge from a system of
-chemicals that lack this property in isolation.</p>
-<p>Take a classic predator-prey system…</p>
-<p><a href="https://insightmaker.com/insight/68437/">InsightMaker
-lynx-hare example</a></p>
-<p>We will come back to predators and prey later in the course. For now,
-notice that neither the lynx nor the hare population would cycle if the
-other species weren’t there. The cycles are an <em>emergent
-property</em> of the two-species system!</p>
-<p>And here’s a more abstract example that illustrates some really cool
-and complex emergent properties.</p>
-<p><a
-href="https://insightmaker.com/insight/1829/Lorenz-Attractor">Lorenz
-attractor</a></p>
-<p><strong>Question:</strong> Which of the following is the best example
-of an emergent property? (We will vote in class by holding up
-fingers.)</p>
+<div id="why-bother-with-simulation" class="section level3">
+<h3>Why bother with simulation?</h3>
+<p>For simple models, a little algebra gives us the answer. But as we
+add realism (birds of different ages, good years and bad years, limits
+on food) the algebra gets hard and then impossible. A computer doesn’t
+care: it will apply the rules one year at a time, for as many years as
+we like. That is why we will use both in this course. We write the model
+as math so that it is clear, and we simulate it to see what it does.</p>
+</div>
+</div>
+<div id="in-class-exercise-a-first-model-for-the-cranes"
+class="section level2">
+<h2>In-class exercise: a first model for the cranes</h2>
+<p><img src="figures/Whooping_Crane_Nest.jpg" style="width:60.0%" /></p>
+<p><em>A pair of whooping cranes at their nest (captive birds at the
+International Crane Foundation, Wisconsin). Photo: Rondiel, Wikimedia
+Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC
+BY-SA 3.0</a>.</em></p>
+<p>We will work through this on the week 1 handout, in pairs, with
+laptops closed.</p>
 <ol style="list-style-type: decimal">
-<li>Researchers monitored a population of grizzly bears in Alberta and
-found that the population was increasing at an unexpectedly fast
-rate.</li>
-<li>Population models indicated that prairie dog and black-footed ferret
-populations only exhibited boom-bust cycles when a disease (sylvatic
-plague) was introduced to the system.</li>
-<li>Researchers modeled a population of deer, and found that the
-population crashed once the deer had exhausted their available food
-resources.</li>
+<li><p>Use the 1940 and 1960 counts in the table above to work out how
+many cranes were added per year, on average. This is <span
+class="math inline">\(c\)</span>.</p></li>
+<li><p>The counts only tell us the <em>net</em> change each year. For
+the diagram, suppose that each year 3.5 chicks survive to join the flock
+and 3 cranes die (I made up this split). Draw the model as a
+stock-and-flow diagram: a box for the stock, an arrow into the box for
+the flow in, and an arrow out of the box for the flow out. Label each
+part.</p></li>
+<li><p>Write the model as an equation, with your numbers in place of
+<span class="math inline">\(N_0\)</span> and <span
+class="math inline">\(c\)</span>. Let <span
+class="math inline">\(t\)</span> be the number of years since
+1940.</p></li>
+<li><p>Use your equation to predict the number of cranes in 2010. How
+does it compare with your guess?</p></li>
 </ol>
 </div>
-<div id="models-and-being-wrong" class="section level2">
-<h2>Models, and being wrong</h2>
+<div id="how-did-the-model-do" class="section level2">
+<h2>How did the model do?</h2>
+<p>A model makes predictions, and predictions can be checked. Here are
+the counts through the winter that began in 2014:</p>
+<p><img src="why_models_files/figure-html/crane-counts-1.png" width="624" /></p>
+<p>On the handout, draw your model’s line on this graph.</p>
+<p><strong>Question:</strong> Where does the model do well? Where does
+it fail, and in which direction?</p>
+<p><strong>Discussion:</strong> Our model says that the same number of
+cranes is added every year, no matter how many cranes there are. What
+would you change first to make the model more realistic?</p>
+<p>Notice that the real counts bounce up and down from year to year, and
+our model does not. That is something else the model leaves out. We will
+deal with it later in the course.</p>
+<p>(The flock has kept growing. Since the winter of 2011 the U.S. Fish
+and Wildlife Service has estimated its size from aerial sample surveys,
+in place of counting every bird, and recent estimates are above 500
+cranes.)</p>
+</div>
+<div id="all-models-are-wrong" class="section level2">
+<h2>All models are wrong</h2>
 <p>A famous statistician (<a
 href="https://en.wikipedia.org/wiki/George_E._P._Box">George Box</a>)
 once said <a
@@ -623,6 +739,24 @@ and how to manage natural systems.</p>
 systems are complex and messy, and it is clear that no mathematical
 model can perfectly describe and predict any ecological phenomena. But
 that does not mean that ecological models can’t be <em>useful</em>!</p>
+<p>Our crane model was wrong. Was it useful? I would say yes, in two
+ways that will come up all semester:</p>
+<ul>
+<li><strong>Understanding.</strong> The model was a clear statement of
+what we assumed, so when the cranes did something different, we learned
+which assumption to throw out. A population that follows a simple model
+tells us something, and so does a population that doesn’t.</li>
+<li><strong>Management.</strong> Every number in a model is a dial we
+can turn. Fewer cranes killed by collisions with power lines means a
+smaller flow out of the stock, and we can ask the model how much
+difference that would make before anybody spends money on it. Applied
+population ecology is mostly this: working out which dials we can reach,
+and what happens when we turn them.</li>
+</ul>
+<p>So we will go around the same loop many times: ask a question, decide
+what to include, write the model down as math, simulate it, compare it
+with data, and then ask whether our understanding fits what we see and
+whether the model is doing its job.</p>
 <p>In this class (and beyond), <em>don’t be afraid to model messy
 systems</em>. And above all, <strong>don’t be afraid to be
 wrong</strong> - that attitude is the enemy of learning! When we build
@@ -633,68 +767,93 @@ trying, stay positive, and have fun with it!</p>
 means <em>learning by doing</em>. In this course the doing starts on
 paper, where you can see every step, and then moves to the computer.</p>
 </div>
-<div id="in-class-exercise-a-very-unrealistic-moose-model"
-class="section level2">
-<h2>In-class exercise: a (very unrealistic) moose model</h2>
-<p>Moose are the newest big game species in Nevada: over the last few
-decades they have wandered down from Idaho and settled in the
-northeastern corner of the state. Let’s build our first population model
-for them. The numbers below are made up to keep the arithmetic easy.</p>
-<p>We will work through this on the week 1 handout, in pairs, with
-laptops closed.</p>
-<p>Suppose there are 50 moose in the population today. Each year 10
-calves are born and 6 moose die.</p>
-<ol style="list-style-type: decimal">
-<li><p>Draw this system as a stock-and-flow diagram: a box for the
-stock, an arrow into the box for each flow in, and an arrow out of the
-box for each flow out. Label each part.</p></li>
-<li><p>Fill in a table of the number of moose in each year, from year 0
-(today) to year 5.</p></li>
-<li><p>Sketch a graph of the number of moose (vertical axis) against
-time (horizontal axis). What shape is it?</p></li>
-</ol>
-<p><strong>Discussion:</strong> Is this moose model realistic? What are
-the first things you would change to make it more realistic?</p>
+<div id="where-the-course-goes-from-here" class="section level2">
+<h2>Where the course goes from here</h2>
+<p>Each part of the course starts from a model and asks what it leaves
+out:</p>
+<table>
+<colgroup>
+<col width="27%" />
+<col width="72%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Model</th>
+<th align="left">What we add</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Straight-line growth (today)</td>
+<td align="left">nothing yet: the same number is added every year</td>
+</tr>
+<tr class="even">
+<td align="left">Exponential growth</td>
+<td align="left">births and deaths depend on how many animals there
+are</td>
+</tr>
+<tr class="odd">
+<td align="left">Logistic growth</td>
+<td align="left">crowding: growth slows as resources run short</td>
+</tr>
+<tr class="even">
+<td align="left">Age-structured models</td>
+<td align="left">young and old animals survive and reproduce at
+different rates</td>
+</tr>
+<tr class="odd">
+<td align="left">Stochastic models</td>
+<td align="left">good years, bad years and plain luck</td>
+</tr>
+<tr class="even">
+<td align="left">Population viability analysis</td>
+<td align="left">all of the above, used to compare management options
+for a real species</td>
+</tr>
+<tr class="odd">
+<td align="left">Interacting species</td>
+<td align="left">competitors, predators and prey</td>
+</tr>
+<tr class="even">
+<td align="left">Metapopulations</td>
+<td align="left">several populations linked by animals moving among
+them</td>
+</tr>
+</tbody>
+</table>
+<p>Every model in this table is still far simpler than a real
+population, and every one of them is used by working wildlife
+biologists.</p>
 </div>
-<div id="insightmaker-a-platform-for-exploring-systems"
-class="section level2">
-<h2>InsightMaker: a platform for exploring systems</h2>
+<div id="insightmaker" class="section level2">
+<h2>InsightMaker</h2>
 <p><a href="https://insightmaker.com">InsightMaker</a> is a free,
-web-based tool for building stock-and-flow models and running them. Both
-of the examples above (lynx and hare, Lorenz attractor) were built in
-it. We will use InsightMaker in most labs, and most groups use it for
-the final project. It lets you build and explore complex systems without
-needing a background in computer programming.</p>
-<p>I will build the moose model in InsightMaker at the end of class, so
-you can compare it with your table. To build it yourself (do this before
-our first lab!):</p>
-<ol style="list-style-type: decimal">
-<li><p>Go to <a href="https://insightmaker.com/">InsightMaker</a> and
-sign up for a free account.</p></li>
-<li><p>Create a new “Insight” (model) and clear the demo model, so you
-have a blank canvas.</p></li>
-<li><p><strong>Create a population of moose.</strong> Add a [Stock] to
-the canvas and name it <em>Moose</em>. In the stock’s settings, set the
-initial value to 50.</p></li>
-<li><p><strong>Add births.</strong> Draw a [Flow] into the
-<em>Moose</em> stock and name it <em>Births</em>. Set its flow rate to
-10.</p></li>
-<li><p><strong>Add deaths.</strong> Draw a [Flow] out of the
-<em>Moose</em> stock and name it <em>Deaths</em>. Set its flow rate to
-6.</p></li>
-<li><p>In the simulation settings, set the model to run for 5 years with
-a time step of 1 year. Run the simulation. Do the results match your
-table?</p></li>
-<li><p>Change the flow rates so that the population declines. Run it for
-50 years. What goes wrong with this model, and what does that tell you
-about how deaths should be modeled?</p></li>
-<li><p>Take a few minutes to look at Insights made by other people
-(there is a searchable public library). Pick one or two and run them.
-How does the system behave? Does that make sense to you?</p></li>
-</ol>
+web-based tool for drawing stock-and-flow diagrams and simulating them.
+The lynx-hare model above was built in it. We will use InsightMaker in
+most labs, and most groups use it for the final project. It lets you
+build and explore models without needing a background in computer
+programming.</p>
+<p>Before our first lab, go to <a
+href="https://insightmaker.com/">InsightMaker</a> and sign up for a free
+account. If you have a few minutes, look at some of the Insights made by
+other people (there is a searchable public library) and run one or
+two.</p>
+<p><em>Data:</em> the whooping crane counts are from “Historic whooping
+crane numbers”, compiled by the International Crane Foundation from
+Whooping Crane Recovery Team data (winters 1938-39 to 2014-15), and are
+<a href="data/whooping_cranes.csv">here as a CSV file</a>. Recent
+estimates are from the U.S. Fish and Wildlife Service’s annual whooping
+crane survey reports.</p>
 <p><a href="exponential_growth.html">–go to next topic–</a></p>
 </div>
 
+<hr>
+<p class="site-license" style="font-size: 13px; color: #555; margin-bottom: 30px;">
+&copy; Kevin T. Shoemaker. Except where noted, the text, figures and widgets on this site are licensed under
+<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>
+and the R code under the <a href="https://opensource.org/license/mit">MIT License</a>.
+See the <a href="https://github.com/kevintshoemaker/NRES-470/blob/gh-pages/LICENSE.md">license file</a> for details.
+</p>
 
 
 </div>

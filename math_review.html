@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+<meta name="author" content="NRES 470/670" />
+
+
+<title>The math we use in this course</title>
+
+<script src="site_libs/header-attrs-2.29/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/spacelab.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">NRES 470/670</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Home</a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Schedule and syllabus
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="schedule.html">Course schedule</a>
+    </li>
+    <li>
+      <a href="index.html">Syllabus (web page)</a>
+    </li>
+    <li>
+      <a href="pdf/NRES470_syllabus.pdf">Syllabus (PDF download)</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Lectures
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="why_models.html">Welcome; why model populations?</a>
+    </li>
+    <li>
+      <a href="exponential_growth.html">Exponential growth</a>
+    </li>
+    <li>
+      <a href="LECTURE3.html">Thomas Malthus (Limits to growth)</a>
+    </li>
+    <li>
+      <a href="LECTURE4.html">Population Regulation (Logistic growth)</a>
+    </li>
+    <li>
+      <a href="LECTURE5.html">Positive density dependence (Allee effect)</a>
+    </li>
+    <li>
+      <a href="LECTURE6.html">Age-structured populations</a>
+    </li>
+    <li>
+      <a href="LECTURE7.html">Matrix population models</a>
+    </li>
+    <li>
+      <a href="LECTURE8.html">Stochastic population models</a>
+    </li>
+    <li>
+      <a href="LECTURE9.html">Small population paradigm</a>
+    </li>
+    <li>
+      <a href="LECTURE11.html">Declining population paradigm</a>
+    </li>
+    <li>
+      <a href="LECTURE13.html">Metapopulations</a>
+    </li>
+    <li>
+      <a href="LECTURE15.html">Parameter estimation</a>
+    </li>
+    <li>
+      <a href="LECTURE16.html">Species interactions: competition</a>
+    </li>
+    <li>
+      <a href="LECTURE17.html">Species interactions: prey-predator</a>
+    </li>
+    <li>
+      <a href="LECTURE18.html">Wrap-up</a>
+    </li>
+    <li>
+      <a href="PVA1_421.html">NRES421: PVA basics</a>
+    </li>
+    <li>
+      <a href="PVA2_421.html">NRES421: grizzly PVA</a>
+    </li>
+    <li>
+      <a href="PVA3_421.html">NRES421: loggerhead PVA</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Labs
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="lab_exponential_growth.html">Lab 1: exponential growth</a>
+    </li>
+    <li>
+      <a href="LAB1.html">Lab 2: exponential growth in R (2026 version)</a>
+    </li>
+    <li>
+      <a href="LAB2.html">Lab 3: logistic growth</a>
+    </li>
+    <li>
+      <a href="LAB3.html">Lab 4: age-structured population growth</a>
+    </li>
+    <li>
+      <a href="LAB4.html">Lab 5: matrix population models</a>
+    </li>
+    <li>
+      <a href="LAB5.html">Lab 6: stochasticity and uncertainty</a>
+    </li>
+    <li>
+      <a href="LAB6.html">Lab 7: metapopulations</a>
+    </li>
+    <li>
+      <a href="LAB7.html">Capture-mark-recapture (optional)</a>
+    </li>
+    <li>
+      <a href="FINAL_PROJECTS.html">Final Projects!</a>
+    </li>
+    <li>
+      <a href="LECTURE12.html">Overview of PVA</a>
+    </li>
+    <li>
+      <a href="LECTURE14.html">PVA example: pdogs and ferrets</a>
+    </li>
+    <li>
+      <a href="EXTRA_CREDIT.html">Extra Credit!</a>
+    </li>
+    <li>
+      <a href="LECTURE10.html">Individual-based models</a>
+    </li>
+  </ul>
+</li>
+<li>
+  <a href="math_review.html">Math review</a>
+</li>
+<li>
+  <a href="Links.html">Links</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">The math we use in this course</h1>
+<h4 class="author">NRES 470/670</h4>
+<h4 class="date">Spring 2027</h4>
+
+</div>
+
+
+<p>Population ecology is a mathematical field, and this course does not
+hide that. The good news is that we use a small amount of math, over and
+over. This page collects it in one place, with a worked example for each
+idea, so you can come back to it all semester.</p>
+<p>This is not a math class. You will not be asked to prove anything,
+and every piece of math on this page is here because we need it to
+answer a question about a real population. But you should expect to work
+with exponents and logarithms by hand, on labs and on exams, with a
+calculator and without a computer.</p>
+<p>You will need a scientific calculator with a power key (<span
+class="math inline">\(y^x\)</span> or ^), an <span
+class="math inline">\(e^x\)</span> key and an <span
+class="math inline">\(\ln\)</span> key.</p>
+<div id="exponents" class="section level2">
+<h2>Exponents</h2>
+<p>An exponent counts how many times we multiply a number by itself:
+<span class="math inline">\(1.2^3 = 1.2 \times 1.2 \times
+1.2\)</span>.</p>
+<p>We need exponents because populations multiply. A deer herd that
+grows by 20% a year is multiplied by 1.2 every year, so after <span
+class="math inline">\(t\)</span> years it has been multiplied by <span
+class="math inline">\(1.2^t\)</span>.</p>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Rule</th>
+<th align="left">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><span class="math inline">\(a^m \times a^n =
+a^{m+n}\)</span></td>
+<td align="left"><span class="math inline">\(2^3 \times 2^4 = 2^7 =
+128\)</span></td>
+</tr>
+<tr class="even">
+<td align="left"><span class="math inline">\(a^m / a^n =
+a^{m-n}\)</span></td>
+<td align="left"><span class="math inline">\(10^5 / 10^2 = 10^3 =
+1000\)</span></td>
+</tr>
+<tr class="odd">
+<td align="left"><span class="math inline">\((a^m)^n = a^{m \times
+n}\)</span></td>
+<td align="left"><span class="math inline">\((1.2^2)^5 =
+1.2^{10}\)</span></td>
+</tr>
+<tr class="even">
+<td align="left"><span class="math inline">\(a^0 = 1\)</span></td>
+<td align="left"><span class="math inline">\(1.2^0 = 1\)</span> (after
+zero years, nothing has changed)</td>
+</tr>
+<tr class="odd">
+<td align="left"><span class="math inline">\(a^{-n} = 1 /
+a^n\)</span></td>
+<td align="left"><span class="math inline">\(2^{-3} = 1/8\)</span></td>
+</tr>
+<tr class="even">
+<td align="left"><span class="math inline">\(a^{1/n} =
+\sqrt[n]{a}\)</span></td>
+<td align="left"><span class="math inline">\(8^{1/3} = 2\)</span>,
+because <span class="math inline">\(2^3 = 8\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Worked example.</strong> A herd of 200 deer grows by 20% a
+year. How many deer are there after 10 years?</p>
+<p><span class="math inline">\(200 \times 1.2^{10} = 200 \times 6.19 =
+1238\)</span> deer</p>
+<div id="roots-undo-exponents" class="section level3">
+<h3>Roots undo exponents</h3>
+<p>Sometimes we know the starting and ending numbers and want the yearly
+multiplier.</p>
+<p><strong>Worked example.</strong> A herd grows from 200 to 800 deer in
+12 years. If it was multiplied by the same number <span
+class="math inline">\(\lambda\)</span> every year:</p>
+<p><span class="math inline">\(200 \times \lambda^{12} =
+800\)</span></p>
+<p><span class="math inline">\(\lambda^{12} = 4\)</span></p>
+<p><span class="math inline">\(\lambda = 4^{1/12} = 1.122\)</span></p>
+<p>The herd grew by about 12% a year. On a calculator, type 4, the power
+key, then (1 ÷ 12) in parentheses.</p>
+</div>
+</div>
+<div id="the-number-e" class="section level2">
+<h2>The number <em>e</em></h2>
+<p><span class="math inline">\(e\)</span> is a number, about 2.718. It
+shows up whenever something grows continuously, in proportion to its own
+size, the way a population with births and deaths happening all year
+does. For now, treat it as a number with its own key on your calculator:
+<span class="math inline">\(e^1 = 2.718\)</span>, <span
+class="math inline">\(e^2 = 7.389\)</span>, <span
+class="math inline">\(e^0 = 1\)</span>.</p>
+</div>
+<div id="logarithms" class="section level2">
+<h2>Logarithms</h2>
+<p>A logarithm undoes an exponent. The natural logarithm, written <span
+class="math inline">\(\ln\)</span>, answers the question “<span
+class="math inline">\(e\)</span> to what power gives this number?”</p>
+<p><span class="math inline">\(\ln(7.389) = 2\)</span>, because <span
+class="math inline">\(e^2 = 7.389\)</span></p>
+<p>In this course, and in most of ecology, “log” means the natural
+log.</p>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Rule</th>
+<th align="left">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><span class="math inline">\(\ln(e^x) = x\)</span> and
+<span class="math inline">\(e^{\ln x} = x\)</span></td>
+<td align="left"><span class="math inline">\(\ln(e^{0.3}) =
+0.3\)</span></td>
+</tr>
+<tr class="even">
+<td align="left"><span class="math inline">\(\ln(a \times b) = \ln a +
+\ln b\)</span></td>
+<td align="left"><span class="math inline">\(\ln(6) = \ln 2 + \ln
+3\)</span></td>
+</tr>
+<tr class="odd">
+<td align="left"><span class="math inline">\(\ln(a / b) = \ln a - \ln
+b\)</span></td>
+<td align="left"><span class="math inline">\(\ln(1/2) = \ln 1 - \ln 2 =
+-\ln 2\)</span></td>
+</tr>
+<tr class="even">
+<td align="left"><span class="math inline">\(\ln(a^x) = x \times \ln
+a\)</span></td>
+<td align="left"><span class="math inline">\(\ln(1.2^{10}) = 10 \times
+\ln 1.2\)</span></td>
+</tr>
+<tr class="odd">
+<td align="left"><span class="math inline">\(\ln 1 = 0\)</span> and
+<span class="math inline">\(\ln e = 1\)</span></td>
+<td align="left"></td>
+</tr>
+</tbody>
+</table>
+<p>You can only take the log of a positive number. Logs of numbers
+between 0 and 1 are negative.</p>
+<div id="solving-for-time" class="section level3">
+<h3>Solving for time</h3>
+<p>The third rule in the table is the one we use most. It brings an
+exponent down where we can solve for it, and we need that whenever the
+question is “how long?”</p>
+<p><strong>Worked example.</strong> How long does it take a herd growing
+20% a year to triple?</p>
+<p><span class="math inline">\(1.2^t = 3\)</span></p>
+<p>Take the log of both sides: <span class="math inline">\(t \times \ln
+1.2 = \ln 3\)</span></p>
+<p><span class="math inline">\(t = \ln 3 / \ln 1.2 = 1.099 / 0.182 =
+6.0\)</span> years</p>
+</div>
+<div id="log-scales" class="section level3">
+<h3>Log scales</h3>
+<p>If a population is multiplied by the same number every year, a graph
+of its size curves upward more and more steeply. A graph of the
+<em>log</em> of its size is a straight line, because</p>
+<p><span class="math inline">\(\ln(N_0 \times \lambda^t) = \ln N_0 + t
+\times \ln \lambda\)</span></p>
+<p>which is the equation of a line with intercept <span
+class="math inline">\(\ln N_0\)</span> and slope <span
+class="math inline">\(\ln \lambda\)</span>. So when we plot the log of a
+population against time and see a straight line, we know that the
+population is growing (or shrinking) by a constant percentage, and the
+slope of the line gives us the growth rate.</p>
+<p><img src="math_review_files/figure-html/log-scale-1.png" width="768" /></p>
+</div>
+</div>
+<div id="rates-of-change" class="section level2">
+<h2>Rates of change</h2>
+<p>The <strong>rate of change</strong> of a population is how fast it is
+changing: animals added (or lost) per year. Between two counts, it is
+the slope of the line that joins them:</p>
+<p><span class="math inline">\(\text{rate of change} =
+\dfrac{\text{change in } N}{\text{change in time}} = \dfrac{\Delta
+N}{\Delta t}\)</span></p>
+<p>The symbol <span class="math inline">\(\Delta\)</span> (delta) means
+“change in”.</p>
+<p><strong>Worked example.</strong> A herd has 200 deer in 2020 and 290
+deer in 2025.</p>
+<p><span class="math inline">\(\Delta N / \Delta t = (290 - 200) / (2025
+- 2020) = 90 / 5 = 18\)</span> deer per year</p>
+<p>That is an average over five years. The herd was probably growing
+more slowly than that in 2020, when it was smaller, and faster in
+2025.</p>
+<div id="the-derivative" class="section level3">
+<h3>The derivative</h3>
+<p>If we shrink the time interval down toward zero, the average rate of
+change becomes the rate of change at a single instant. This is the
+<strong>derivative</strong>, written <span
+class="math inline">\(dN/dt\)</span>. On a graph of <span
+class="math inline">\(N\)</span> against time, it is the slope of the
+curve at one point.</p>
+<p>Nearly every model in this course starts as a statement about a rate
+of change. “The more animals there are, the faster the population grows”
+becomes</p>
+<p><span class="math inline">\(\dfrac{dN}{dt} = r \times N\)</span></p>
+<p>where <span class="math inline">\(r\)</span> is the growth rate per
+individual. When you see <span class="math inline">\(dN/dt\)</span>,
+read it as “how fast the population is changing right now.”</p>
+<p>A few derivatives come up often enough to be worth knowing:</p>
+<table>
+<colgroup>
+<col width="25%" />
+<col width="25%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Function</th>
+<th align="left">Derivative</th>
+<th align="left">In words</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><span class="math inline">\(c\)</span> (a
+constant)</td>
+<td align="left"><span class="math inline">\(0\)</span></td>
+<td align="left">a population that stays the same has a rate of change
+of zero</td>
+</tr>
+<tr class="even">
+<td align="left"><span class="math inline">\(c \times t\)</span></td>
+<td align="left"><span class="math inline">\(c\)</span></td>
+<td align="left">a straight line has the same slope everywhere</td>
+</tr>
+<tr class="odd">
+<td align="left"><span class="math inline">\(t^n\)</span></td>
+<td align="left"><span class="math inline">\(n \times
+t^{n-1}\)</span></td>
+<td align="left"></td>
+</tr>
+<tr class="even">
+<td align="left"><span class="math inline">\(e^{rt}\)</span></td>
+<td align="left"><span class="math inline">\(r \times
+e^{rt}\)</span></td>
+<td align="left">the slope of an exponential curve is proportional to
+its height</td>
+</tr>
+<tr class="odd">
+<td align="left"><span class="math inline">\(\ln t\)</span></td>
+<td align="left"><span class="math inline">\(1/t\)</span></td>
+<td align="left"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="from-a-rate-of-change-back-to-a-population"
+class="section level2">
+<h2>From a rate of change back to a population</h2>
+<p>A model like <span class="math inline">\(dN/dt = rN\)</span> tells us
+how fast the population changes. What we usually want is the population
+itself at some future time, <span class="math inline">\(N_t\)</span>.
+Going from the rate of change back to the quantity is called
+<strong>integration</strong>. It is the reverse of taking a
+derivative.</p>
+<p>For this model the steps are short, and they are worth following
+once:</p>
+<ol style="list-style-type: decimal">
+<li><p>Start with the model: <span class="math inline">\(\dfrac{dN}{dt}
+= rN\)</span></p></li>
+<li><p>Put everything with <span class="math inline">\(N\)</span> on one
+side and everything with <span class="math inline">\(t\)</span> on the
+other: <span class="math inline">\(\dfrac{1}{N}\,dN =
+r\,dt\)</span></p></li>
+<li><p>Integrate both sides. From the table above, the function whose
+derivative is <span class="math inline">\(1/N\)</span> is <span
+class="math inline">\(\ln N\)</span>, and the function whose derivative
+is <span class="math inline">\(r\)</span> is <span
+class="math inline">\(rt\)</span>: <span class="math inline">\(\ln N =
+rt + C\)</span></p></li>
+<li><p><span class="math inline">\(C\)</span> is a constant we have to
+pin down. At time zero the population is <span
+class="math inline">\(N_0\)</span>, so <span class="math inline">\(\ln
+N_0 = C\)</span>, and: <span class="math inline">\(\ln N_t = \ln N_0 +
+rt\)</span></p></li>
+<li><p>Undo the log by raising <span class="math inline">\(e\)</span> to
+both sides: <span class="math inline">\(N_t = N_0 \times
+e^{rt}\)</span></p></li>
+</ol>
+<p>Step 4 is the straight line on a log scale from earlier on this page,
+with slope <span class="math inline">\(r\)</span>. Comparing it with the
+discrete version, <span class="math inline">\(\ln N_t = \ln N_0 + t \ln
+\lambda\)</span>, we get the link between the two growth rates: <span
+class="math inline">\(r = \ln \lambda\)</span> and <span
+class="math inline">\(\lambda = e^r\)</span>.</p>
+<p>We will go through this in class. You won’t be asked to integrate
+anything harder than this.</p>
+</div>
+<div id="matrices" class="section level2">
+<h2>Matrices</h2>
+<p>We will add a section on matrices here when we get to age-structured
+populations.</p>
+</div>
+<div id="practice" class="section level2">
+<h2>Practice</h2>
+<p>These are for you; they are not handed in. Answers are below.</p>
+<ol style="list-style-type: decimal">
+<li>Write as a single power: <span class="math inline">\(3^2 \times
+3^5\)</span>; <span class="math inline">\((2^3)^4\)</span>; <span
+class="math inline">\(10^6 / 10^4\)</span>.</li>
+<li>A population of 50 frogs doubles every year. Write a formula for the
+number of frogs after <span class="math inline">\(t\)</span> years. How
+many are there after 8 years?</li>
+<li>A population grows from 120 to 300 in 10 years. What is the yearly
+multiplier <span class="math inline">\(\lambda\)</span>?</li>
+<li>A population grows by 7% a year. How long does it take to
+double?</li>
+<li>A population shrinks by 10% a year (so <span
+class="math inline">\(\lambda = 0.9\)</span>). How long until it is half
+its starting size?</li>
+<li>A flock has 400 birds in 2015 and 340 birds in 2025. What is its
+average rate of change?</li>
+<li>If <span class="math inline">\(\lambda = 1.15\)</span>, what is
+<span class="math inline">\(r\)</span>? If <span class="math inline">\(r
+= -0.05\)</span>, what is <span
+class="math inline">\(\lambda\)</span>?</li>
+</ol>
+<p><strong>Answers:</strong> (1) <span
+class="math inline">\(3^7\)</span>; <span
+class="math inline">\(2^{12}\)</span>; <span
+class="math inline">\(10^2\)</span>. (2) <span class="math inline">\(N_t
+= 50 \times 2^t\)</span>; 12,800 frogs. (3) <span
+class="math inline">\(\lambda = 2.5^{1/10} = 1.096\)</span>. (4) <span
+class="math inline">\(t = \ln 2 / \ln 1.07 = 10.2\)</span> years. (5)
+<span class="math inline">\(t = \ln 0.5 / \ln 0.9 = 6.6\)</span> years.
+(6) <span class="math inline">\(-6\)</span> birds per year. (7) <span
+class="math inline">\(r = \ln 1.15 = 0.140\)</span>; <span
+class="math inline">\(\lambda = e^{-0.05} = 0.951\)</span>.</p>
+</div>
+
+<hr>
+<p class="site-license" style="font-size: 13px; color: #555; margin-bottom: 30px;">
+&copy; Kevin T. Shoemaker. Except where noted, the text, figures and widgets on this site are licensed under
+<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>
+and the R code under the <a href="https://opensource.org/license/mit">MIT License</a>.
+See the <a href="https://github.com/kevintshoemaker/NRES-470/blob/gh-pages/LICENSE.md">license file</a> for details.
+</p>
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = true;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

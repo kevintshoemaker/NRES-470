@@ -1,30 +1,97 @@
 ---
 title: "Links"
 author: "NRES 470/670"
-date: "Spring 2026"
+date: "Spring 2027"
 output: 
   html_document: 
     theme: spacelab
     toc: yes
     toc_float: yes
+    toc_depth: 2
 ---
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-Please let me know if there are other links that you think should be included on this page!
+Free resources for learning more about the topics in this course, or for getting unstuck. None of this is required reading. Please let me know if there are other links that you think should be included on this page, or if you find a dead one!
 
-## Software  
+## On this website
 
-- [InsightMaker- free web-based systems modeling tool](https://insightmaker.com/)    
-- [R- free statistical programming language](https://cran.r-project.org/)
+- [The math we use in this course](math_review.html): exponents, logarithms and rates of change, with worked examples and [practice problems](math_review.html#practice). Start here if the math feels rusty.
+- [Links for your final project](FINAL_PROJECTS.html#useful-links): where to find papers, species status reports, survival and birth rates, population trends and harvest data.
+- [Overview of population viability analysis](LECTURE12.html) (PVA): the steps in building a PVA, with a demonstration in R.
+- Worked PVA examples: [grizzly bears](PVA2_421.html), [loggerhead turtles](PVA3_421.html), and [prairie dogs, plague and black-footed ferrets](LECTURE14.html).
+- [Individual-based models](LECTURE10.html): models that follow each animal separately instead of counting the whole population.
 
+## Help on campus
+
+- [University Tutoring Center](https://www.unr.edu/tutoring-center): free tutoring, including math.
+- [Stats Chats](https://guides.library.unr.edu/StatsChats) at the UNR library: help with statistics and R.
+- [University Writing & Speaking Center](https://www.unr.edu/writing-speaking-center): help with written work and presentations.
+
+## Population ecology
+
+- [How Populations Grow: The Exponential and Logistic Equations](https://www.nature.com/scitable/knowledge/library/how-populations-grow-the-exponential-and-logistic-13240157) (Vandermeer 2010): a short article on the two growth models we use most.
+- [Biology 2e, Chapter 45](https://openstax.org/books/biology-2e/pages/45-introduction) (OpenStax): introductory textbook chapter on life tables, life histories, limits to growth, competition and predation. Good for a quick refresher.
+- [Primer of Ecology using R](https://hankstevens.github.io/Primer-of-Ecology/) (Stevens): online textbook covering many of the same models as this course, plus disease, food webs and diversity. It is written for graduate students.
+- [Ecological Methodology](https://www.zoology.ubc.ca/~krebs/books.html) (Krebs): scroll down to the 3rd edition for free draft chapters on estimating abundance, including mark-recapture and distance sampling.
+- [Population Growth](https://ourworldindata.org/population-growth) (Our World in Data): data and interactive graphs for the human population.
+- [An Essay on the Principle of Population](https://www.gutenberg.org/ebooks/4239) (Malthus): the original, free from Project Gutenberg.
+
+## InsightMaker and systems modeling
+
+- [InsightMaker](https://insightmaker.com/): the free, web-based modeling tool we use in this course.
+- [InsightMaker manual](https://insightmaker.com/docs/manual): how to build and run a model. The pages on [built-in functions](https://insightmaker.com/docs/functions) and [sensitivity testing](https://insightmaker.com/docs/sensitivitytesting) are useful for your final project.
+- [Predator-prey tutorial](https://insightmaker.com/docs/predatorprey): build a wolf and moose model step by step.
+- [Loopy](https://ncase.me/loopy/): draw circles and arrows, press play, and watch the feedbacks run.
+
+## Math refreshers
+
+Our own [math page](math_review.html) covers what you need for labs and exams. These go further, or explain the same ideas in a different way.
+
+### Exponents and logarithms
+
+- [Working with Exponents and Logarithms](https://www.mathsisfun.com/algebra/exponents-logarithms.html) (Math is Fun): the rules, with simple examples.
+- [Logarithm Fundamentals](https://www.3blue1brown.com/lessons/ldm-logarithms) (3Blue1Brown): a video lesson on what logs are and why the rules work.
+- [An Intuitive Guide to Exponential Functions & *e*](https://betterexplained.com/articles/an-intuitive-guide-to-exponential-functions-e/) and [Demystifying the Natural Logarithm](https://betterexplained.com/articles/demystifying-the-natural-logarithm-ln/) (BetterExplained): *e* and ln explained in terms of growth and time.
+- [Algebra and Trigonometry 2e, Chapter 6](https://openstax.org/books/algebra-and-trigonometry-2e/pages/6-introduction-to-exponential-and-logarithmic-functions) (OpenStax): free textbook chapter with lots of practice problems.
+
+### Calculus
+
+- [Essence of Calculus](https://www.3blue1brown.com/?topic=calculus) (3Blue1Brown): animated videos on what derivatives and integrals mean. If you only watch one, try [The paradox of the derivative](https://www.3blue1brown.com/lessons/derivatives).
+- [Exponential growth and epidemics](https://www.3blue1brown.com/lessons/exponential-and-epidemics) (3Blue1Brown): one video on exponential and logistic growth.
+- [Paul's Online Notes](https://tutorial.math.lamar.edu/) (Lamar University): calculus notes and practice problems with full solutions.
+- [The Logistic Equation](https://openstax.org/books/calculus-volume-2/pages/4-4-the-logistic-equation) (OpenStax, Calculus Volume 2): how to get from the rate of change to the S-shaped curve.
+
+### Matrices and linear algebra
+
+- [Essence of Linear Algebra](https://www.3blue1brown.com/?topic=linear-algebra) (3Blue1Brown): animated videos on matrices. The most useful ones for our matrix population models are [Linear transformations and matrices](https://www.3blue1brown.com/lessons/linear-transformations) and [Eigenvectors and eigenvalues](https://www.3blue1brown.com/lessons/eigenvalues).
+- [Eigenvectors and Eigenvalues Explained Visually](https://setosa.io/ev/eigenvectors-and-eigenvalues/) (Powell and Lehe): drag the arrows around and see what a matrix does to them.
+- [Interactive Linear Algebra](https://textbooks.math.gatech.edu/ila/) (Margalit and Rabinoff): a free online textbook with interactive figures.
+
+### Probability
+
+- [Seeing Theory](https://seeing-theory.brown.edu/): interactive introduction to chance, probability distributions and statistics. Helpful background for our stochastic models.
 
 ## Learning R
 
-- [UNR R 'bootcamp'](https://kevintshoemaker.github.io/R-Bootcamp/)      
-- [U Victoria version](https://marissadyck.github.io/R-crash-course.github.io/)      
-- [Swirl: interactive system for learning R in R](https://swirlstats.com/students.html)      
+Download [R](https://cran.r-project.org/) first, then [RStudio](https://posit.co/downloads/). If you can't install software on your computer, [Posit Cloud](https://posit.cloud/) runs RStudio in a web browser.
 
+- [UNR R workshop](https://kevintshoemaker.github.io/R-Bootcamp/): my introductory workshop, with code you can run on your own.
+- [R Crash Course](https://marissadyck.github.io/R-crash-course.github.io/) (Marissa Dyck, University of Victoria): self-paced modules on R basics, data and graphics.
+- [Swirl](https://swirlstats.com/students.html): learn R by typing commands in R, with feedback as you go.
+- [Hands-On Programming with R](https://rstudio-education.github.io/hopr/) (Grolemund): a free book for people who have never programmed.
+- [R for Data Science](https://r4ds.hadley.nz/) (Wickham et al.): a free book on organizing and plotting data.
+- [Coding Club](https://ourcodingclub.github.io/): short R tutorials written for ecologists.
+- [Posit cheatsheets](https://rstudio.github.io/cheatsheets/): one- or two-page summaries of common R tools.
 
+## Going further
+
+Useful for graduate students and for anyone who wants to keep going after this course.
+
+- [popbio](https://cran.r-project.org/web/packages/popbio/index.html): R package for building and analyzing matrix population models.
+- [Rage](https://jonesor.github.io/Rage/): R package that calculates life history traits, such as generation time, from a matrix model.
+- [Vortex](https://scti.tools/vortex/): individual-based PVA software used in conservation planning.
+- [Program MARK](https://sites.warnercnr.colostate.edu/gwhite/program-mark/) (Gary White, Colorado State University): software for estimating survival and abundance from marked animals.
+- [NRES 746](https://kevintshoemaker.github.io/NRES-746/): my graduate course in data analysis, which has its own [links page](https://kevintshoemaker.github.io/NRES-746/Links.html) with more on statistics and R.

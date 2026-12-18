@@ -11,9 +11,10 @@ each spring.
   conservation majors; prerequisites are an ecology course and NRES 310).
   A few graduate students enroll through the cross-listed NRES 670 and
   have extra expectations (see the syllabus, `index.Rmd`). Many students
-  are uneasy with math and new to R. Algebra is the working ceiling;
-  calculus appears as an idea (rates of change), not as a skill students
-  must perform.
+  are uneasy with math and new to R. Most have taken one calculus
+  course and one descriptive statistics course, but their working
+  skills are thin (instructor, Dec. 18, 2026). See "Math in the
+  course" under "Level and tone" for what they are asked to do.
 - **TA:** the course has one teaching assistant, who helps run labs and
   does much of the grading. Name and office hours for 2027: to be added.
 - **Scale is a design constraint.** Every activity, assignment and exam
@@ -24,12 +25,17 @@ each spring.
   and declining-population paradigms, PVA, metapopulations and
   source-sink dynamics, parameter estimation (mark-recapture), competition
   and predation.
-- **Textbook (instructor, Dec. 13, 2026):** none required. Gotelli,
-  *A Primer of Ecology*, is out of print and listed as a reference
-  text with no purchase link. Stevens' free online *Primer of Ecology
+- **Textbook (instructor, Dec. 13, 2026):** Gotelli, *A Primer of
+  Ecology*, is out of print. The syllabus lists it as the textbook
+  with no purchase link and asks students to try to find a used
+  physical copy; any edition is acceptable. The syllabus does not
+  mention the WebCampus chapters (the instructor announces those).
+  Stevens' free online *Primer of Ecology
   using R* (https://hankstevens.github.io/Primer-of-Ecology/) is
   listed as optional and more advanced. The web pages and handouts
-  are the main materials. Other readings are assigned on WebCampus
+  are the main materials. The Gotelli chapters used in the course are
+  already posted on WebCampus (instructor, Dec. 13), so the schedule
+  can keep assigning them. Other readings are assigned on WebCampus
   (Canvas). Don't link to third-party copies of books.
 - **Software students use:** InsightMaker (web-based systems models),
   Excel or Google Sheets, and R. Top Hat was dropped for 2027; printed
@@ -368,6 +374,46 @@ until the instructor says otherwise.
 
 # Level and tone
 
+**Pacing (instructor, Dec. 18, 2026).** The amount of content covered
+in each class meeting has been honed over ten years of teaching this
+course. The redesign changes what is taught, not how much: keep the
+pace about the same. When adding something to a lecture or lab (math,
+a new example, an exercise), say what it replaces or what is trimmed
+to make room, and use the legacy pages in `archive/` and the 2026
+schedule as the gauge of how much fits in one 50-minute lecture or
+one lab period.
+
+**Math in the course (instructor, Dec. 18, 2026).** In past years the
+course leaned on qualitative intuition, pictures and simulation to get
+around weak math. For 2027 the rigorous math is taught alongside the
+intuition. This is a population ecology class, not a math class, but
+population ecology is a mathematical field and the course does not
+hide that.
+
+- **Skills students perform, on labs and on exams:** working with
+  exponents and logarithms by hand with a calculator (growth by a
+  percentage, roots, solving for time, log scales, converting between
+  Lambda and r), and rates of change as slopes. The instructor:
+  "log and exponent manipulation is a skill that they should have,
+  and is fundamental to the field." Exams include some basic math
+  worked out by hand.
+- **Ideas students follow and explain:** the derivative as an
+  instantaneous rate of change, integration as its reverse, and the
+  solution of dN/dt = rN as a guided derivation. Claude's proposal,
+  not yet confirmed by the instructor: students are not asked to
+  integrate cold on an exam.
+- **Midway through the course,** with matrix population models:
+  matrix operations, matrices as transformations, and geometric
+  intuition for eigenvalues and eigenvectors.
+- **Every piece of math arrives because a population question needs
+  it.** No math section without a species and a question attached.
+- **Paper sheets carry a box of the rules students may use** (laptops
+  are closed), and `math_review.Rmd` ("The math we use in this
+  course", in the navbar as "Math review") is the standing reference:
+  exponents, logs, rates of change, the derivative, the derivation of
+  exponential growth, practice problems with answers. Add to it as new
+  math comes up (the matrices section is a placeholder).
+
 - Upper-division undergraduate. Lead with the ecological question and
   the intuition; bring in notation after students can say the idea in
   words. Keep every equation tied to a species and a management problem.
@@ -449,6 +495,9 @@ drafted" level of detail.
 
 - **Format so far:** multiple choice, short answer, and a few essay
   questions requiring synthesis. Cumulative.
+- **From 2027, exams include some basic math worked by hand**
+  (instructor, Dec. 18, 2026), mainly exponents and logarithms; see
+  "Math in the course".
 - **Start from the past exams** and from what was taught this year (the
   as-taught notes in "Development status"), not from the planned
   schedule. Don't reuse a recent question unchanged; students pass old
@@ -728,10 +777,103 @@ Snapshot: Sun., Dec. 13, 2026.
   left in the NRES 746 and NRES 701A `CLAUDE.md` files at the
   instructor's request (uncommitted there).
 - **Open from that thread:** drop the final and the lowest midterm,
-  or keep the optional final (instructor undecided); whether Gotelli
-  chapters can be posted on WebCampus (ask the library; the schedule
-  still lists them as readings); credits for third-party images.
+  or keep the optional final (instructor undecided); credits for
+  third-party images.
 
+- **Links page rebuilt (Dec. 18; not yet read by the instructor, not
+  committed):** `Links.Rmd` now has sections for this site's own
+  reference pages, campus help, population ecology, InsightMaker, math
+  refreshers, R, and going further. It leaves out InsightMaker's AI
+  page on purpose (instructor, Dec. 18: students should build models
+  from scratch, at least at first). All 47 external links loaded on
+  Dec. 18; recheck them in the January pass. The online MARK book
+  (phidot.org) did not respond, so the page links to Gary White's
+  Program MARK site. When pages it links to are rebuilt or renamed
+  (`LECTURE10`, `LECTURE12`, `LECTURE14`, `PVA2_421`, `PVA3_421`),
+  update it.
+- **Week 1 pacing review (Dec. 18):** the kick-off lecture was
+  compared with the 2026 first day (`INTRO` plus `LECTURE1` in one
+  50-minute meeting: two response points and a live moose build). The
+  draft ran about 53 minutes with no slack, so it was trimmed with
+  the instructor's approval: the handout lost "the year the flock
+  reaches 100", the written answer under the graph and the written
+  "was it useful?" (both now asked aloud), leaving 10 items; variables
+  and links moved to `exponential_growth` (lecture 1 uses only a
+  stock and two flows); the lynx-hare model is described, not run;
+  the table of models is shown, not walked through. Estimate after
+  trimming: about 43 minutes. Lab 1's paper sheet is estimated at
+  about 105 minutes with the mini-lecture, which fits the period if
+  part 2 is small (aim for 30 to 45 minutes of computer work per lab,
+  since the paper part now takes the time that used to go to computer
+  work with help in the room). The week 1 instructor guide has not
+  been updated for any of this (on hold).
+- **Week 2 pacing, for the week 2 thread (instructor asked for these
+  notes on Dec. 18; nothing has been decided or trimmed):**
+  - `exponential_growth.Rmd` is about 2,850 words for two 50-minute
+    lectures (Jan. 25 and 27). The 2026 page for the same two
+    lectures, `archive/LECTURE2.Rmd`, was about 1,050 words. The new
+    page is larger mainly because it took in the notation and the
+    discrete and continuous growth sections that were taught at the
+    start of lab in 2026 (old `LAB1`, "Nomenclature for Population
+    Ecology").
+  - It currently holds: central questions, what a population is, the
+    math quotes, puffball and feedback, notation (Eq. 1 to 8),
+    discrete growth with the bighorn worked example and the Lambda
+    widget, continuous growth, doubling time, discrete versus
+    continuous, three in-class exercises, an InsightMaker build, and
+    about ten Question or Discussion prompts. The 2026 pace was two or
+    three response points per lecture.
+  - Added since the page was written, and not yet in it: the guided
+    derivation of N0 e^(rt) from dN/dt = rN (now on `math_review`),
+    which the Dec. 18 plan puts in week 2.
+  - What Lab 1 now covers before these lectures, which can come out
+    or shrink: growth by a percentage, Lambda from two counts,
+    doubling time by logs, the log-scale straight line with slope
+    ln(Lambda). The page can assume these and refer to the cranes.
+  - What can move to Lab 2 (the wild horse lab): the InsightMaker
+    build, the stock-and-flow question, and some of the discrete
+    versus continuous practice. The derivation could be Lab 2's
+    guided fill-in page in place of lecture time.
+  - Candidates to cut or shorten, for the instructor to choose from
+    (Claude's list): the "central questions" lists and the math
+    quotes (say, don't show); the puffball and the human population
+    exercises (keep one); the conversion table.
+  - Do the same check as week 1 before writing the week 2 handout:
+    count response points and hand calculations per lecture against
+    2026, write a minute-by-minute estimate, and say what each
+    addition replaces. Lab 2 needs the same check: its paper sheet
+    was written before the pacing rule and before doubling time and
+    the derivation were added to its plan.
+  - Lab 3 (Feb. 5) is also flagged: R arrives in the same lab as
+    density dependence, which was a full lab in 2026.
+- **First three labs re-planned (instructor, Dec. 18):** Lab 1
+  (Jan. 22) is a math lab on paper, "the math we need"; Lab 2
+  (Jan. 29) is exponential growth (the wild horse lab built on
+  Dec. 13, to gain doubling time, continuous growth and the guided
+  derivation of N0 e^(rt)); R waits until Lab 3 (Feb. 5), probably
+  simulating growth with a limit.
+  - Built Dec. 18, not yet read by the instructor, not committed:
+    Box `Lab1/2027/Lab1_Part1` (sheet and key, 10 points). It has a
+    rules box, three solo questions that double as a diagnostic (the
+    TA tallies misses), then the crane counts: growth by a
+    percentage, Lambda from two counts (1.0344), doubling time (20.5
+    years), year the flock reaches 1,000 (2048), rates of change over
+    20-year periods, and a hand-drawn plot of ln(cranes) whose slope
+    equals ln(Lambda). Repo: `math_review.Rmd` and a "Math review"
+    navbar item (`_site.yml`; other pages' HTML patched in place).
+  - The wild horse sheet and keys moved to Box `Lab2/2027/` as
+    `Lab2_Part1`, `Lab2_Part1_KEY`, `Lab2_Part2_KEY`, retitled Lab 2
+    and re-knit; their content is unchanged.
+  - Not done: Lab 1 part 2 (planned: the log plot in a spreadsheet
+    from `data/whooping_cranes.csv` and a first InsightMaker model)
+    and its public lab page; the mini-lecture for Lab 1; the week 1
+    instructor guide still describes the horse lab on Friday (on hold:
+    the instructor wants the lecture and lab plan final before the
+    guide is rebuilt); the
+    site (navbar, schedule, `lab_exponential_growth` title and text)
+    still calls the horse lab Lab 1; the syllabus lab list; which of
+    the later labs merge or shift now that R and density dependence
+    both want Lab 3.
 - **Kick-off lecture redesigned (instructor, Dec. 13, after the first
   build):** the course opens with the role of models, not with
   systems thinking. `systems_thinking` was renamed `why_models`
