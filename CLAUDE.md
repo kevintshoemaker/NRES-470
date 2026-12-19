@@ -151,7 +151,7 @@ Pages serves the `gh-pages` branch; `master` is not the working branch.
     `widgets/lambda_growth.html` on `exponential_growth` (one slider
     for Lambda, the bighorn example, fixed axes so curves can be
     compared; wrapper class `w470exp`, ids prefixed `exp-`). Built
-    Dec. 13, not yet seen by the instructor or committed.
+    Dec. 13.
   - `widgets/linear_growth.html` on `why_models` (Dec. 18): one
     Simulate button that steps N + c year by year. It uses made-up
     numbers (10 cranes, 3 a year) because students work out the real
@@ -813,8 +813,7 @@ Snapshot: Sun., Dec. 13, 2026.
   or keep the optional final (instructor undecided); credits for
   third-party images.
 
-- **Links page rebuilt (Dec. 18; not yet read by the instructor, not
-  committed):** `Links.Rmd` now has sections for this site's own
+- **Links page rebuilt (Dec. 18; not yet read by the instructor):** `Links.Rmd` now has sections for this site's own
   reference pages, campus help, population ecology, InsightMaker, math
   refreshers, R, and going further. It leaves out InsightMaker's AI
   page on purpose (instructor, Dec. 18: students should build models
@@ -838,8 +837,14 @@ Snapshot: Sun., Dec. 13, 2026.
   about 105 minutes with the mini-lecture, which fits the period if
   part 2 is small (aim for 30 to 45 minutes of computer work per lab,
   since the paper part now takes the time that used to go to computer
-  work with help in the room). The week 1 instructor guide has not
-  been updated for any of this (on hold).
+  work with help in the room).
+- **Week 1 instructor guide rebuilt (Dec. 19):** Box
+  `Weekly/Week01/Week01_instructor_guide` now matches the crane
+  lecture (the instructor's edits to `why_models` included: the table
+  of models at the end is gone, the modeling loop schematic is in)
+  and the paper Lab 1, with a 20-minute mini-lecture plan (Claude's
+  draft, not yet reviewed by the instructor). Lab 1 part 2 and its
+  web page are still not written; the guide says so.
 - **Week 2 pacing, for the week 2 thread (instructor asked for these
   notes on Dec. 18; nothing has been decided or trimmed):**
   - `exponential_growth.Rmd` is about 2,850 words for two 50-minute
@@ -885,7 +890,7 @@ Snapshot: Sun., Dec. 13, 2026.
   Dec. 13, to gain doubling time, continuous growth and the guided
   derivation of N0 e^(rt)); R waits until Lab 3 (Feb. 5), probably
   simulating growth with a limit.
-  - Built Dec. 18, not yet read by the instructor, not committed:
+  - Built Dec. 18, not yet read by the instructor:
     Box `Lab1/2027/Lab1_Part1` (sheet and key, 10 points). It has a
     rules box, three solo questions that double as a diagnostic (the
     TA tallies misses), then the crane counts: growth by a
@@ -899,10 +904,7 @@ Snapshot: Sun., Dec. 13, 2026.
     and re-knit; their content is unchanged.
   - Not done: Lab 1 part 2 (planned: the log plot in a spreadsheet
     from `data/whooping_cranes.csv` and a first InsightMaker model)
-    and its public lab page; the mini-lecture for Lab 1; the week 1
-    instructor guide still describes the horse lab on Friday (on hold:
-    the instructor wants the lecture and lab plan final before the
-    guide is rebuilt); the
+    and its public lab page; the
     site (navbar, schedule, `lab_exponential_growth` title and text)
     still calls the horse lab Lab 1; the syllabus lab list; which of
     the later labs merge or shift now that R and density dependence
@@ -936,7 +938,6 @@ Snapshot: Sun., Dec. 13, 2026.
     as well as a curve and the result depends on the starting year.
     Keep it for the stochasticity and PVA weeks.
   - The week 1 handout, key and guide in Box were rewritten to match.
-    Not committed.
 - **Week 1 built (Dec. 13; committed as `37dd25e`; later the same day
   the lecture page was redesigned, see above):**
   - Repo: `systems_thinking.Rmd` (since renamed `why_models.Rmd`; at
