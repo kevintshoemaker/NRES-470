@@ -14,7 +14,9 @@ knitr::opts_chunk$set(echo = TRUE)
 source("_widget.R")   # widget(): places a widget from widgets/ in the page (or the RStudio Viewer)
 ```
 
-![](figures/Human_population_growth_from_1800_to_2000.png){width=50%}
+![](figures/human_population_milestones.png){width=50%}
+
+*The year the human population reached each billion (UN estimates, World Population Prospects 2022).*
 
 ## Central questions of population ecology
 
@@ -28,6 +30,8 @@ source("_widget.R")   # widget(): places a widget from widgets/ in the page (or 
   - What levels of connectivity are needed to maintain sustainable metapopulations?
 
 ![](figures/White-tailed_deer.jpg){width=50%}
+
+*White-tailed deer. Photo: Scott Bauer, USDA Agricultural Research Service (public domain).*
 
 ### Conservation and management
   - Is a focal species or population at risk of extinction?
@@ -48,29 +52,33 @@ Population size, or abundance, is often represented as $N$, and is the most basi
 
 ## Mathematics and population ecology
 
+![](figures/darwin_1854.jpg){width=30%}
+
+*Charles Darwin, around 1854. Photo: Maull & Fox (public domain).*
+
 'Mathematics seems to endow one with a new sense'
   - Charles Darwin
 
 'Like most mathematicians, he takes the hopeful biologist to the edge of the pond, points out that a good swim will help his work, and then pushes him in and leaves him to drown'
   - Charles Elton, in reference to a work by Alfred Lotka
 
-![](figures/1976_Elton.jpg){width=30%}
-
 'The importance of the method is this: if we know certain variables, we can predict certain results which would not normally be predictable or even expected by ecologists. The stage of verification of these mathematical predictions has hardly begun; but their importance cannot be under-estimated.'
   - Charles Elton
 
-Nobody gets pushed into the pond in this class! We will take the math one step at a time, and algebra is as far as you will need to go.
+Nobody gets pushed into the pond in this class! We will take the math one step at a time- and please ask questions if you are confused!
 
 ## Exponential growth: the fundamental principle of population ecology
 
 ![](figures/puffball2.jpg){width=50%}
 
+*A giant puffball in Wisconsin, with a GPS unit for scale. Photo: [Sulfur, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Giant_Puffball.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).*
+
 Giant puffballs produce 7 trillion offspring (12 zeroes!) in one reproductive event
 ... If all of those individuals reached adulthood, the descendants from just two parent puffballs would weigh more than the entire planet in two generations!
 
-The reason? Populations can exhibit **exponential, or multiplicative, growth**, in which each addition to the population expands the rate of population growth (more individuals mean more reproductive output), leading to a **positive feedback loop**.
+The reason? Populations can exhibit **exponential, or multiplicative (or 'geometric') growth**, in which each addition to the population expands the rate of population growth (more individuals mean more reproductive output), leading to a **positive feedback loop**.
 
-![](figures/positivefeedback1.png)
+![](figures/feedback_loop_births.png){width=70%}
 
 **Feedbacks** in systems occur when the input and output rates (e.g., births and deaths) vary depending upon the amount in the stock (e.g., a wild population!).
 
@@ -144,6 +152,8 @@ which could also be written:
 $$\Delta N = r \cdot N_t\qquad \text{(Eq. 8)}$$
 
 where $r$ represents the difference between the per-capita birth and death rates.
+
+In our [first whooping crane model](why_models.html#four-ways-to-describe-a-population-model) we assumed that $\Delta N = c$, the same number every year. Now we have replaced that assumption with $\Delta N = r \cdot N_t$: the change depends on how many animals there are.
 
 This is probably the most fundamental equation of population ecology.
 

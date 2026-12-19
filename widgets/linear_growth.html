@@ -1,0 +1,82 @@
+<div class="w470lin" id="lin-widget">
+<style>
+.w470lin { max-width: 680px; margin: 1em 0 1.5em; font-family: inherit; }
+.w470lin .lin-control { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 6px; }
+.w470lin button { font-size: 17px; font-weight: bold; padding: 6px 20px; color: #fff; background: #2f6690; border: 0; border-radius: 4px; cursor: pointer; }
+.w470lin button:hover, .w470lin button:focus { background: #234d6d; }
+.w470lin .lin-result { font-size: 18px; margin: 0; }
+.w470lin svg { width: 100%; height: auto; display: block; }
+.w470lin .lin-axis text { font-size: 14px; fill: #333; }
+.w470lin .lin-axis line { stroke: #ddd; }
+.w470lin .lin-axis .lin-frame { stroke: #333; }
+.w470lin .lin-title { font-size: 15px; fill: #333; text-anchor: middle; }
+.w470lin .lin-dot { fill: #2f6690; stroke: #fff; stroke-width: 1; }
+</style>
+<div class="lin-control">
+  <button type="button" id="lin-run">Simulate</button>
+  <p class="lin-result" id="lin-result"></p>
+</div>
+<svg id="lin-svg" viewBox="0 0 680 340" role="img"
+     aria-label="Number of cranes over 20 years, starting at 10 and adding 3 each year"></svg>
+<script>
+(function () {
+  // Linear growth, N_(t+1) = N_t + c, worked out one year at a time.
+  // Made-up numbers: the real crane numbers are worked out by hand in class.
+  var N0 = 10, C = 3, YEARS = 20, YMAX = 80, STEP_MS = 300;
+  var NS = "http://www.w3.org/2000/svg";
+  var svg = document.getElementById("lin-svg");
+  var result = document.getElementById("lin-result");
+  var left = 70, right = 660, top = 15, bottom = 285;
+
+  function el(name, attrs, parent, text) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    (parent || svg).appendChild(e);
+    return e;
+  }
+  function x(t) { return left + (right - left) * t / YEARS; }
+  function y(n) { return bottom - (bottom - top) * n / YMAX; }
+
+  // Axes and grid (drawn once)
+  var axis = el("g", { "class": "lin-axis" });
+  for (var g = 0; g <= YMAX; g += 20) {
+    el("line", { x1: left, x2: right, y1: y(g), y2: y(g) }, axis);
+    el("text", { x: left - 8, y: y(g) + 5, "text-anchor": "end" }, axis, g);
+  }
+  for (var k = 0; k <= YEARS; k += 5) {
+    el("text", { x: x(k), y: bottom + 20, "text-anchor": "middle" }, axis, k);
+  }
+  el("line", { "class": "lin-frame", x1: left, x2: right, y1: bottom, y2: bottom }, axis);
+  el("line", { "class": "lin-frame", x1: left, x2: left, y1: top, y2: bottom }, axis);
+  el("text", { "class": "lin-title", x: (left + right) / 2, y: bottom + 45 }, svg, "Time (years)");
+  el("text", { "class": "lin-title", x: 18, y: (top + bottom) / 2,
+               transform: "rotate(-90 18 " + (top + bottom) / 2 + ")" }, svg, "Number of cranes (N)");
+  var dots = el("g", {});
+
+  function dot(t, n) { el("circle", { "class": "lin-dot", r: 5, cx: x(t), cy: y(n) }, dots); }
+
+  var timer = null, t, N;
+  function reset() {
+    clearTimeout(timer);
+    dots.textContent = "";
+    t = 0; N = N0;
+    dot(t, N);
+    result.textContent = "Year 0: " + N + " cranes";
+  }
+  function step() {
+    var before = N;
+    N = N + C;            // the whole model
+    t = t + 1;
+    dot(t, N);
+    result.textContent = "Year " + t + ": " + before + " + " + C + " = " + N + " cranes";
+    if (t < YEARS) timer = setTimeout(step, STEP_MS);
+  }
+  document.getElementById("lin-run").addEventListener("click", function () {
+    reset();
+    timer = setTimeout(step, STEP_MS);
+  });
+  reset();
+})();
+</script>
+</div>

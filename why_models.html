@@ -478,6 +478,9 @@ populations?</h1>
 
 
 <p><img src="figures/prairie_dogs2.jpg" style="width:50.0%" /></p>
+<p><em>Prairie dogs. Photo: <a
+href="https://pixabay.com/photos/prairie-dogs-515487/">Kapa65,
+Pixabay</a> (CC0).</em></p>
 <div id="what-this-course-is-about" class="section level2">
 <h2>What this course is about</h2>
 <p>In this class we will explore key concepts of <em>population
@@ -485,19 +488,19 @@ ecology</em> and how these concepts can be applied to real-world systems
 to support and improve wildlife conservation and management. To take
 this course you should already have a basic grounding in ecology (e.g.,
 BIOL 314, NRES 217) and you should already have taken Wildlife Ecology
-and Management (NRES 310).</p>
+and Management (NRES 310). You may also need to remember a little math
+and calculus!</p>
 <p>By the end of the semester you and your group will have built a
 working <em>population viability analysis</em> (PVA) for a real species
 and used it to recommend a management action. PVA is one of the most
-important tools used by conservation biologists and wildlife managers,
-and nearly everything we do between now and then is practice for it. It
-is never too early to start thinking about a species you would like to
-model!</p>
+important tools used by conservation biologists and wildlife managers.
+It is never too early to start thinking about a species you would like
+to model!</p>
 </div>
 <div id="how-this-class-works" class="section level2">
 <h2>How this class works</h2>
 <p>The details are in the <a href="index.html">syllabus</a> and the <a
-href="schedule.html">schedule</a>. Here is the short version:</p>
+href="schedule.html">schedule</a>. Here’s the short version:</p>
 <ul>
 <li><strong>Lectures</strong> are short, and we break often to work
 problems. Each week you get a printed handout with the questions we will
@@ -506,15 +509,16 @@ the start of Friday lab.</li>
 <li><strong>Laptops and phones stay closed</strong> for most of lecture
 and for the first part of each lab. Bring a pen, paper and a scientific
 calculator (one with <em>e<sup>x</sup></em> and <em>ln</em> keys) to
-every class meeting.</li>
+every class meeting. I’ll bring a stash of calculators with me to each
+lab as well.</li>
 <li><strong>Labs have two parts.</strong> The first part is on paper.
 You start on your own, then compare answers with your lab group and
 finish together, and everyone hands in their own sheet before leaving.
-The second part is done on a computer (InsightMaker, a spreadsheet or R)
-and is due the following week.</li>
+The second part is done on a computer (e.g., using InsightMaker, a
+spreadsheet or R) and is due before lab the following week.</li>
 <li><strong>AI tools</strong> are welcome for some tasks and not for
-others. Every question in the second part of a lab says which. See the
-syllabus for the reasoning.</li>
+others. Every question in the second part of each lab has a
+recommendation (AI encouraged or AI discouraged).</li>
 <li><strong>Textbook:</strong> there is nothing to buy. These web pages
 and the handouts are the main materials, and other readings are posted
 on WebCampus.</li>
@@ -568,16 +572,17 @@ start of each winter)</caption>
 there will be in 2010? Write down your best guess, without calculating
 anything.</p>
 <p>If we compare guesses around the room, we will get many different
-numbers. Everyone who guessed used some kind of model: a picture in
-their head of how the population changes from year to year. The trouble
-with a model that lives in your head is that nobody else can see what
-you assumed, and so nobody can check it or improve it. Most of this
-course is about getting those assumptions out of our heads and onto
-paper, where we can test them.</p>
+numbers. Everyone used some kind of mental model: a picture in their
+head of how the population changes from year to year. The trouble with a
+mental model is that nobody else can see what you assumed, and so nobody
+can check it or build/improve upon it!</p>
 </div>
 <div id="nature-is-complicated" class="section level2">
 <h2>Nature is complicated</h2>
 <p><img src="figures/FoodWeb1.jpg" style="width:50.0%" /></p>
+<p><em>A freshwater and terrestrial food web. Diagram: <a
+href="https://commons.wikimedia.org/wiki/File:FoodWeb.jpg">Thompsma,
+Wikimedia Commons</a> (CC0).</em></p>
 <p>Ecology is messy. When we work in natural environments, we are
 dealing with <em>inherently complex systems</em>. <em>All elements in a
 natural system are connected</em>, full of dynamic interactions.
@@ -586,8 +591,8 @@ these linkages are what makes ecology messy, but also endlessly
 fascinating.</p>
 <p>We can think of humans as just another element in these complex
 systems. And wildlife conservation and management is the task of
-manipulating these linkages to meet societal objectives for natural
-systems.</p>
+manipulating or intervening in these coupled human/natural systems to
+meet societal objectives using whatever dials and knobs we can.</p>
 <p>When many interacting parts are linked together, the whole system
 often behaves in ways that you would never guess from looking at the
 parts one at a time. These are called <strong>emergent
@@ -599,35 +604,31 @@ lynx-hare example</a></p>
 species weren’t there. The cycles are an <em>emergent property</em> of
 the two-species system! (We will come back to predators and prey later
 in the course.)</p>
+</div>
+<div id="a-model-is-a-simplification" class="section level2">
+<h2>A model is a simplification</h2>
 <p><strong>Question:</strong> Name three things that affect how many
-whooping cranes there are.</p>
-</div>
-<div id="a-model-is-a-simplification-on-purpose" class="section level2">
-<h2>A model is a simplification, on purpose</h2>
-<p>Your list of three things could easily have been a list of thirty:
-blue crabs to eat in the Texas marshes, drought on the nesting grounds,
-power lines along the migration route, hurricanes, predators, disease,
-the age of each bird, and on and on. We can’t put all of that in a
-model, and we shouldn’t try. A model that includes everything is as hard
-to understand as the real system, and we don’t have the data to build it
-anyway.</p>
+whooping cranes there are in the world.</p>
+<p>Your list of three things could easily have been a list of thirty! A
+model that includes <em>everything</em> is as hard to understand as the
+real system, and it doesn’t really accomplish anything useful.</p>
 <p>So a <strong>model</strong> is a simplified description of a real
-system, and the simplifying is done on purpose. The hard thinking in
-modeling is deciding what we have to include to answer our question and
-what we can safely ignore. We will make that decision over and over in
-this course, and it never gets easy!</p>
+system. The hard thinking in modeling is deciding what we have to
+include to answer our question and what we can safely ignore.</p>
 <p>In this class we always start with the simplest model we can think
-of. Then we ask what it gets wrong, and we add only what we need to fix
-that.</p>
+of. Then we ask what it gets wrong, and we build up the complexity
+deliberately, piece by piece- and only if we determine we really NEED
+it!</p>
 </div>
-<div id="one-model-four-ways-to-write-it" class="section level2">
-<h2>One model, four ways to write it</h2>
-<p>We will write nearly every model in this course in four ways. Here
-they are for the simplest model of the crane flock I can think of.</p>
+<div id="four-ways-to-describe-a-population-model"
+class="section level2">
+<h2>Four ways to describe a population model</h2>
+<p>We will write nearly every model in this course in four ways: words,
+diagram, equation, simulation. With the cranes as our running
+example:</p>
 <p><strong>In words.</strong> “The flock grows by the same number of
 cranes every year.”</p>
-<p><strong>As a diagram.</strong> We will draw populations with two
-building blocks:</p>
+<p><strong>As a diagram.</strong></p>
 <ul>
 <li>A <strong>stock</strong> is a quantity of something that can pile up
 or drain away: water in a bathtub, dollars in a bank account, whooping
@@ -637,44 +638,142 @@ stock: water coming in through the faucet (a flow in) or leaving through
 the drain (a flow out). For our cranes, chicks that survive to join the
 flock are a flow in and deaths are a flow out.</li>
 </ul>
+<p>Here is the bathtub. The box is the stock and the arrows are the
+flows:</p>
+<p><img src="why_models_files/figure-html/bathtub-1.png" alt="Stock-and-flow diagram of a bathtub: an arrow labeled Faucet flows into a box labeled Water in tub, and an arrow labeled Drain flows out of it." width="624" /></p>
+<p><img src="why_models_files/figure-html/crane-stock-1.png" alt="Stock-and-flow diagram of a bathtub: an arrow labeled Faucet flows into a box labeled Water in tub, and an arrow labeled Drain flows out of it." width="624" /></p>
 <p>A stock only changes through its flows. If the flow in is larger than
 the flow out, the stock increases over time. If the flow out is larger,
 the stock decreases. If they are equal, the stock does not change.</p>
 <p><strong>As an equation.</strong> If <span
 class="math inline">\(N_t\)</span> is the number of cranes in year <span
-class="math inline">\(t\)</span>, and <span
-class="math inline">\(c\)</span> is the number added each year:</p>
+class="math inline">\(t\)</span>, then next year’s number is this year’s
+number plus the change:</p>
+<p><span class="math inline">\(N_{t+1} = N_t + \Delta N\)</span></p>
+<p>Read <span class="math inline">\(\Delta N\)</span> as “the change in
+N”. It is one symbol, not <span class="math inline">\(\Delta\)</span>
+times <span class="math inline">\(N\)</span>. This equation is true for
+any population. To make it a model, we have to say something about <span
+class="math inline">\(\Delta N\)</span>. Our assumption is that the
+change is the same every year, a constant we will call <span
+class="math inline">\(c\)</span>:</p>
+<p><span class="math inline">\(\Delta N = c\)</span></p>
+<p>So our first model is:</p>
 <p><span class="math inline">\(N_{t+1} = N_t + c\)</span></p>
 <p><strong>As a simulation.</strong> Start with the number of cranes in
 the first year, apply the equation to get the next year, and repeat. You
 can do this by hand in a table, in a spreadsheet, in InsightMaker or in
 R.</p>
+<p>Press the button to simulate a made-up flock that starts with 10
+cranes and adds 3 every year:</p>
+<div class="w470lin" id="lin-widget">
+<style>
+.w470lin { max-width: 680px; margin: 1em 0 1.5em; font-family: inherit; }
+.w470lin .lin-control { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 6px; }
+.w470lin button { font-size: 17px; font-weight: bold; padding: 6px 20px; color: #fff; background: #2f6690; border: 0; border-radius: 4px; cursor: pointer; }
+.w470lin button:hover, .w470lin button:focus { background: #234d6d; }
+.w470lin .lin-result { font-size: 18px; margin: 0; }
+.w470lin svg { width: 100%; height: auto; display: block; }
+.w470lin .lin-axis text { font-size: 14px; fill: #333; }
+.w470lin .lin-axis line { stroke: #ddd; }
+.w470lin .lin-axis .lin-frame { stroke: #333; }
+.w470lin .lin-title { font-size: 15px; fill: #333; text-anchor: middle; }
+.w470lin .lin-dot { fill: #2f6690; stroke: #fff; stroke-width: 1; }
+</style>
+<div class="lin-control">
+  <button type="button" id="lin-run">Simulate</button>
+  <p class="lin-result" id="lin-result"></p>
+</div>
+<svg id="lin-svg" viewBox="0 0 680 340" role="img"
+     aria-label="Number of cranes over 20 years, starting at 10 and adding 3 each year"></svg>
+<script>
+(function () {
+  // Linear growth, N_(t+1) = N_t + c, worked out one year at a time.
+  // Made-up numbers: the real crane numbers are worked out by hand in class.
+  var N0 = 10, C = 3, YEARS = 20, YMAX = 80, STEP_MS = 300;
+  var NS = "http://www.w3.org/2000/svg";
+  var svg = document.getElementById("lin-svg");
+  var result = document.getElementById("lin-result");
+  var left = 70, right = 660, top = 15, bottom = 285;
+
+  function el(name, attrs, parent, text) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    (parent || svg).appendChild(e);
+    return e;
+  }
+  function x(t) { return left + (right - left) * t / YEARS; }
+  function y(n) { return bottom - (bottom - top) * n / YMAX; }
+
+  // Axes and grid (drawn once)
+  var axis = el("g", { "class": "lin-axis" });
+  for (var g = 0; g <= YMAX; g += 20) {
+    el("line", { x1: left, x2: right, y1: y(g), y2: y(g) }, axis);
+    el("text", { x: left - 8, y: y(g) + 5, "text-anchor": "end" }, axis, g);
+  }
+  for (var k = 0; k <= YEARS; k += 5) {
+    el("text", { x: x(k), y: bottom + 20, "text-anchor": "middle" }, axis, k);
+  }
+  el("line", { "class": "lin-frame", x1: left, x2: right, y1: bottom, y2: bottom }, axis);
+  el("line", { "class": "lin-frame", x1: left, x2: left, y1: top, y2: bottom }, axis);
+  el("text", { "class": "lin-title", x: (left + right) / 2, y: bottom + 45 }, svg, "Time (years)");
+  el("text", { "class": "lin-title", x: 18, y: (top + bottom) / 2,
+               transform: "rotate(-90 18 " + (top + bottom) / 2 + ")" }, svg, "Number of cranes (N)");
+  var dots = el("g", {});
+
+  function dot(t, n) { el("circle", { "class": "lin-dot", r: 5, cx: x(t), cy: y(n) }, dots); }
+
+  var timer = null, t, N;
+  function reset() {
+    clearTimeout(timer);
+    dots.textContent = "";
+    t = 0; N = N0;
+    dot(t, N);
+    result.textContent = "Year 0: " + N + " cranes";
+  }
+  function step() {
+    var before = N;
+    N = N + C;            // the whole model
+    t = t + 1;
+    dot(t, N);
+    result.textContent = "Year " + t + ": " + before + " + " + C + " = " + N + " cranes";
+    if (t < YEARS) timer = setTimeout(step, STEP_MS);
+  }
+  document.getElementById("lin-run").addEventListener("click", function () {
+    reset();
+    timer = setTimeout(step, STEP_MS);
+  });
+  reset();
+})();
+</script>
+</div>
 <div id="why-bother-with-the-equation" class="section level3">
 <h3>Why bother with the equation?</h3>
-<p>Many of you would be happy to skip that third one! Here is why we
-won’t.</p>
 <p>Words are easy to read, but they are vague. “The population grows
 over time” could mean a hundred different things. An equation can only
-mean one thing, so two people who read it will make the same prediction,
-and when the prediction fails we know what was wrong.</p>
-<p>An equation can also save a lot of work. If we add <span
+mean one thing, so two people who read it will make the same prediction.
+And when the prediction fails we know what was wrong!</p>
+<p>An equation can also make our lives much easier. If we add <span
 class="math inline">\(c\)</span> cranes every year, then after <span
 class="math inline">\(t\)</span> years we have added <span
 class="math inline">\(c \times t\)</span> cranes:</p>
 <p><span class="math inline">\(N_t = N_0 + c \times t\)</span></p>
 <p>Here <span class="math inline">\(N_0\)</span> is the number of cranes
 we started with. With this equation we can jump straight to any year
-without working through all the years in between, and we can turn it
-around to ask <em>when</em> the flock will reach a certain size.</p>
+without working through all the years in between. Also it’s easy to turn
+our original question around to ask <em>at what year</em> the flock will
+reach a certain size (instead of what size the population will be at
+some year).</p>
 </div>
 <div id="why-bother-with-simulation" class="section level3">
 <h3>Why bother with simulation?</h3>
-<p>For simple models, a little algebra gives us the answer. But as we
-add realism (birds of different ages, good years and bad years, limits
-on food) the algebra gets hard and then impossible. A computer doesn’t
-care: it will apply the rules one year at a time, for as many years as
-we like. That is why we will use both in this course. We write the model
-as math so that it is clear, and we simulate it to see what it does.</p>
+<p>As we add realism (birds of different ages, good years and bad years,
+limits on food, dispersal and migration processes) the math gets hard –
+and often impossible! But our computers don’t care: they will apply the
+rules over and over again, for as many years as we like. The math is
+still important- we write the model as math so that it is clear and
+unambiguous. Then we simulate to see what it does!</p>
 </div>
 </div>
 <div id="in-class-exercise-a-first-model-for-the-cranes"
@@ -685,12 +784,14 @@ class="section level2">
 International Crane Foundation, Wisconsin). Photo: Rondiel, Wikimedia
 Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC
 BY-SA 3.0</a>.</em></p>
-<p>We will work through this on the week 1 handout, in pairs, with
-laptops closed.</p>
+<p>We will work through this on the week 1 handout, with laptops closed.
+Start on your own for the first few minutes and get as far as you can.
+Then pair up with a neighbor, compare answers, and finish together.</p>
 <ol style="list-style-type: decimal">
 <li><p>Use the 1940 and 1960 counts in the table above to work out how
-many cranes were added per year, on average. This is <span
-class="math inline">\(c\)</span>.</p></li>
+many cranes were added per year, on average. Our model assumes that this
+change, <span class="math inline">\(\Delta N\)</span>, is the same every
+year, so this number is <span class="math inline">\(c\)</span>.</p></li>
 <li><p>The counts only tell us the <em>net</em> change each year. For
 the diagram, suppose that each year 3.5 chicks survive to join the flock
 and 3 cranes die (I made up this split). Draw the model as a
@@ -712,18 +813,17 @@ does it compare with your guess?</p></li>
 the counts through the winter that began in 2014:</p>
 <p><img src="why_models_files/figure-html/crane-counts-1.png" width="624" /></p>
 <p>On the handout, draw your model’s line on this graph.</p>
-<p><strong>Question:</strong> Where does the model do well? Where does
-it fail, and in which direction?</p>
-<p><strong>Discussion:</strong> Our model says that the same number of
-cranes is added every year, no matter how many cranes there are. What
-would you change first to make the model more realistic?</p>
+<p><strong>Question:</strong> Where (in time) does the model do well?
+Where does it fail the worst?</p>
+<p><strong>Discussion:</strong> What would you change first to make the
+model more realistic?</p>
 <p>Notice that the real counts bounce up and down from year to year, and
 our model does not. That is something else the model leaves out. We will
-deal with it later in the course.</p>
+deal with that later!</p>
 <p>(The flock has kept growing. Since the winter of 2011 the U.S. Fish
 and Wildlife Service has estimated its size from aerial sample surveys,
 in place of counting every bird, and recent estimates are above 500
-cranes.)</p>
+cranes!)</p>
 </div>
 <div id="all-models-are-wrong" class="section level2">
 <h2>All models are wrong</h2>
@@ -746,17 +846,19 @@ ways that will come up all semester:</p>
 what we assumed, so when the cranes did something different, we learned
 which assumption to throw out. A population that follows a simple model
 tells us something, and so does a population that doesn’t.</li>
-<li><strong>Management.</strong> Every number in a model is a dial we
-can turn. Fewer cranes killed by collisions with power lines means a
-smaller flow out of the stock, and we can ask the model how much
-difference that would make before anybody spends money on it. Applied
-population ecology is mostly this: working out which dials we can reach,
-and what happens when we turn them.</li>
+<li><strong>Management.</strong> Every variable (parameter) in a model
+is a dial we can turn. Fewer cranes killed by collisions with power
+lines means a smaller flow out of the stock, and we can use the model to
+test how much that would matter for the population before anybody spends
+money on it. Applied population ecology is mostly working out which
+dials we can turn, and which dial settings lead to the best
+outcomes.</li>
 </ul>
-<p>So we will go around the same loop many times: ask a question, decide
+<p>We will go around the same loop many times: ask a question, decide
 what to include, write the model down as math, simulate it, compare it
 with data, and then ask whether our understanding fits what we see and
 whether the model is doing its job.</p>
+<p><img src="why_models_files/figure-html/modeling-loop-1.png" alt="A loop of six steps: ask a question, decide what to include, write the model as math, simulate it, compare it with data, and ask whether it fits and whether it is useful. The last step leads back to the first." width="624" /></p>
 <p>In this class (and beyond), <em>don’t be afraid to model messy
 systems</em>. And above all, <strong>don’t be afraid to be
 wrong</strong> - that attitude is the enemy of learning! When we build
@@ -766,64 +868,6 @@ trying, stay positive, and have fun with it!</p>
 <p>Of course, this means not just reading and listening to lectures, it
 means <em>learning by doing</em>. In this course the doing starts on
 paper, where you can see every step, and then moves to the computer.</p>
-</div>
-<div id="where-the-course-goes-from-here" class="section level2">
-<h2>Where the course goes from here</h2>
-<p>Each part of the course starts from a model and asks what it leaves
-out:</p>
-<table>
-<colgroup>
-<col width="27%" />
-<col width="72%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th align="left">Model</th>
-<th align="left">What we add</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td align="left">Straight-line growth (today)</td>
-<td align="left">nothing yet: the same number is added every year</td>
-</tr>
-<tr class="even">
-<td align="left">Exponential growth</td>
-<td align="left">births and deaths depend on how many animals there
-are</td>
-</tr>
-<tr class="odd">
-<td align="left">Logistic growth</td>
-<td align="left">crowding: growth slows as resources run short</td>
-</tr>
-<tr class="even">
-<td align="left">Age-structured models</td>
-<td align="left">young and old animals survive and reproduce at
-different rates</td>
-</tr>
-<tr class="odd">
-<td align="left">Stochastic models</td>
-<td align="left">good years, bad years and plain luck</td>
-</tr>
-<tr class="even">
-<td align="left">Population viability analysis</td>
-<td align="left">all of the above, used to compare management options
-for a real species</td>
-</tr>
-<tr class="odd">
-<td align="left">Interacting species</td>
-<td align="left">competitors, predators and prey</td>
-</tr>
-<tr class="even">
-<td align="left">Metapopulations</td>
-<td align="left">several populations linked by animals moving among
-them</td>
-</tr>
-</tbody>
-</table>
-<p>Every model in this table is still far simpler than a real
-population, and every one of them is used by working wildlife
-biologists.</p>
 </div>
 <div id="insightmaker" class="section level2">
 <h2>InsightMaker</h2>

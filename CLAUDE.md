@@ -152,6 +152,11 @@ Pages serves the `gh-pages` branch; `master` is not the working branch.
     for Lambda, the bighorn example, fixed axes so curves can be
     compared; wrapper class `w470exp`, ids prefixed `exp-`). Built
     Dec. 13, not yet seen by the instructor or committed.
+  - `widgets/linear_growth.html` on `why_models` (Dec. 18): one
+    Simulate button that steps N + c year by year. It uses made-up
+    numbers (10 cranes, 3 a year) because students work out the real
+    crane numbers by hand on the week 1 handout. Class `w470lin`, ids
+    prefixed `lin-`.
   - **Widget or InsightMaker? (instructor, Dec. 13, 2026):** a simple
     demo that illustrates one specific learning objective is an
     embedded widget; a more complex demo with many sliders is an
@@ -164,6 +169,21 @@ Pages serves the `gh-pages` branch; `master` is not the working branch.
     the page as JSON and the widget reads `window.widgetData["name"]`.
   - Scope each widget's CSS under a wrapper class and prefix its element
     ids, so several widgets can share a page.
+- **Model diagrams (Dec. 18, 2026):** `_diagrams.R` at the repo root
+  has base R helpers; `source("_diagrams.R")` in the setup chunk.
+  `stock_flow()` draws one stock with its flows, plus optional rate
+  variables and feedback links (the exponential growth diagram).
+  `life_cycle(A)` draws a life cycle from a transition matrix (FROM
+  the column, TO the row), with numbers or symbols such as `"F[3]"`.
+  `step_loop()` draws steps in a cycle (the modeling loop).
+  Use these so diagrams look the same across pages, and give the
+  chunk a `fig.alt`. First use: `why_models` (bathtub, then
+  cranes; the instructor added the crane one).
+- **Notation for the first model (instructor, Dec. 18, 2026):** start
+  from N_{t+1} = N_t + Delta N, true for any population, then state
+  the assumption Delta N = c. Use c after that, so the constant is
+  not mistaken for a general rule. Each later model replaces the
+  Delta N line (week 2: Delta N = r N_t).
 - **License (instructor, Dec. 13, 2026):** text, figures made for the
   course and widgets are CC BY-NC-SA 4.0; R code is MIT (`LICENSE.md`).
   Every page carries a footer notice from `_footer.html`, set through
@@ -175,6 +195,19 @@ Pages serves the `gh-pages` branch; `master` is not the working branch.
   pass): credit or replace third-party images in `figures/`, which the
   license does not cover. The instructor was pointed to UNR's
   intellectual property policy; not checked by Claude.
+  - **Image sources checked so far (Dec. 18):** all images on
+    `why_models` (kept, with credits; the prairie dogs photo was CC0
+    on Pixabay in 2015) and on `exponential_growth`. On the latter,
+    the Elton portrait (Tyler Prize site, all rights reserved) and the
+    feedback diagram (no source found) were replaced, along with the
+    human population graph; the two drawn figures come from
+    `code/make_growth_figures.R`. `PVA1_421` got the same new figures,
+    but its other images have not been checked. No openly licensed
+    portrait of Elton was found on Wikimedia Commons.
+  - **How to check one:** compare the file's SHA-1 with Wikimedia
+    Commons and English Wikipedia (API `list=allimages`, `aisha1`),
+    then TinEye for the rest. The credit goes in italics under the
+    image.
 - **Hidden "where to land" notes (instructor, Dec. 13, 2026; as in
   NRES 746 and NRES 701A):** right under each discussion question or
   in-page prompt on a topic page, a ```` ```{asis, echo=FALSE} ````

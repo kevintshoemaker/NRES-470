@@ -15,24 +15,29 @@ knitr::opts_chunk$set(echo = TRUE)
 # Winter counts of the Aransas-Wood Buffalo whooping crane flock
 # (year = the year each winter began)
 cranes <- read.csv("data/whooping_cranes.csv")
+
+source("_widget.R")     # widget(): places a widget from widgets/ in the page
+source("_diagrams.R")   # stock_flow() and life_cycle(): model diagrams
 ```
 
 ![](figures/prairie_dogs2.jpg){width=50%}
 
+*Prairie dogs. Photo: [Kapa65, Pixabay](https://pixabay.com/photos/prairie-dogs-515487/) (CC0).*
+
 ## What this course is about
 
-In this class we will explore key concepts of *population ecology* and how these concepts can be applied to real-world systems to support and improve wildlife conservation and management. To take this course you should already have a basic grounding in ecology (e.g., BIOL 314, NRES 217) and you should already have taken Wildlife Ecology and Management (NRES 310).
+In this class we will explore key concepts of *population ecology* and how these concepts can be applied to real-world systems to support and improve wildlife conservation and management. To take this course you should already have a basic grounding in ecology (e.g., BIOL 314, NRES 217) and you should already have taken Wildlife Ecology and Management (NRES 310). You may also need to remember a little math and calculus!
 
-By the end of the semester you and your group will have built a working *population viability analysis* (PVA) for a real species and used it to recommend a management action. PVA is one of the most important tools used by conservation biologists and wildlife managers, and nearly everything we do between now and then is practice for it. It is never too early to start thinking about a species you would like to model!
+By the end of the semester you and your group will have built a working *population viability analysis* (PVA) for a real species and used it to recommend a management action. PVA is one of the most important tools used by conservation biologists and wildlife managers. It is never too early to start thinking about a species you would like to model!
 
 ## How this class works
 
-The details are in the [syllabus](index.html) and the [schedule](schedule.html). Here is the short version:
+The details are in the [syllabus](index.html) and the [schedule](schedule.html). Here's the short version:
 
 - **Lectures** are short, and we break often to work problems. Each week you get a printed handout with the questions we will work through in class. You fill it in during lecture and turn it in at the start of Friday lab.
-- **Laptops and phones stay closed** for most of lecture and for the first part of each lab. Bring a pen, paper and a scientific calculator (one with *e^x^* and *ln* keys) to every class meeting.
-- **Labs have two parts.** The first part is on paper. You start on your own, then compare answers with your lab group and finish together, and everyone hands in their own sheet before leaving. The second part is done on a computer (InsightMaker, a spreadsheet or R) and is due the following week.
-- **AI tools** are welcome for some tasks and not for others. Every question in the second part of a lab says which. See the syllabus for the reasoning.
+- **Laptops and phones stay closed** for most of lecture and for the first part of each lab. Bring a pen, paper and a scientific calculator (one with *e^x^* and *ln* keys) to every class meeting. I'll bring a stash of calculators with me to each lab as well.
+- **Labs have two parts.** The first part is on paper. You start on your own, then compare answers with your lab group and finish together, and everyone hands in their own sheet before leaving. The second part is done on a computer (e.g., using InsightMaker, a spreadsheet or R) and is due before lab the following week.
+- **AI tools** are welcome for some tasks and not for others. Every question in the second part of each lab has a recommendation (AI encouraged or AI discouraged). 
 - **Textbook:** there is nothing to buy. These web pages and the handouts are the main materials, and other readings are posted on WebCampus.
 - **Software:** [InsightMaker](https://insightmaker.com/) (free, runs in a web browser), [R](https://cran.r-project.org/) with [RStudio](https://posit.co/download/rstudio-desktop/), and a spreadsheet program (Excel or Google Sheets).
 
@@ -56,15 +61,17 @@ knitr::kable(t(setNames(shown$cranes, shown$year)),
 
 **Question:** How many whooping cranes do you think there will be in 2010? Write down your best guess, without calculating anything.
 
-If we compare guesses around the room, we will get many different numbers. Everyone who guessed used some kind of model: a picture in their head of how the population changes from year to year. The trouble with a model that lives in your head is that nobody else can see what you assumed, and so nobody can check it or improve it. Most of this course is about getting those assumptions out of our heads and onto paper, where we can test them.
+If we compare guesses around the room, we will get many different numbers. Everyone used some kind of mental model: a picture in their head of how the population changes from year to year. The trouble with a mental model is that nobody else can see what you assumed, and so nobody can check it or build/improve upon it!
 
 ## Nature is complicated
 
 ![](figures/FoodWeb1.jpg){width=50%}
 
+*A freshwater and terrestrial food web. Diagram: [Thompsma, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:FoodWeb.jpg) (CC0).*
+
 Ecology is messy. When we work in natural environments, we are dealing with *inherently complex systems*. _All elements in a natural system are connected_, full of dynamic interactions. Interactions among organisms, between organisms and their environments -- these linkages are what makes ecology messy, but also endlessly fascinating.
 
-We can think of humans as just another element in these complex systems. And wildlife conservation and management is the task of manipulating these linkages to meet societal objectives for natural systems.
+We can think of humans as just another element in these complex systems. And wildlife conservation and management is the task of manipulating or intervening in these coupled human/natural systems to meet societal objectives using whatever dials and knobs we can.
 
 When many interacting parts are linked together, the whole system often behaves in ways that you would never guess from looking at the parts one at a time. These are called **emergent properties**: properties of a system that are not properties of any of its parts. Take a classic predator-prey system:
 
@@ -72,50 +79,77 @@ When many interacting parts are linked together, the whole system often behaves 
 
 Neither the lynx nor the hare population would cycle if the other species weren't there. The cycles are an *emergent property* of the two-species system! (We will come back to predators and prey later in the course.)
 
-**Question:** Name three things that affect how many whooping cranes there are.
+## A model is a simplification
 
-## A model is a simplification, on purpose
+**Question:** Name three things that affect how many whooping cranes there are in the world.
 
-Your list of three things could easily have been a list of thirty: blue crabs to eat in the Texas marshes, drought on the nesting grounds, power lines along the migration route, hurricanes, predators, disease, the age of each bird, and on and on. We can't put all of that in a model, and we shouldn't try. A model that includes everything is as hard to understand as the real system, and we don't have the data to build it anyway.
+```{asis, echo=FALSE}
+*Land:* crabs to eat in the Texas marshes, drought on the nesting grounds, mortality at power lines along their migration route, hurricanes, predators, disease, the age structure of the population, and on and on.
+```
 
-So a **model** is a simplified description of a real system, and the simplifying is done on purpose. The hard thinking in modeling is deciding what we have to include to answer our question and what we can safely ignore. We will make that decision over and over in this course, and it never gets easy!
+Your list of three things could easily have been a list of thirty! A model that includes *everything* is as hard to understand as the real system, and it doesn't really accomplish anything useful.
 
-In this class we always start with the simplest model we can think of. Then we ask what it gets wrong, and we add only what we need to fix that.
+So a **model** is a simplified description of a real system. The hard thinking in modeling is deciding what we have to include to answer our question and what we can safely ignore. 
 
-## One model, four ways to write it
+In this class we always start with the simplest model we can think of. Then we ask what it gets wrong, and we build up the complexity deliberately, piece by piece- and only if we determine we really NEED it!
 
-We will write nearly every model in this course in four ways. Here they are for the simplest model of the crane flock I can think of.
+## Four ways to describe a population model
+
+We will write nearly every model in this course in four ways: words, diagram, equation, simulation. With the cranes as our running example:
 
 **In words.** "The flock grows by the same number of cranes every year."
 
-**As a diagram.** We will draw populations with two building blocks:
+**As a diagram.** 
 
 - A **stock** is a quantity of something that can pile up or drain away: water in a bathtub, dollars in a bank account, whooping cranes in the flock.
 - A **flow** is a rate at which stuff enters or leaves a stock: water coming in through the faucet (a flow in) or leaving through the drain (a flow out). For our cranes, chicks that survive to join the flock are a flow in and deaths are a flow out.
 
+Here is the bathtub. The box is the stock and the arrows are the flows:
+
+```{r bathtub, echo=FALSE, fig.width=6.5, fig.height=1.6, fig.alt="Stock-and-flow diagram of a bathtub: an arrow labeled Faucet flows into a box labeled Water in tub, and an arrow labeled Drain flows out of it."}
+stock_flow("Water in tub", "Faucet", "Drain")
+```
+
+
+```{r crane-stock, echo=FALSE, fig.width=6.5, fig.height=1.6, fig.alt="Stock-and-flow diagram of a bathtub: an arrow labeled Faucet flows into a box labeled Water in tub, and an arrow labeled Drain flows out of it."}
+stock_flow("Cranes", "Births", "Deaths")
+```
+
 A stock only changes through its flows. If the flow in is larger than the flow out, the stock increases over time. If the flow out is larger, the stock decreases. If they are equal, the stock does not change.
 
-**As an equation.** If $N_t$ is the number of cranes in year $t$, and $c$ is the number added each year:
+**As an equation.** If $N_t$ is the number of cranes in year $t$, then next year's number is this year's number plus the change:
+
+$N_{t+1} = N_t + \Delta N$
+
+Read $\Delta N$ as "the change in N". It is one symbol, not $\Delta$ times $N$. This equation is true for any population. To make it a model, we have to say something about $\Delta N$. Our assumption is that the change is the same every year, a constant we will call $c$:
+
+$\Delta N = c$
+
+So our first model is:
 
 $N_{t+1} = N_t + c$
 
 **As a simulation.** Start with the number of cranes in the first year, apply the equation to get the next year, and repeat. You can do this by hand in a table, in a spreadsheet, in InsightMaker or in R.
 
+Press the button to simulate a made-up flock that starts with 10 cranes and adds 3 every year:
+
+```{r linear-widget, echo=FALSE}
+widget("linear_growth.html")
+```
+
 ### Why bother with the equation?
 
-Many of you would be happy to skip that third one! Here is why we won't.
+Words are easy to read, but they are vague. "The population grows over time" could mean a hundred different things. An equation can only mean one thing, so two people who read it will make the same prediction. And when the prediction fails we know what was wrong!
 
-Words are easy to read, but they are vague. "The population grows over time" could mean a hundred different things. An equation can only mean one thing, so two people who read it will make the same prediction, and when the prediction fails we know what was wrong.
-
-An equation can also save a lot of work. If we add $c$ cranes every year, then after $t$ years we have added $c \times t$ cranes:
+An equation can also make our lives much easier. If we add $c$ cranes every year, then after $t$ years we have added $c \times t$ cranes:
 
 $N_t = N_0 + c \times t$
 
-Here $N_0$ is the number of cranes we started with. With this equation we can jump straight to any year without working through all the years in between, and we can turn it around to ask *when* the flock will reach a certain size.
+Here $N_0$ is the number of cranes we started with. With this equation we can jump straight to any year without working through all the years in between. Also it's easy to turn our original question around to ask *at what year* the flock will reach a certain size (instead of what size the population will be at some year).
 
 ### Why bother with simulation?
 
-For simple models, a little algebra gives us the answer. But as we add realism (birds of different ages, good years and bad years, limits on food) the algebra gets hard and then impossible. A computer doesn't care: it will apply the rules one year at a time, for as many years as we like. That is why we will use both in this course. We write the model as math so that it is clear, and we simulate it to see what it does.
+As we add realism (birds of different ages, good years and bad years, limits on food, dispersal and migration processes) the math gets hard -- and often impossible! But our computers don't care: they will apply the rules over and over again, for as many years as we like. The math is still important- we write the model as math so that it is clear and unambiguous. Then we simulate to see what it does!
 
 ## In-class exercise: a first model for the cranes
 
@@ -123,9 +157,9 @@ For simple models, a little algebra gives us the answer. But as we add realism (
 
 *A pair of whooping cranes at their nest (captive birds at the International Crane Foundation, Wisconsin). Photo: Rondiel, Wikimedia Commons, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).*
 
-We will work through this on the week 1 handout, in pairs, with laptops closed.
+We will work through this on the week 1 handout, with laptops closed. Start on your own for the first few minutes and get as far as you can. Then pair up with a neighbor, compare answers, and finish together.
 
-1. Use the 1940 and 1960 counts in the table above to work out how many cranes were added per year, on average. This is $c$.
+1. Use the 1940 and 1960 counts in the table above to work out how many cranes were added per year, on average. Our model assumes that this change, $\Delta N$, is the same every year, so this number is $c$.
 
 2. The counts only tell us the *net* change each year. For the diagram, suppose that each year 3.5 chicks survive to join the flock and 3 cranes die (I made up this split). Draw the model as a stock-and-flow diagram: a box for the stock, an arrow into the box for the flow in, and an arrow out of the box for the flow out. Label each part.
 
@@ -149,13 +183,13 @@ legend("topleft", pch = 16, col = c("steelblue", "black"), bty = "n",
 
 On the handout, draw your model's line on this graph.
 
-**Question:** Where does the model do well? Where does it fail, and in which direction?
+**Question:** Where (in time) does the model do well? Where does it fail the worst?
 
-**Discussion:** Our model says that the same number of cranes is added every year, no matter how many cranes there are. What would you change first to make the model more realistic?
+**Discussion:** What would you change first to make the model more realistic?
 
-Notice that the real counts bounce up and down from year to year, and our model does not. That is something else the model leaves out. We will deal with it later in the course.
+Notice that the real counts bounce up and down from year to year, and our model does not. That is something else the model leaves out. We will deal with that later!
 
-(The flock has kept growing. Since the winter of 2011 the U.S. Fish and Wildlife Service has estimated its size from aerial sample surveys, in place of counting every bird, and recent estimates are above 500 cranes.)
+(The flock has kept growing. Since the winter of 2011 the U.S. Fish and Wildlife Service has estimated its size from aerial sample surveys, in place of counting every bird, and recent estimates are above 500 cranes!)
 
 ## All models are wrong
 
@@ -166,30 +200,19 @@ A famous statistician ([George Box](https://en.wikipedia.org/wiki/George_E._P._B
 Our crane model was wrong. Was it useful? I would say yes, in two ways that will come up all semester:
 
 - **Understanding.** The model was a clear statement of what we assumed, so when the cranes did something different, we learned which assumption to throw out. A population that follows a simple model tells us something, and so does a population that doesn't.
-- **Management.** Every number in a model is a dial we can turn. Fewer cranes killed by collisions with power lines means a smaller flow out of the stock, and we can ask the model how much difference that would make before anybody spends money on it. Applied population ecology is mostly this: working out which dials we can reach, and what happens when we turn them.
+- **Management.** Every variable (parameter) in a model is a dial we can turn. Fewer cranes killed by collisions with power lines means a smaller flow out of the stock, and we can use the model to test how much that would matter for the population before anybody spends money on it. Applied population ecology is mostly working out which dials we can turn, and which dial settings lead to the best outcomes.
 
-So we will go around the same loop many times: ask a question, decide what to include, write the model down as math, simulate it, compare it with data, and then ask whether our understanding fits what we see and whether the model is doing its job.
+We will go around the same loop many times: ask a question, decide what to include, write the model down as math, simulate it, compare it with data, and then ask whether our understanding fits what we see and whether the model is doing its job.
+
+```{r modeling-loop, echo=FALSE, fig.width=6.5, fig.height=3.6, fig.alt="A loop of six steps: ask a question, decide what to include, write the model as math, simulate it, compare it with data, and ask whether it fits and whether it is useful. The last step leads back to the first."}
+step_loop(c("Ask a question", "Decide what\nto include", "Write it\nas math",
+            "Simulate it", "Compare it\nwith data", "Does it fit?\nIs it useful?"))
+```
 
 In this class (and beyond), _don't be afraid to model messy systems_. And above all, **don't be afraid to be wrong** - that attitude is the enemy of learning! When we build our own population models, we can be entering uncharted territory. This can be difficult, but ultimately should be fun and rewarding. Keep trying, stay positive, and have fun with it!
 
 Of course, this means not just reading and listening to lectures, it means *learning by doing*. In this course the doing starts on paper, where you can see every step, and then moves to the computer.
 
-## Where the course goes from here
-
-Each part of the course starts from a model and asks what it leaves out:
-
-| Model | What we add |
-|:------------------|:--------------------------------------------------|
-| Straight-line growth (today) | nothing yet: the same number is added every year |
-| Exponential growth | births and deaths depend on how many animals there are |
-| Logistic growth | crowding: growth slows as resources run short |
-| Age-structured models | young and old animals survive and reproduce at different rates |
-| Stochastic models | good years, bad years and plain luck |
-| Population viability analysis | all of the above, used to compare management options for a real species |
-| Interacting species | competitors, predators and prey |
-| Metapopulations | several populations linked by animals moving among them |
-
-Every model in this table is still far simpler than a real population, and every one of them is used by working wildlife biologists.
 
 ## InsightMaker
 
