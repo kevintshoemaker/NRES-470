@@ -157,6 +157,13 @@ Pages serves the `gh-pages` branch; `master` is not the working branch.
     numbers (10 cranes, 3 a year) because students work out the real
     crane numbers by hand on the week 1 handout. Class `w470lin`, ids
     prefixed `lin-`.
+  - `widgets/birth_death.html` on `exponential_growth`, after Eq. 8
+    (Dec. 21; the instructor's design): sliders for b and d, B = bN
+    and D = dN against N with the gap shaded green or red, r = b - d
+    as a derived value, and a time-unit menu (year, month, day) that
+    converts b and d. No population-over-time panel (instructor, Dec.
+    21): it shows only what all exponential growth shares, before
+    discrete versus continuous. Class `w470bd`, ids prefixed `bd-`.
   - **Widget or InsightMaker? (instructor, Dec. 13, 2026):** a simple
     demo that illustrates one specific learning objective is an
     embedded widget; a more complex demo with many sliders is an
@@ -311,7 +318,7 @@ are page names, not weeks.
 
 | Weeks | Topic | Lecture pages | Lab | Gotelli |
 |:------|:-------------------------------|:---------------------|:-----------------------------|:------|
-| 1-2 | Course intro; why we model populations; what a population is; exponential growth | `why_models`, `exponential_growth` (rebuilt Dec. 13 from `INTRO`, `LECTURE1`, `LECTURE2`) | Lab 1 (`lab_exponential_growth`: by hand, spreadsheet, InsightMaker); Lab 2 (R, discrete and continuous growth; still the old `LAB1` page) | Ch. 1 |
+| 1-2 | Course intro; why we model populations; what a population is; exponential growth | `why_models`, `exponential_growth` (rebuilt Dec. 13 from `INTRO`, `LECTURE1`, `LECTURE2`) | Lab 1 (`lab_growth_math`: exponents, logs, rates of change; first InsightMaker model); Lab 2 (`lab_exponential_growth`: wild horses) | Ch. 1 |
 | 3-4 | Malthus and limits to growth; density dependence and logistic growth; Allee effects (passenger pigeon) | `LECTURE3`, `LECTURE4`, `LECTURE5` | Lab 2: density dependence, maximum sustainable yield (anchovy) | Ch. 2 |
 | 5-7 | Age structure and life tables; matrix population models (teasel, loggerhead) | `LECTURE6`, `LECTURE7` | Lab 3: life tables and age-structured models; Lab 4: matrix models in R and InsightMaker | Ch. 3 |
 | 8 | Review and Midterm 1 | | Lab 5: stochasticity and uncertainty | |
@@ -843,8 +850,21 @@ Snapshot: Sun., Dec. 13, 2026.
   lecture (the instructor's edits to `why_models` included: the table
   of models at the end is gone, the modeling loop schematic is in)
   and the paper Lab 1, with a 20-minute mini-lecture plan (Claude's
-  draft, not yet reviewed by the instructor). Lab 1 part 2 and its
-  web page are still not written; the guide says so.
+  draft, not yet reviewed by the instructor).
+- **Lab 1 part 2 drafted (Dec. 19; not yet read by the instructor):**
+  `lab_growth_math.Rmd` is the public Lab 1 page. Exercise 1: ln of
+  all 77 crane counts in a spreadsheet, a fitted line, growth rate
+  from the slope. Exercise 2: the straight-line model in InsightMaker,
+  then the same model with feedback, then a "what if" on the growth
+  rate. One 670 question. Key in Box (`Lab1/2027/Lab1_Part2_KEY`),
+  10 points. The page does not state any part 1 or handout answer.
+  The InsightMaker steps were checked against its current help pages
+  and settings panel, not by building the model signed in. The
+  WebCampus quiz is not set up.
+- **Labs renumbered on the site (Dec. 19):** Lab 1 is
+  `lab_growth_math`, Lab 2 is `lab_exponential_growth` (wild horses),
+  in the menu and the schedule. The old `LAB1` page stays in the menu
+  without a number until its R material moves into a later lab.
 - **Week 2 pacing, for the week 2 thread (instructor asked for these
   notes on Dec. 18; nothing has been decided or trimmed):**
   - `exponential_growth.Rmd` is about 2,850 words for two 50-minute
@@ -902,11 +922,7 @@ Snapshot: Sun., Dec. 13, 2026.
   - The wild horse sheet and keys moved to Box `Lab2/2027/` as
     `Lab2_Part1`, `Lab2_Part1_KEY`, `Lab2_Part2_KEY`, retitled Lab 2
     and re-knit; their content is unchanged.
-  - Not done: Lab 1 part 2 (planned: the log plot in a spreadsheet
-    from `data/whooping_cranes.csv` and a first InsightMaker model)
-    and its public lab page; the
-    site (navbar, schedule, `lab_exponential_growth` title and text)
-    still calls the horse lab Lab 1; the syllabus lab list; which of
+  - Not done: which of
     the later labs merge or shift now that R and density dependence
     both want Lab 3.
 - **Kick-off lecture redesigned (instructor, Dec. 13, after the first

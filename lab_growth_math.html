@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+<meta name="author" content="NRES 470/670" />
+
+
+<title>Lab 1: the math we need</title>
+
+<script src="site_libs/header-attrs-2.29/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/spacelab.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">NRES 470/670</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Home</a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Schedule and syllabus
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="schedule.html">Course schedule</a>
+    </li>
+    <li>
+      <a href="index.html">Syllabus (web page)</a>
+    </li>
+    <li>
+      <a href="pdf/NRES470_syllabus.pdf">Syllabus (PDF download)</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Lectures
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="why_models.html">Welcome; why model populations?</a>
+    </li>
+    <li>
+      <a href="exponential_growth.html">Exponential growth</a>
+    </li>
+    <li>
+      <a href="LECTURE3.html">Thomas Malthus (Limits to growth)</a>
+    </li>
+    <li>
+      <a href="LECTURE4.html">Population Regulation (Logistic growth)</a>
+    </li>
+    <li>
+      <a href="LECTURE5.html">Positive density dependence (Allee effect)</a>
+    </li>
+    <li>
+      <a href="LECTURE6.html">Age-structured populations</a>
+    </li>
+    <li>
+      <a href="LECTURE7.html">Matrix population models</a>
+    </li>
+    <li>
+      <a href="LECTURE8.html">Stochastic population models</a>
+    </li>
+    <li>
+      <a href="LECTURE9.html">Small population paradigm</a>
+    </li>
+    <li>
+      <a href="LECTURE11.html">Declining population paradigm</a>
+    </li>
+    <li>
+      <a href="LECTURE13.html">Metapopulations</a>
+    </li>
+    <li>
+      <a href="LECTURE15.html">Parameter estimation</a>
+    </li>
+    <li>
+      <a href="LECTURE16.html">Species interactions: competition</a>
+    </li>
+    <li>
+      <a href="LECTURE17.html">Species interactions: prey-predator</a>
+    </li>
+    <li>
+      <a href="LECTURE18.html">Wrap-up</a>
+    </li>
+    <li>
+      <a href="PVA1_421.html">NRES421: PVA basics</a>
+    </li>
+    <li>
+      <a href="PVA2_421.html">NRES421: grizzly PVA</a>
+    </li>
+    <li>
+      <a href="PVA3_421.html">NRES421: loggerhead PVA</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Labs
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="lab_growth_math.html">Lab 1: the math we need</a>
+    </li>
+    <li>
+      <a href="lab_exponential_growth.html">Lab 2: exponential growth</a>
+    </li>
+    <li>
+      <a href="LAB1.html">Exponential growth in R (2026 version)</a>
+    </li>
+    <li>
+      <a href="LAB2.html">Lab 3: logistic growth</a>
+    </li>
+    <li>
+      <a href="LAB3.html">Lab 4: age-structured population growth</a>
+    </li>
+    <li>
+      <a href="LAB4.html">Lab 5: matrix population models</a>
+    </li>
+    <li>
+      <a href="LAB5.html">Lab 6: stochasticity and uncertainty</a>
+    </li>
+    <li>
+      <a href="LAB6.html">Lab 7: metapopulations</a>
+    </li>
+    <li>
+      <a href="LAB7.html">Capture-mark-recapture (optional)</a>
+    </li>
+    <li>
+      <a href="FINAL_PROJECTS.html">Final Projects!</a>
+    </li>
+    <li>
+      <a href="LECTURE12.html">Overview of PVA</a>
+    </li>
+    <li>
+      <a href="LECTURE14.html">PVA example: pdogs and ferrets</a>
+    </li>
+    <li>
+      <a href="EXTRA_CREDIT.html">Extra Credit!</a>
+    </li>
+    <li>
+      <a href="LECTURE10.html">Individual-based models</a>
+    </li>
+  </ul>
+</li>
+<li>
+  <a href="math_review.html">Math review</a>
+</li>
+<li>
+  <a href="Links.html">Links</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Lab 1: the math we need</h1>
+<h4 class="author">NRES 470/670</h4>
+<h4 class="date">Spring 2027</h4>
+
+</div>
+
+
+<p>In lecture, we modeled the whooping crane flock by adding the same
+number of cranes every year, and it didn’t go well! In this lab you will
+work through the math we need for a better model, using the same crane
+counts. First you do it by hand, and then you put it on a computer.</p>
+<div id="how-this-lab-works" class="section level2">
+<h2>How this lab works</h2>
+<p><strong>Part 1 (in lab, on paper).</strong> Laptops closed and phones
+away: you need a pen and a scientific calculator. You will get a printed
+sheet on exponents, logarithms and rates of change. You start on your
+own, then compare answers with your lab group and finish the sheet
+together. Everyone hands in their own sheet. The rules you need are
+printed on the sheet, and the <a href="math_review.html">math review</a>
+page has worked examples if you want to look them over first.</p>
+<p>Before you hand in your sheet, copy your value of <span
+class="math inline">\(\lambda\)</span> (question 6) into your notes. You
+will need it for part 2.</p>
+<p><strong>Part 2 (on a computer, due at the start of next week’s
+lab).</strong> Once everyone in your group has handed in part 1, open a
+laptop and get started on part 2 together. Plan on 30 to 45 minutes.
+Finish it on your own time and submit your answers on WebCampus. You are
+welcome to work with your group, but everyone submits their own answers,
+their own figure and a link to their own InsightMaker model.</p>
+<p>Each exercise in part 2 is labeled <strong>AI discouraged</strong> or
+<strong>AI encouraged</strong>. Where AI is discouraged, the exercise is
+practice for something you will need to do yourself on an exam and in
+your final project, so asking a chatbot to do it for you defeats the
+purpose.</p>
+</div>
+<div id="part-2" class="section level2">
+<h2>Part 2</h2>
+<div id="exercise-1-all-of-the-counts-on-a-log-scale"
+class="section level3">
+<h3>Exercise 1: all of the counts, on a log scale</h3>
+<p><strong>AI discouraged</strong> for the calculations and the
+questions. <strong>AI encouraged</strong> for formatting the figure in
+1c.</p>
+<p>In part 1 you took the log of eight counts by hand. There are 77
+winters of counts, and a spreadsheet can do all of them at once. Use
+Excel, Google Sheets or whatever spreadsheet software you like.</p>
+<ol style="list-style-type: decimal">
+<li><p>Download the <a href="data/whooping_cranes.csv">whooping crane
+counts</a> (right-click the link and save the file) and open the file in
+your spreadsheet software. Column A is the year (the start of each
+winter) and column B is the number of cranes counted. The counts should
+fill rows 2 to 78. If you are using Excel, save the file as an Excel
+workbook (.xlsx) before you go on, or you will lose your plots.</p></li>
+<li><p>Type the label <code>ln_cranes</code> in cell C1. Formulas in a
+spreadsheet start with an equals sign: in cell C2, type
+<code>=LN(B2)</code> and hit enter.</p></li>
+<li><p>Click on cell C2, then drag the small square at its bottom right
+corner down to row 78 to copy the formula to the other years. Check a
+few of the values against the ones you worked out by hand in part
+1.</p></li>
+<li><p>Make a <em>scatter plot</em> of the number of cranes (column B)
+against year (column A). Then make a second scatter plot of ln_cranes
+(column C) against year. (To select two columns that aren’t next to each
+other, hold down Ctrl, or Command on a Mac, while you select the second
+one.)</p></li>
+<li><p>Add a straight line to the second plot. In Excel, right-click on
+one of the points and choose “Add Trendline”, then “Linear”. In Google
+Sheets, open the chart editor and look under Customize &gt;&gt; Series
+for the “Trendline” checkbox.</p></li>
+<li><p>In part 1 you drew a straight line by eye and found its slope
+using only the first and last points. The spreadsheet can find the slope
+of the straight line that best fits all 77 points. In an empty cell,
+type <code>=SLOPE(C2:C78,A2:A78)</code> and hit enter. (The values on
+the y axis go first.)</p></li>
+</ol>
+<p><strong>1a.</strong> [numeric] What is the slope? Give at least four
+decimal places.</p>
+<p><strong>1b.</strong> [numeric] Use the slope to work out the
+percentage by which the flock grew each year, on average. Give one
+decimal place. (Look back at part 1, question 9(d): how is the slope
+related to <span class="math inline">\(\lambda\)</span>?)</p>
+<p>Your answer to 1b won’t be quite the same as your answer in part 1,
+because this line uses every count and not just two of them.</p>
+<p><strong>1c.</strong> [image upload] Upload your plot of ln_cranes
+against year, with the straight line on it. It needs a label on each
+axis and a title that says what the figure shows. (AI encouraged: if you
+are not sure how to add or format these in your spreadsheet software, an
+AI tool is a good way to find out.)</p>
+<p><strong>1d.</strong> [short text, 2 or 3 sentences] The flock had a
+bad year between the 1940 and 1941 counts, and another between the 1990
+and 1991 counts. In which of the two did it lose more cranes? Now find
+both years on your two plots. Which loss looks bigger on the log scale,
+and why?</p>
+</div>
+<div id="exercise-2-your-first-insightmaker-model"
+class="section level3">
+<h3>Exercise 2: your first InsightMaker model</h3>
+<p><strong>AI discouraged.</strong></p>
+<p>You will build two models of the crane flock. The first one is the
+model from lecture. The second one fixes what went wrong with it.</p>
+<div id="the-model-from-lecture" class="section level4">
+<h4>The model from lecture</h4>
+<ol style="list-style-type: decimal">
+<li><p>Sign in to <a href="https://insightmaker.com/">InsightMaker</a>
+and create a new Insight (model). If it opens with a demo model, clear
+it so that you have a blank canvas. Save it with a name like “Lab 1
+whooping cranes”.</p></li>
+<li><p>Add a [Stock] and name it <em>Cranes</em>. (Use “Add Primitive”
+in the toolbar, or right-click on the canvas. “Primitive” is
+InsightMaker’s word for the pieces of a model.) Set its initial value to
+26, the count in 1940.</p></li>
+<li><p>Draw a [Flow] into <em>Cranes</em> and name it <em>Growth</em>.
+To draw one, choose “Flows/Transitions” in the toolbar, hover over the
+stock until an arrow appears, and drag it out to an empty part of the
+canvas. If the arrow points out of the stock, reverse it.
+<em>Growth</em> is the change in the flock each year, <span
+class="math inline">\(\Delta N\)</span>: births minus deaths, lumped
+together.</p></li>
+</ol>
+<p>Your diagram should have these pieces:</p>
+<p><img src="lab_growth_math_files/figure-html/first-model-1.png" alt="Stock-and-flow diagram: an arrow labeled Growth flows into a box labeled Cranes." width="624" /></p>
+<ol start="4" style="list-style-type: decimal">
+<li><p>Set the flow rate of <em>Growth</em> to the number of cranes
+added per year in our model from lecture (you worked it out on the week
+1 handout).</p></li>
+<li><p>Click on “Settings” to open the simulation time settings. Set the
+simulation start to 1940, the simulation length to 70, the time units to
+years and the simulation time step to 1. For the simulation algorithm,
+choose Euler. (It takes one simple step per time step, which is what we
+did by hand.)</p></li>
+<li><p>Click on “Simulate”. You should see a straight line. Look at the
+table of results as well as the plot: the number of cranes in 2010
+should match the prediction you made on the handout. If it doesn’t, find
+out why before you go on!</p></li>
+</ol>
+</div>
+<div id="a-model-with-feedback" class="section level4">
+<h4>A model with feedback</h4>
+<p>The number of cranes added each year should depend on how many cranes
+there are.</p>
+<ol start="7" style="list-style-type: decimal">
+<li><p>Add a [Variable] named <em>Growth rate</em>. Set its value to
+your <span class="math inline">\(\lambda\)</span> from part 1, minus 1.
+(If a population is multiplied by 1.25 every year, then it grows by 0.25
+times its own size every year.)</p></li>
+<li><p>Choose “Links” in the toolbar, and draw a [Link] from <em>Growth
+rate</em> to <em>Growth</em>. A link lets us use one piece of the model
+in the equation for another piece. <em>Growth</em> is already connected
+to <em>Cranes</em>, so it doesn’t need a link from there.</p></li>
+<li><p>Change the flow rate of <em>Growth</em> to
+<code>[Growth rate] * [Cranes]</code>.</p></li>
+<li><p>Simulate again. Check the table: your model should come within a
+few cranes of the 278 that were counted in 2010. If it is off by more
+than that, check your growth rate and the settings in step 5.</p></li>
+<li><p>Save your model and make sure it is public, so that your
+instructors can open it. Copy its web address.</p></li>
+</ol>
+<p><strong>2a.</strong> [InsightMaker link] Paste the link to your model
+with feedback. (We will look at your settings as well as your diagram,
+so don’t change this model after you submit the link.)</p>
+<p><strong>2b.</strong> [short text, 2 or 3 sentences] What did you
+change to get from the first model to the second one? Why does that
+change turn a straight line into a curve?</p>
+<p>Models let us ask “what if”. Whooping cranes are sometimes killed
+when they fly into power lines. Suppose that many more lines had been
+built along the migration route, and that the extra deaths had lowered
+the growth rate by 0.01 (one percentage point) every year since
+1940.</p>
+<p>Clone your model first, so that the one you linked in 2a doesn’t
+change. Then lower <em>Growth rate</em> by 0.01 in the clone and
+simulate.</p>
+<p><strong>2c.</strong> [numeric] How many cranes does the model now
+predict for 2010? Round to the nearest whole crane.</p>
+<p><strong>2d.</strong> [short text, 1 or 2 sentences] One percentage
+point sounds small. Compare your answer to 2c with your model from 2a,
+and explain how such a small change could matter so much.</p>
+</div>
+</div>
+<div id="for-graduate-students-nres-670" class="section level3">
+<h3>For graduate students (NRES 670)</h3>
+<p><strong>3.</strong> [two numbers and short text] Use
+<code>SLOPE</code> to fit a straight line to ln_cranes separately for
+1938 to 1970 and for 1970 to 2014. Convert each slope to a value of
+<span class="math inline">\(\lambda\)</span>. Is one constant <span
+class="math inline">\(\lambda\)</span> a good description of this flock?
+Give one biological or management explanation for the difference, and
+say what data you would need to test it. (4 or 5 sentences.)</p>
+</div>
+</div>
+<div id="checklist-for-lab-1" class="section level2">
+<h2>Checklist for Lab 1</h2>
+<ul>
+<li>Part 1: your own paper sheet, handed in during lab.</li>
+<li>Part 2, on WebCampus, by the start of next week’s lab:
+<ul>
+<li>1a (number), 1b (number), 1c (figure), 1d (short text)</li>
+<li>2a (link to a public Insight), 2b (short text), 2c (number), 2d
+(short text)</li>
+<li>3 (NRES 670 only)</li>
+</ul></li>
+</ul>
+<p><em>Data:</em> the whooping crane counts are from “Historic whooping
+crane numbers”, compiled by the International Crane Foundation from
+Whooping Crane Recovery Team data (winters 1938-39 to 2014-15).</p>
+</div>
+
+<hr>
+<p class="site-license" style="font-size: 13px; color: #555; margin-bottom: 30px;">
+&copy; Kevin T. Shoemaker. Except where noted, the text, figures and widgets on this site are licensed under
+<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>
+and the R code under the <a href="https://opensource.org/license/mit">MIT License</a>.
+See the <a href="https://github.com/kevintshoemaker/NRES-470/blob/gh-pages/LICENSE.md">license file</a> for details.
+</p>
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = true;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

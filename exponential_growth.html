@@ -411,10 +411,13 @@ div.tocify {
   </a>
   <ul class="dropdown-menu" role="menu">
     <li>
-      <a href="lab_exponential_growth.html">Lab 1: exponential growth</a>
+      <a href="lab_growth_math.html">Lab 1: the math we need</a>
     </li>
     <li>
-      <a href="LAB1.html">Lab 2: exponential growth in R (2026 version)</a>
+      <a href="lab_exponential_growth.html">Lab 2: exponential growth</a>
+    </li>
+    <li>
+      <a href="LAB1.html">Exponential growth in R (2026 version)</a>
     </li>
     <li>
       <a href="LAB2.html">Lab 3: logistic growth</a>
@@ -686,6 +689,173 @@ population\]</span></p>
 exceed births and the population declines.</p>
 <p><span class="math display">\[r&lt;0 \implies declining \space
 population\]</span></p>
+<p>Try it below. Births (<span class="math inline">\(B = b \cdot
+N\)</span>) and deaths (<span class="math inline">\(D = d \cdot
+N\)</span>) are straight lines that start at zero: twice as many animals
+means twice as many births. When the births line is above the deaths
+line, <span class="math inline">\(r\)</span> is positive, and the gap
+between the lines gets wider as <span class="math inline">\(N\)</span>
+grows, so a bigger population adds more animals each year. Drag <span
+class="math inline">\(d\)</span> above <span
+class="math inline">\(b\)</span> and the gap turns red: now each year
+removes more animals than it adds.</p>
+<p>Then switch the time unit to “per month”. Nothing about the animals
+has changed, but a month has only about a twelfth as many births and
+deaths as a year, so <span class="math inline">\(b\)</span>, <span
+class="math inline">\(d\)</span> and <span
+class="math inline">\(r\)</span> shrink to about a twelfth of their
+yearly values. A value of <span class="math inline">\(b\)</span>, <span
+class="math inline">\(d\)</span> or <span
+class="math inline">\(r\)</span> means nothing without its time
+unit!</p>
+<div class="w470bd" id="bd-widget">
+<style>
+.w470bd { max-width: 640px; margin: 1em 0 1.5em; font-family: inherit; }
+.w470bd .bd-controls { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: center; max-width: 620px; }
+.w470bd label { font-size: 17px; font-weight: bold; margin: 0; white-space: nowrap; }
+.w470bd .bd-b { color: #2a7ab0; }
+.w470bd .bd-d { color: #b03a2e; }
+.w470bd input[type="range"] { width: 100%; }
+.w470bd select { font-size: 16px; padding: 1px 4px; }
+.w470bd .bd-r { font-size: 20px; margin: 10px 0 4px; }
+.w470bd .bd-r span { font-weight: bold; padding: 1px 6px; border-radius: 4px; }
+.w470bd svg { width: 100%; height: auto; display: block; }
+.w470bd .bd-axis text { font-size: 14px; fill: #333; }
+.w470bd .bd-axis line { stroke: #ddd; }
+.w470bd .bd-axis .bd-frame { stroke: #333; }
+.w470bd .bd-title { font-size: 15px; fill: #333; text-anchor: middle; }
+.w470bd .bd-head { font-size: 15px; font-weight: bold; fill: #333; }
+.w470bd .bd-lineB { fill: none; stroke: #2a7ab0; stroke-width: 3; }
+.w470bd .bd-lineD { fill: none; stroke: #b03a2e; stroke-width: 3; }
+.w470bd .bd-lab { font-size: 15px; font-weight: bold; }
+.w470bd .bd-result { font-size: 17px; margin: 6px 0 0; min-height: 1.4em; }
+</style>
+<div class="bd-controls">
+  <label class="bd-b" for="bd-b">Birth rate, b = <span id="bd-b-value"></span></label>
+  <input type="range" id="bd-b" min="0" max="1" step="0.01" value="0.4">
+  <label class="bd-d" for="bd-d">Death rate, d = <span id="bd-d-value"></span></label>
+  <input type="range" id="bd-d" min="0" max="1" step="0.01" value="0.3">
+  <label for="bd-unit">Time unit for b and d</label>
+  <div><select id="bd-unit">
+    <option value="1" selected>per year</option>
+    <option value="12">per month</option>
+    <option value="365">per day</option>
+  </select></div>
+</div>
+<p class="bd-r" aria-live="polite">r = b &minus; d = <span id="bd-r-value"></span></p>
+<svg id="bd-svg1" viewBox="0 0 640 400" role="img"
+     aria-label="Births and deaths per time unit plotted against population size"></svg>
+<p class="bd-result" id="bd-result" aria-live="polite"></p>
+<script>
+(function () {
+  // Births and deaths as straight lines through the origin, B = b*N and D = d*N
+  // (Eq. 4 and 5 on the exponential growth page). The gap between them is
+  // Delta N = (b - d) * N, per unit of time.
+  var NMAX = 300;
+  var NS = "http://www.w3.org/2000/svg";
+  var GROW = "#2e8b3a", SHRINK = "#b03a2e", FLAT = "#666";
+  var UNIT = { "1": "year", "12": "month", "365": "day" };
+  var bS = document.getElementById("bd-b"), dS = document.getElementById("bd-d");
+  var uS = document.getElementById("bd-unit");
+  var k = 1;   // time units per year
+  var L = 66, R = 625, T = 36, Bm = 340;
+
+  function el(svg, name, attrs, parent, text) {
+    var e = document.createElementNS(NS, name);
+    for (var a in attrs) e.setAttribute(a, attrs[a]);
+    if (text !== undefined) e.textContent = text;
+    (parent || svg).appendChild(e);
+    return e;
+  }
+  function fmt(v, dec) { return (v >= 0 ? "" : "\u2212") + Math.abs(v).toFixed(dec); }
+  function decimals() { return k === 1 ? 2 : (k === 12 ? 4 : 5); }
+  // Round numbers for axis ticks, whatever the scale
+  function niceStep(max) {
+    var raw = max / 5, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p;
+    return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p;
+  }
+  function tickLabel(v, step) {
+    var dec = Math.max(0, -Math.floor(Math.log10(step) + 1e-9));
+    if (step / Math.pow(10, Math.floor(Math.log10(step))) === 2.5) dec += 1;
+    return v.toFixed(dec);
+  }
+
+  var s1 = document.getElementById("bd-svg1");
+  var ax1 = el(s1, "g", { "class": "bd-axis" });
+  function x1(n) { return L + (R - L) * n / NMAX; }
+  el(s1, "text", { "class": "bd-title", x: (L + R) / 2, y: Bm + 48 }, s1, "Population size (N)");
+  var ytitle1 = el(s1, "text", { "class": "bd-title", x: 16, y: (T + Bm) / 2,
+                   transform: "rotate(-90 16 " + (T + Bm) / 2 + ")" }, s1, "");
+  el(s1, "text", { "class": "bd-head", x: L, y: 18 }, s1, "Births (B) and deaths (D)");
+  var gap = el(s1, "polygon", { opacity: 0.22 });
+  var lineB = el(s1, "line", { "class": "bd-lineB", x1: x1(0) });
+  var lineD = el(s1, "line", { "class": "bd-lineD", x1: x1(0) });
+  var labB = el(s1, "text", { "class": "bd-lab", fill: "#2a7ab0", "text-anchor": "end" }, s1, "B = bN");
+  var labD = el(s1, "text", { "class": "bd-lab", fill: "#b03a2e", "text-anchor": "end" }, s1, "D = dN");
+  var gapLab = el(s1, "text", { "class": "bd-lab", "text-anchor": "start" }, s1, "");
+
+  function drawAxis1() {
+    while (ax1.firstChild) ax1.removeChild(ax1.firstChild);
+    var ymax = NMAX / k, step = niceStep(ymax);
+    var y1 = function (v) { return Bm - (Bm - T) * v / ymax; };
+    for (var v = 0; v <= ymax * 1.0001; v += step) {
+      el(s1, "line", { x1: L, x2: R, y1: y1(v), y2: y1(v) }, ax1);
+      el(s1, "text", { x: L - 8, y: y1(v) + 6, "text-anchor": "end" }, ax1, tickLabel(v, step));
+    }
+    for (var n = 0; n <= NMAX; n += 50) el(s1, "text", { x: x1(n), y: Bm + 20, "text-anchor": "middle" }, ax1, n);
+    el(s1, "line", { "class": "bd-frame", x1: L, x2: R, y1: Bm, y2: Bm }, ax1);
+    el(s1, "line", { "class": "bd-frame", x1: L, x2: L, y1: T, y2: Bm }, ax1);
+    ytitle1.textContent = "Number per " + UNIT[k];
+  }
+
+  function draw() {
+    var b = parseFloat(bS.value), d = parseFloat(dS.value), r = b - d, dec = decimals();
+    var unit = UNIT[k], ymax = NMAX / k;
+    var y1 = function (v) { return Bm - (Bm - T) * v / ymax; };
+    var col = Math.abs(r) < 1e-12 ? FLAT : (r > 0 ? GROW : SHRINK);
+
+    document.getElementById("bd-b-value").textContent = b.toFixed(dec) + " per " + unit;
+    document.getElementById("bd-d-value").textContent = d.toFixed(dec) + " per " + unit;
+    var rv = document.getElementById("bd-r-value");
+    rv.textContent = fmt(r, dec) + " per " + unit;
+    rv.style.background = col; rv.style.color = "#fff";
+
+    // Lines and the gap between them (green when births win, red when deaths win)
+    var yB = y1(b * NMAX), yD = y1(d * NMAX);
+    lineB.setAttribute("x2", x1(NMAX)); lineB.setAttribute("y1", y1(0)); lineB.setAttribute("y2", yB);
+    lineD.setAttribute("x2", x1(NMAX)); lineD.setAttribute("y1", y1(0)); lineD.setAttribute("y2", yD);
+    gap.setAttribute("points", x1(0) + "," + y1(0) + " " + x1(NMAX) + "," + yB + " " + x1(NMAX) + "," + yD);
+    gap.setAttribute("fill", col);
+    // The higher line is labeled above its end, the lower one below
+    var lb = b >= d ? yB - 8 : yB + 26, ld = b >= d ? yD + 26 : yD - 8;
+    labB.setAttribute("x", R - 4); labB.setAttribute("y", Math.min(Bm - 4, Math.max(T + 12, lb)));
+    labD.setAttribute("x", R - 4); labD.setAttribute("y", Math.min(Bm - 4, Math.max(T + 12, ld)));
+    gapLab.setAttribute("x", L + 12);
+    gapLab.setAttribute("y", T + 20);
+    gapLab.setAttribute("fill", col);
+    gapLab.textContent = Math.abs(r) < 1e-12 ? "B = D: no change" :
+      (r > 0 ? "B > D: the population grows" : "D > B: the population shrinks");
+
+    var msg = "At N = 100: " + (b * 100).toFixed(dec - 2 < 0 ? 0 : dec - 2) + " births and " +
+              (d * 100).toFixed(dec - 2 < 0 ? 0 : dec - 2) + " deaths per " + unit +
+              ", so \u0394N = " + fmt(r * 100, Math.max(0, dec - 2)) + " animals per " + unit + ".";
+    document.getElementById("bd-result").textContent = msg;
+  }
+
+  // Changing the unit converts b and d: same animals, counted over a shorter time
+  uS.addEventListener("change", function () {
+    var kNew = parseInt(uS.value, 10), b = parseFloat(bS.value) * k, d = parseFloat(dS.value) * k;
+    k = kNew;
+    [bS, dS].forEach(function (s) { s.max = (1 / k).toString(); s.step = (0.01 / k).toString(); });
+    bS.value = b / k; dS.value = d / k;
+    drawAxis1(); draw();
+  });
+  bS.addEventListener("input", draw);
+  dS.addEventListener("input", draw);
+  drawAxis1(); draw();
+})();
+</script>
+</div>
 <p>To draw this model we need two more building blocks, besides stocks
 and flows:</p>
 <ul>

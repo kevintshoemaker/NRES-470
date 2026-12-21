@@ -165,6 +165,14 @@ If $r$ is negative then deaths exceed births and the population declines.
 
 $$r<0 \implies declining \space population$$
 
+Try it below. Births ($B = b \cdot N$) and deaths ($D = d \cdot N$) are straight lines that start at zero: twice as many animals means twice as many births. When the births line is above the deaths line, $r$ is positive, and the gap between the lines gets wider as $N$ grows, so a bigger population adds more animals each year. Drag $d$ above $b$ and the gap turns red: now each year removes more animals than it adds.
+
+Then switch the time unit to "per month". Nothing about the animals has changed, but a month has only about a twelfth as many births and deaths as a year, so $b$, $d$ and $r$ shrink to about a twelfth of their yearly values. A value of $b$, $d$ or $r$ means nothing without its time unit!
+
+```{r birth-death-widget, echo=FALSE}
+widget("birth_death.html")
+```
+
 To draw this model we need two more building blocks, besides stocks and flows:
 
 - A **variable** stores a piece of information that the model needs, such as a per-capita birth rate.

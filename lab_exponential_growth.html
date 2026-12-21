@@ -12,7 +12,7 @@
 <meta name="author" content="NRES 470/670" />
 
 
-<title>Lab 1: exponential growth of a wild horse herd</title>
+<title>Lab 2: exponential growth of a wild horse herd</title>
 
 <script src="site_libs/header-attrs-2.29/header-attrs.js"></script>
 <script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
@@ -411,10 +411,13 @@ div.tocify {
   </a>
   <ul class="dropdown-menu" role="menu">
     <li>
-      <a href="lab_exponential_growth.html">Lab 1: exponential growth</a>
+      <a href="lab_growth_math.html">Lab 1: the math we need</a>
     </li>
     <li>
-      <a href="LAB1.html">Lab 2: exponential growth in R (2026 version)</a>
+      <a href="lab_exponential_growth.html">Lab 2: exponential growth</a>
+    </li>
+    <li>
+      <a href="LAB1.html">Exponential growth in R (2026 version)</a>
     </li>
     <li>
       <a href="LAB2.html">Lab 3: logistic growth</a>
@@ -469,7 +472,7 @@ div.tocify {
 
 
 
-<h1 class="title toc-ignore">Lab 1: exponential growth of a wild horse
+<h1 class="title toc-ignore">Lab 2: exponential growth of a wild horse
 herd</h1>
 <h4 class="author">NRES 470/670</h4>
 <h4 class="date">Spring 2027</h4>
@@ -477,10 +480,10 @@ herd</h1>
 </div>
 
 
-<p>In this lab you will build your first real population model three
-ways: by hand, in a spreadsheet, and in InsightMaker. The model is the
-same each time. If the three versions agree, you can be fairly sure you
-built it right!</p>
+<p>In this lab you will build a population model with births and deaths
+three ways: by hand, in a spreadsheet, and in InsightMaker. The model is
+the same each time. If the three versions agree, you can be fairly sure
+you built it right!</p>
 <div id="background" class="section level2">
 <h2>Background</h2>
 <p>Wild horses have no natural predators over most of Nevada, and their
@@ -598,7 +601,7 @@ done.)</p>
 href="https://insightmaker.com/">InsightMaker</a> account.</p>
 <ol style="list-style-type: decimal">
 <li><p>Create a new Insight (model) and clear the demo model so you have
-a blank canvas. Save it with a name like “Lab 1 wild horses”.</p></li>
+a blank canvas. Save it with a name like “Lab 2 wild horses”.</p></li>
 <li><p>Add a [Stock] named <em>Herd</em>. Set its initial value to 250.
 In the stock’s settings, make sure the stock is not allowed to go
 negative.</p></li>
@@ -686,8 +689,8 @@ above or below <span class="math inline">\(N^*\)</span> moves away from
 it rather than back toward it.</p>
 </div>
 </div>
-<div id="checklist-for-lab-1" class="section level2">
-<h2>Checklist for Lab 1</h2>
+<div id="checklist-for-lab-2" class="section level2">
+<h2>Checklist for Lab 2</h2>
 <ul>
 <li>Part 1: your own paper sheet, handed in during lab.</li>
 <li>Part 2, on WebCampus, by the start of next week’s lab:
@@ -702,7 +705,8 @@ it rather than back toward it.</p>
 <p><strong>Before the next lab:</strong> install <a
 href="https://cran.r-project.org/">R</a> and <a
 href="https://posit.co/download/rstudio-desktop/">RStudio</a> on your
-laptop (both are free; install R first). We will use them in Lab 2.</p>
+laptop (both are free; install R first). We will use them in Lab 3.</p>
+</div>
 
 <hr>
 <p class="site-license" style="font-size: 13px; color: #555; margin-bottom: 30px;">
@@ -711,9 +715,6 @@ laptop (both are free; install R first). We will use them in Lab 2.</p>
 and the R code under the <a href="https://opensource.org/license/mit">MIT License</a>.
 See the <a href="https://github.com/kevintshoemaker/NRES-470/blob/gh-pages/LICENSE.md">license file</a> for details.
 </p>
-
-</div>
-
 
 
 </div>

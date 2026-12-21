@@ -1,0 +1,123 @@
+---
+title: "Lab 1: the math we need"
+author: "NRES 470/670"
+date: "Spring 2027"
+output:
+  html_document:
+    theme: spacelab
+    toc: yes
+    toc_float: yes
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+source("_diagrams.R")   # stock_flow(): model diagrams
+```
+
+In lecture, we modeled the whooping crane flock by adding the same number of cranes every year, and it didn't go well! In this lab you will work through the math we need for a better model, using the same crane counts. First you do it by hand, and then you put it on a computer.
+
+## How this lab works
+
+**Part 1 (in lab, on paper).** Laptops closed and phones away: you need a pen and a scientific calculator. You will get a printed sheet on exponents, logarithms and rates of change. You start on your own, then compare answers with your lab group and finish the sheet together. Everyone hands in their own sheet. The rules you need are printed on the sheet, and the [math review](math_review.html) page has worked examples if you want to look them over first.
+
+Before you hand in your sheet, copy your value of $\lambda$ (question 6) into your notes. You will need it for part 2.
+
+**Part 2 (on a computer, due at the start of next week's lab).** Once everyone in your group has handed in part 1, open a laptop and get started on part 2 together. Plan on 30 to 45 minutes. Finish it on your own time and submit your answers on WebCampus. You are welcome to work with your group, but everyone submits their own answers, their own figure and a link to their own InsightMaker model.
+
+Each exercise in part 2 is labeled **AI discouraged** or **AI encouraged**. Where AI is discouraged, the exercise is practice for something you will need to do yourself on an exam and in your final project, so asking a chatbot to do it for you defeats the purpose.
+
+## Part 2
+
+### Exercise 1: all of the counts, on a log scale
+
+**AI discouraged** for the calculations and the questions. **AI encouraged** for formatting the figure in 1c.
+
+In part 1 you took the log of eight counts by hand. There are 77 winters of counts, and a spreadsheet can do all of them at once. Use Excel, Google Sheets or whatever spreadsheet software you like.
+
+1. Download the [whooping crane counts](data/whooping_cranes.csv) (right-click the link and save the file) and open the file in your spreadsheet software. Column A is the year (the start of each winter) and column B is the number of cranes counted. The counts should fill rows 2 to 78. If you are using Excel, save the file as an Excel workbook (.xlsx) before you go on, or you will lose your plots.
+
+2. Type the label `ln_cranes` in cell C1. Formulas in a spreadsheet start with an equals sign: in cell C2, type `=LN(B2)` and hit enter.
+
+3. Click on cell C2, then drag the small square at its bottom right corner down to row 78 to copy the formula to the other years. Check a few of the values against the ones you worked out by hand in part 1.
+
+4. Make a *scatter plot* of the number of cranes (column B) against year (column A). Then make a second scatter plot of ln_cranes (column C) against year. (To select two columns that aren't next to each other, hold down Ctrl, or Command on a Mac, while you select the second one.)
+
+5. Add a straight line to the second plot. In Excel, right-click on one of the points and choose "Add Trendline", then "Linear". In Google Sheets, open the chart editor and look under Customize >> Series for the "Trendline" checkbox.
+
+6. In part 1 you drew a straight line by eye and found its slope using only the first and last points. The spreadsheet can find the slope of the straight line that best fits all 77 points. In an empty cell, type `=SLOPE(C2:C78,A2:A78)` and hit enter. (The values on the y axis go first.)
+
+**1a.** [numeric] What is the slope? Give at least four decimal places.
+
+**1b.** [numeric] Use the slope to work out the percentage by which the flock grew each year, on average. Give one decimal place. (Look back at part 1, question 9(d): how is the slope related to $\lambda$?)
+
+Your answer to 1b won't be quite the same as your answer in part 1, because this line uses every count and not just two of them.
+
+**1c.** [image upload] Upload your plot of ln_cranes against year, with the straight line on it. It needs a label on each axis and a title that says what the figure shows. (AI encouraged: if you are not sure how to add or format these in your spreadsheet software, an AI tool is a good way to find out.)
+
+**1d.** [short text, 2 or 3 sentences] The flock had a bad year between the 1940 and 1941 counts, and another between the 1990 and 1991 counts. In which of the two did it lose more cranes? Now find both years on your two plots. Which loss looks bigger on the log scale, and why?
+
+### Exercise 2: your first InsightMaker model
+
+**AI discouraged.**
+
+You will build two models of the crane flock. The first one is the model from lecture. The second one fixes what went wrong with it.
+
+#### The model from lecture
+
+1. Sign in to [InsightMaker](https://insightmaker.com/) and create a new Insight (model). If it opens with a demo model, clear it so that you have a blank canvas. Save it with a name like "Lab 1 whooping cranes".
+
+2. Add a [Stock] and name it *Cranes*. (Use "Add Primitive" in the toolbar, or right-click on the canvas. "Primitive" is InsightMaker's word for the pieces of a model.) Set its initial value to 26, the count in 1940.
+
+3. Draw a [Flow] into *Cranes* and name it *Growth*. To draw one, choose "Flows/Transitions" in the toolbar, hover over the stock until an arrow appears, and drag it out to an empty part of the canvas. If the arrow points out of the stock, reverse it. *Growth* is the change in the flock each year, $\Delta N$: births minus deaths, lumped together.
+
+Your diagram should have these pieces:
+
+```{r first-model, fig.width=6.5, fig.height=1.6, fig.alt="Stock-and-flow diagram: an arrow labeled Growth flows into a box labeled Cranes."}
+stock_flow("Cranes", "Growth")
+```
+
+4. Set the flow rate of *Growth* to the number of cranes added per year in our model from lecture (you worked it out on the week 1 handout).
+
+5. Click on "Settings" to open the simulation time settings. Set the simulation start to 1940, the simulation length to 70, the time units to years and the simulation time step to 1. For the simulation algorithm, choose Euler. (It takes one simple step per time step, which is what we did by hand.)
+
+6. Click on "Simulate". You should see a straight line. Look at the table of results as well as the plot: the number of cranes in 2010 should match the prediction you made on the handout. If it doesn't, find out why before you go on!
+
+#### A model with feedback
+
+The number of cranes added each year should depend on how many cranes there are.
+
+7. Add a [Variable] named *Growth rate*. Set its value to your $\lambda$ from part 1, minus 1. (If a population is multiplied by 1.25 every year, then it grows by 0.25 times its own size every year.)
+
+8. Choose "Links" in the toolbar, and draw a [Link] from *Growth rate* to *Growth*. A link lets us use one piece of the model in the equation for another piece. *Growth* is already connected to *Cranes*, so it doesn't need a link from there.
+
+9. Change the flow rate of *Growth* to `[Growth rate] * [Cranes]`.
+
+10. Simulate again. Check the table: your model should come within a few cranes of the 278 that were counted in 2010. If it is off by more than that, check your growth rate and the settings in step 5.
+
+11. Save your model and make sure it is public, so that your instructors can open it. Copy its web address.
+
+**2a.** [InsightMaker link] Paste the link to your model with feedback. (We will look at your settings as well as your diagram, so don't change this model after you submit the link.)
+
+**2b.** [short text, 2 or 3 sentences] What did you change to get from the first model to the second one? Why does that change turn a straight line into a curve?
+
+Models let us ask "what if". Whooping cranes are sometimes killed when they fly into power lines. Suppose that many more lines had been built along the migration route, and that the extra deaths had lowered the growth rate by 0.01 (one percentage point) every year since 1940.
+
+Clone your model first, so that the one you linked in 2a doesn't change. Then lower *Growth rate* by 0.01 in the clone and simulate.
+
+**2c.** [numeric] How many cranes does the model now predict for 2010? Round to the nearest whole crane.
+
+**2d.** [short text, 1 or 2 sentences] One percentage point sounds small. Compare your answer to 2c with your model from 2a, and explain how such a small change could matter so much.
+
+### For graduate students (NRES 670)
+
+**3.** [two numbers and short text] Use `SLOPE` to fit a straight line to ln_cranes separately for 1938 to 1970 and for 1970 to 2014. Convert each slope to a value of $\lambda$. Is one constant $\lambda$ a good description of this flock? Give one biological or management explanation for the difference, and say what data you would need to test it. (4 or 5 sentences.)
+
+## Checklist for Lab 1
+
+* Part 1: your own paper sheet, handed in during lab.
+* Part 2, on WebCampus, by the start of next week's lab:
+    + 1a (number), 1b (number), 1c (figure), 1d (short text)
+    + 2a (link to a public Insight), 2b (short text), 2c (number), 2d (short text)
+    + 3 (NRES 670 only)
+
+*Data:* the whooping crane counts are from "Historic whooping crane numbers", compiled by the International Crane Foundation from Whooping Crane Recovery Team data (winters 1938-39 to 2014-15).
