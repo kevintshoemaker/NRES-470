@@ -284,7 +284,36 @@ $d=0.23$: "The population loses individuals at a rate of 23% per year, and the d
 $r_d=0.15$: "The population size one year from now will be exactly 15% higher than it is today"
 $r=0.15$: "The population is growing continuously at a rate of 15% per year". NOTE: you will not have exactly 15% more individuals one year later. In fact you will have 16.2% more, due to *compounding* (the population keeps growing within each year, and the individuals added in January are themselves reproducing by June).
 
-Both of these models are extreme simplifications! Very few wild populations are purely discrete or purely continuous. Many are somewhere in between: the births come in a pulse each spring, but the deaths are spread through the whole year. A real bighorn herd jumps up at lambing and then drifts down until the next spring, so it would look more like a sawtooth than a staircase or a smooth curve. We use the discrete model when we count a population once a year and want to know how it changes from one count to the next, and for most wildlife populations that is a good enough description.
+Both of these models are extreme simplifications! Very few wild populations are purely discrete or purely continuous. Many are somewhere in between: the births come in a pulse each spring, but the deaths are spread through the whole year. A real bighorn herd jumps up at lambing and then drifts down until the next spring, so it would look more like a sawtooth than a staircase or a smooth curve:
+
+```{r sawtooth, echo=FALSE, fig.height=4, fig.width=7, fig.alt="A sawtooth line of herd size over 10 years: each spring the herd jumps up when the lambs are born, then slopes down through the year as sheep die, and the dots at each spring count rise along an exponential curve."}
+# Bighorn herd: lambs born in one pulse each spring, deaths spread evenly
+# through the year. Annual survival 0.9 (as in the worked example) and a
+# lambing pulse chosen so the spring counts grow by lambda = 1.15 a year.
+N0 <- 40
+surv <- 0.90                  # fraction of sheep alive one year later
+d_inst <- -log(surv)          # matching instantaneous death rate
+pulse <- 1.15 / surv          # herd size multiplies by this at lambing
+years <- 10
+tt <- c(); nn <- c(); n <- N0
+for (yr in 0:(years - 1)) {
+  t_in <- seq(yr, yr + 1, length.out = 50)              # one year of deaths
+  tt <- c(tt, t_in); nn <- c(nn, n * exp(-d_inst * (t_in - yr)))
+  n <- n * surv * pulse                                 # next spring's lambs
+  tt <- c(tt, yr + 1); nn <- c(nn, n)
+}
+counts <- N0 * 1.15^(0:years)
+par(mar = c(4, 4, 1, 1))
+plot(tt, nn, type = "l", lwd = 2, col = "brown", ylim = c(0, max(nn)),
+     xlab = "Time (years)", ylab = "Abundance N", las = 1)
+points(0:years, counts, pch = 19, col = "brown")
+arrows(3.2, 95, 3.95, 64, length = 0.08)                # to the jump at year 4
+text(3.2, 95, "lambs born each spring", pos = 3, cex = 0.85)
+arrows(7.6, 70, 7.5, 98, length = 0.08)                 # to the slope in year 7
+text(7.6, 70, "sheep die all year", pos = 1, cex = 0.85)
+```
+
+The dots are the spring counts. They are the same numbers as the worked example ($\lambda = 1.15$), even though the herd between counts goes up and down. We use the discrete model when we count a population once a year and want to know how it changes from one count to the next, and for most wildlife populations that is a good enough description.
 
 You can convert between Lambda ($\lambda$) and either kind of growth rate:
 
